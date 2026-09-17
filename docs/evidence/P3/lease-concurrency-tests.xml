@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="7" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.core.execution.JobLeaseServiceMySqlTest" time="8.865" tests="7" errors="0" skipped="0" failures="0">
+    <testcase name="twoRunnersNeverClaimTheSameJob" classname="dev.apphub.core.execution.JobLeaseServiceMySqlTest" time="0.951" />
+    <testcase name="aStaleGenerationOrAnotherOwnerCannotWriteBack" classname="dev.apphub.core.execution.JobLeaseServiceMySqlTest" time="0.155" />
+    <testcase name="aClaimedJobIsNotLockedWhileItRuns" classname="dev.apphub.core.execution.JobLeaseServiceMySqlTest" time="0.111" />
+    <testcase name="quotaLimitsOneClaimAndLeavesTheRestQueued" classname="dev.apphub.core.execution.JobLeaseServiceMySqlTest" time="0.205" />
+    <testcase name="claimSkipsRowsLockedByAnotherTransactionInsteadOfWaiting" classname="dev.apphub.core.execution.JobLeaseServiceMySqlTest" time="0.134" />
+    <testcase name="anExpiredLeaseIsVisibleByTheDatabaseClockOnly" classname="dev.apphub.core.execution.JobLeaseServiceMySqlTest" time="1.437" />
+    <testcase name="freezingRecordsUnknownWithoutInventingAnOutcome" classname="dev.apphub.core.execution.JobLeaseServiceMySqlTest" time="0.166" />
+  </testsuite>
+</testsuites>

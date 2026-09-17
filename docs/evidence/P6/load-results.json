@@ -1,0 +1,341 @@
+{
+  "id": "P6-07-load-results",
+  "generatedAtUtc": "2026-09-16T09:22:23Z",
+  "budgetReference": {
+    "path": "docs/evidence/P6/nfr-budgets.json",
+    "tier": "relaxed",
+    "concurrentUsers": 5,
+    "jobsPerUser": 2,
+    "queueLatencyP95Seconds": 60,
+    "boundaryPlusOne": "6 concurrent users x 2 jobs, functional gate only"
+  },
+  "method": {
+    "submission": "one real API session per user, released together through a barrier; each job is a real POST /api/v1/projects/{id}/commands with a unique Idempotency-Key",
+    "queueLatency": "execution_jobs.created_at -> started_at, database clock, per submitted job",
+    "percentile": "nearest-rank (with n=10 the p95 equals the max, so the gate is conservative)",
+    "job": "approved COMMAND script: sleep 2s (kind COMMAND, category GENERAL, timeout 120s)"
+  },
+  "environment": {
+    "engine": "colima-apphub | OSType linux | server 29.2.1",
+    "mysqlImage": "mysql:8.4",
+    "mysqlContainer": "apphub-p607-mysql",
+    "mysqlPublished": "127.0.0.1:33310->3306",
+    "apiPort": 8087,
+    "dbName": "apphub",
+    "workspace": "/Users/dgjin/dgjinapp/apphub/.local/p607-load/workspace",
+    "database": {
+      "provisioning": "deploy/sql/grants.sql.template (bootstrap scope, then full scope)",
+      "migration": {
+        "action": "migrate",
+        "exitCode": 0,
+        "outputTail": [
+          "Migrations applied: 5"
+        ]
+      },
+      "flywayInApi": "disabled (APPHUB_FLYWAY_ENABLED=false)"
+    },
+    "apiJar": {
+      "file": "apphub-api-0.1.0-SNAPSHOT.jar",
+      "sha256": "d7ce84efeb6f1a6be82cf44c8220eedfcadc1f1be6abc16aa33fd87d886f37d3"
+    },
+    "runnerJar": {
+      "file": "apphub-runner-0.1.0-SNAPSHOT.jar",
+      "sha256": "e4a2a5a5fb9665b112fa590cc069485c495ebc98bee3bd8c6bc4acc68d44e3a7"
+    },
+    "runner": {
+      "identity": "p607-load-runner-1",
+      "registered": true,
+      "driveLoopStarted": true,
+      "maxJobsPerPass": 4,
+      "idleIntervalSeconds": 2,
+      "leaseTtlSeconds": 30,
+      "baselinePath": "/usr/bin:/bin"
+    },
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+    "host": "macOS-27.0-arm64-arm-64bit",
+    "stepCompletedUtc": "2026-09-16T09:21:31Z"
+  },
+  "phases": [
+    {
+      "name": "confirmed-budget",
+      "users": [
+        "p607-load-u1",
+        "p607-load-u2",
+        "p607-load-u3",
+        "p607-load-u4",
+        "p607-load-u5"
+      ],
+      "jobsPerUser": 2,
+      "jobSeconds": 2,
+      "jobs": [
+        {
+          "id": "1",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u4",
+          "queueLatencyMillis": 1617,
+          "executionMillis": 2063
+        },
+        {
+          "id": "2",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u2",
+          "queueLatencyMillis": 1629,
+          "executionMillis": 6100
+        },
+        {
+          "id": "3",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u1",
+          "queueLatencyMillis": 9753,
+          "executionMillis": 2025
+        },
+        {
+          "id": "4",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u5",
+          "queueLatencyMillis": 1625,
+          "executionMillis": 4082
+        },
+        {
+          "id": "5",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u3",
+          "queueLatencyMillis": 1632,
+          "executionMillis": 8115
+        },
+        {
+          "id": "6",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u3",
+          "queueLatencyMillis": 9717,
+          "executionMillis": 4049
+        },
+        {
+          "id": "7",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u2",
+          "queueLatencyMillis": 9719,
+          "executionMillis": 6074
+        },
+        {
+          "id": "8",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u4",
+          "queueLatencyMillis": 17835,
+          "executionMillis": 4043
+        },
+        {
+          "id": "9",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u5",
+          "queueLatencyMillis": 17832,
+          "executionMillis": 2027
+        },
+        {
+          "id": "10",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u1",
+          "queueLatencyMillis": 9721,
+          "executionMillis": 8100
+        }
+      ],
+      "statusCounts": {
+        "SUCCEEDED": 10
+      },
+      "allSucceeded": true,
+      "queueLatencyMillis": {
+        "samples": 10,
+        "p50Millis": 9717,
+        "p95Millis": 17835,
+        "maxMillis": 17835,
+        "method": "nearest-rank over execution_jobs.created_at -> started_at (database clock)"
+      },
+      "wallClockUtc": {
+        "submitStartUtc": "2026-09-16T09:21:35Z",
+        "submitEndUtc": "2026-09-16T09:21:35Z",
+        "drainEndUtc": "2026-09-16T09:21:58Z"
+      },
+      "submissionSeconds": 0,
+      "drainSeconds": 23,
+      "gate": {
+        "criterion": "queue latency p95 <= 60 s (confirmed P6-07 budget)",
+        "budgetP95Millis": 60000,
+        "measuredP95Millis": 17835,
+        "verdict": "pass"
+      },
+      "apiProbe": {
+        "jobId": "1",
+        "jobStatus": "SUCCEEDED",
+        "logEndpointStatus": 200,
+        "logCursorItems": 0
+      },
+      "stepCompletedUtc": "2026-09-16T09:21:58Z"
+    },
+    {
+      "name": "boundary-plus-one",
+      "users": [
+        "p607-load-u1",
+        "p607-load-u2",
+        "p607-load-u3",
+        "p607-load-u4",
+        "p607-load-u5",
+        "p607-load-u6"
+      ],
+      "jobsPerUser": 2,
+      "jobSeconds": 2,
+      "jobs": [
+        {
+          "id": "11",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u3",
+          "queueLatencyMillis": 776,
+          "executionMillis": 2035
+        },
+        {
+          "id": "12",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u1",
+          "queueLatencyMillis": 780,
+          "executionMillis": 4059
+        },
+        {
+          "id": "13",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u4",
+          "queueLatencyMillis": 786,
+          "executionMillis": 8094
+        },
+        {
+          "id": "14",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u6",
+          "queueLatencyMillis": 8889,
+          "executionMillis": 2033
+        },
+        {
+          "id": "15",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u5",
+          "queueLatencyMillis": 783,
+          "executionMillis": 6079
+        },
+        {
+          "id": "16",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u2",
+          "queueLatencyMillis": 8892,
+          "executionMillis": 4056
+        },
+        {
+          "id": "17",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u3",
+          "queueLatencyMillis": 8860,
+          "executionMillis": 8107
+        },
+        {
+          "id": "18",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u1",
+          "queueLatencyMillis": 16988,
+          "executionMillis": 8089
+        },
+        {
+          "id": "19",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u6",
+          "queueLatencyMillis": 16982,
+          "executionMillis": 4054
+        },
+        {
+          "id": "20",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u2",
+          "queueLatencyMillis": 16978,
+          "executionMillis": 2033
+        },
+        {
+          "id": "21",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u5",
+          "queueLatencyMillis": 8858,
+          "executionMillis": 6082
+        },
+        {
+          "id": "22",
+          "status": "SUCCEEDED",
+          "user": "p607-load-u4",
+          "queueLatencyMillis": 16985,
+          "executionMillis": 6072
+        }
+      ],
+      "statusCounts": {
+        "SUCCEEDED": 12
+      },
+      "allSucceeded": true,
+      "queueLatencyMillis": {
+        "samples": 12,
+        "p50Millis": 8860,
+        "p95Millis": 16988,
+        "maxMillis": 16988,
+        "method": "nearest-rank over execution_jobs.created_at -> started_at (database clock)"
+      },
+      "wallClockUtc": {
+        "submitStartUtc": "2026-09-16T09:21:58Z",
+        "submitEndUtc": "2026-09-16T09:21:58Z",
+        "drainEndUtc": "2026-09-16T09:22:23Z"
+      },
+      "submissionSeconds": 0,
+      "drainSeconds": 25,
+      "gate": {
+        "criterion": "all jobs SUCCEEDED with zero errors (boundary+1 functional gate)",
+        "verdict": "pass"
+      },
+      "stepCompletedUtc": "2026-09-16T09:22:23Z"
+    }
+  ],
+  "checks": [
+    {
+      "name": "isolated stack on the container engine (mysql:8.4 on a throwaway loopback port)",
+      "passed": true,
+      "detail": "colima-apphub | OSType linux | server 29.2.1; 127.0.0.1:33310->3306; api on 127.0.0.1:8087"
+    },
+    {
+      "name": "schema migrated with the production SchemaMigrator entry point",
+      "passed": true,
+      "detail": "migrate exit 0; Flyway disabled (APPHUB_FLYWAY_ENABLED=false)"
+    },
+    {
+      "name": "runner registered and drive loop started before any job was submitted",
+      "passed": true,
+      "detail": "identity p607-load-runner-1, max 4 jobs per pass, idle 2s"
+    },
+    {
+      "name": "confirmed-budget: all 10 jobs SUCCEEDED (zero errors)",
+      "passed": true,
+      "detail": "statuses {'SUCCEEDED': 10}"
+    },
+    {
+      "name": "confirmed-budget: queue latency p95 within the 60 s budget",
+      "passed": true,
+      "detail": "p95 17835 ms (p50 9717 ms, max 17835 ms) over 10 samples, nearest-rank"
+    },
+    {
+      "name": "boundary+1: all 12 jobs SUCCEEDED with 6 concurrent users (one past the budget)",
+      "passed": true,
+      "detail": "statuses {'SUCCEEDED': 12}"
+    },
+    {
+      "name": "API serves the job view and the job log of a completed under-load job",
+      "passed": true,
+      "detail": "job 1: status SUCCEEDED, logs HTTP 200"
+    }
+  ],
+  "verdict": "pass",
+  "notes": [
+    "The runner claims at most 4 jobs per pass and executes them serially; a busy pass is followed immediately by the next claim, so queue latency is the pass cadence plus the work in front of the job.",
+    "The boundary+1 phase asserts function only (all jobs succeed, zero errors); its latency record carries no budget assertion.",
+    "The aged-queue alert stays at 1800s, far above the measured p95; the observation window is 60s and unchanged by P6-07.",
+    "The environment records the two jar digests the drill actually ran, so the evidence is bound to exact artifacts."
+  ]
+}

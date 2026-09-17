@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="59" failures="0" errors="0" skipped="0">
+  <testsuite name="src/api/endpoints.test.ts" timestamp="2026-09-15T12:29:47.012Z" tests="32" failures="0" errors="0" skipped="0" time="0.011026541">
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; submit sends exactly {targetId, version, configVersionId} with If-Match and an idempotency key" time="0.00241725" />
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list carries targetId and paging as a GET on the same history path" time="0.000572458" />
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list without a query reads the first page without inventing parameters" time="0.000274333" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; rollback sends {releaseId} with the target If-Match and an idempotency key" time="0.0003295" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; healthCheck is a bodyless POST with an idempotency key" time="0.000284041" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; createPlan posts the whitelist targets without a version" time="0.000289458" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; confirm posts the frozen planId + version with an idempotency key" time="0.000298958" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; read passes relativePath as a query parameter" time="0.000788875" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; write sends {relativePath, content} with the file If-Match" time="0.000615792" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runService posts to /runs with an idempotency key" time="0.000371084" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runCommand posts to /commands with an idempotency key" time="0.000263292" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs omits the cursor parameter on the first read" time="0.000159416" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs passes the cursor for continuation reads" time="0.000152125" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list passes only the declared query parameters" time="0.000134625" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list without a query stays a bare GET on /jobs" time="0.00010025" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; get reads one exact task by id" time="0.000145084" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; auth.me is a GET on /auth/me" time="0.000105833" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setFavorite sends {favorite: true}" time="0.000131166" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setTags sends {tags} with the project If-Match" time="0.000138292" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; savePortal sends the portal input with the portal If-Match" time="0.000632959" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; archive is a POST with If-Match and no body" time="0.000213917" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; members is a GET on /projects/{id}/members" time="0.000146875" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; setMember sends exactly {userId, projectRole, capabilities} with the project If-Match" time="0.000158083" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; list carries the required relativePath query parameter" time="0.000119792" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; get reads one exact immutable version by id" time="0.000098417" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; create posts exactly the CAS body and never a mask" time="0.000224167" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; secrets list is a paged GET that only returns metadata" time="0.000185625" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; list is a paged GET on /roots" time="0.000094625" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; create sends exactly {name, path}" time="0.000119875" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; scan is a bodyless POST with an idempotency key" time="0.000126667" />
+    <testcase classname="src/api/endpoints.test.ts" name="ai explanations &gt; explain sends exactly {projectId, prompt} - the frozen body has no jobId required and no version headers" time="0.000145916" />
+    <testcase classname="src/api/endpoints.test.ts" name="ai explanations &gt; explain attaches jobId only when one is provided" time="0.000087209" />
+  </testsuite>
+  <testsuite name="src/components/ai-assistant.test.tsx" timestamp="2026-09-15T12:29:47.013Z" tests="9" failures="0" errors="0" skipped="0" time="0.054047917">
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; submits the project and the attached job, then renders the answer with its auditable trace id" time="0.028944875" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; sends jobId only when a job is attached and states the derived context before submitting" time="0.005846125" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; discloses a truncated log context instead of hiding the bound" time="0.004436875" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; shows the honest unavailable wording on 503 and fabricates nothing" time="0.003962917" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; reports an upstream timeout as a timeout, not as advice" time="0.003868667" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; names the two quota dimensions when the request is rate limited" time="0.004290875" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; asks for a project instead of offering an unbound request" time="0.0014115" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; renders nothing while closed" time="0.000335209" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="describeAiError &gt; keeps AI-specific statuses and falls back to shared wording for everything else" time="0.000388666" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="9.989" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="aDerivedMinimalContextIsSentAndTheReplyCarriesTheTraceIdWithNoStore" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="1.158" />
+    <testcase name="aSameProjectJobAddsOnlyStoredObservationsAndTheRedactedLogTail" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.322" />
+    <testcase name="anOverlongLogSendsOnlyTheBoundedNewestTailAndReportsTruncation" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.325" />
+    <testcase name="foreignProjectsJobsAndAnonymousCallersAreRefusedWithoutAnUpstreamCall" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.744" />
+    <testcase name="invalidInputIsRefusedBeforeAnyUpstreamCall" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.38" />
+    <testcase name="everyAnswerIsAuditedWithProvenanceAndWithoutThePromptOrAnswerText" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.324" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest" time="14.288" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="aRejectingUpstreamBecomesASanitized503AndIsAuditedAsFailure" classname="dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest" time="1.896" />
+    <testcase name="aSlowUpstreamBecomesA504WithinTheConfiguredBound" classname="dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest" time="1.34" />
+    <testcase name="theUserQuotaRefusesTheFourthRequestWithoutReachingTheUpstream" classname="dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest" time="0.468" />
+    <testcase name="theProjectQuotaRefusesAcrossUsersWithoutReachingTheUpstream" classname="dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest" time="0.339" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.ai.AiQuotaLimiterTest" time="0.004" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="invalidConfigurationIsRefusedAtConstruction" classname="dev.apphub.api.ai.AiQuotaLimiterTest" time="0.001" />
+    <testcase name="requestsBeyondTheBoundAreRefusedUntilTheWindowExpires" classname="dev.apphub.api.ai.AiQuotaLimiterTest" time="0.001" />
+    <testcase name="aFullTableRefusesNewKeysWithoutGrowing" classname="dev.apphub.api.ai.AiQuotaLimiterTest" time="0.001" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.ai.AiUpstreamClientTest" time="2.519" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="aSlowUpstreamIsATimeoutNotAnAnswer" classname="dev.apphub.api.ai.AiUpstreamClientTest" time="1.002" />
+    <testcase name="aSuccessfulCallCarriesTheKeyInTheUrlButNotInTheAnswer" classname="dev.apphub.api.ai.AiUpstreamClientTest" time="1.505" />
+    <testcase name="anUnconfiguredKeyFailsClosedWithoutAnyRequest" classname="dev.apphub.api.ai.AiUpstreamClientTest" time="0.0" />
+    <testcase name="anEmptyOrMalformedUpstreamAnswerIsNeverFabricated" classname="dev.apphub.api.ai.AiUpstreamClientTest" time="0.004" />
+    <testcase name="aRejectingUpstreamBecomesServiceUnavailableWithSanitizedDetail" classname="dev.apphub.api.ai.AiUpstreamClientTest" time="0.002" />
+  </testsuite>
+</testsuites>

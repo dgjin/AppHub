@@ -1,0 +1,135 @@
+{
+  "exportedAt": "2026-09-17T03:24:45.126Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "tool": "tools/legacy-export.ts",
+  "readOnly": true,
+  "methodsUsed": [
+    "GET"
+  ],
+  "endpoints": [
+    {
+      "path": "/api/system/info",
+      "url": "http://127.0.0.1:3000/api/system/info",
+      "note": "runtime metadata for the legacy process",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 243,
+      "sha256": "e0049a5c0162e7578bf3899da0e55ec371354885d22d6d95c216e584291c9778",
+      "truncated": false,
+      "topLevelKeys": [
+        "activeProjects",
+        "allocatedPorts",
+        "cpuLoad",
+        "diskFreeGb",
+        "gitVersion",
+        "memUsagePercent",
+        "nodeVersion",
+        "pythonVersion",
+        "targetDirectory",
+        "totalProjects"
+      ],
+      "itemCount": null
+    },
+    {
+      "path": "/api/deployments",
+      "url": "http://127.0.0.1:3000/api/deployments",
+      "note": "in-memory deployment records",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 19911,
+      "sha256": "1a9ac3e9f1b2cbddbcaa99988c5c261af00832b12d3a99f110d05abe7edd2dbe",
+      "truncated": false,
+      "topLevelKeys": [],
+      "itemCount": 34
+    }
+  ],
+  "refusedPaths": [
+    {
+      "path": "/api/projects",
+      "reason": "rescans the filesystem and can seed sample directories; not a read"
+    },
+    {
+      "path": "/api/projects/activity",
+      "reason": "fabricates and stores baseline history when none exists"
+    },
+    {
+      "path": "/api/projects/file",
+      "reason": "returns arbitrary file contents, including .env secrets"
+    },
+    {
+      "path": "/api/portal/health-probe",
+      "reason": "performs outbound network probes"
+    },
+    {
+      "path": "/api/projects/seed",
+      "reason": "writes sample projects"
+    },
+    {
+      "path": "/api/projects/run",
+      "reason": "starts processes"
+    },
+    {
+      "path": "/api/projects/stop",
+      "reason": "stops processes"
+    },
+    {
+      "path": "/api/projects/clean",
+      "reason": "deletes directories"
+    },
+    {
+      "path": "/api/projects/favorite",
+      "reason": "writes favorites"
+    },
+    {
+      "path": "/api/projects/tags",
+      "reason": "writes tags"
+    },
+    {
+      "path": "/api/deployments/trigger",
+      "reason": "triggers a deployment"
+    },
+    {
+      "path": "/api/deployments/rollback",
+      "reason": "triggers a rollback"
+    },
+    {
+      "path": "/api/deployments/config",
+      "reason": "writes deployment configuration"
+    },
+    {
+      "path": "/api/portal/config",
+      "reason": "writes portal configuration"
+    },
+    {
+      "path": "/api/terminal/exec",
+      "reason": "executes a shell command"
+    },
+    {
+      "path": "/api/ai/explain",
+      "reason": "sends project content to a third party"
+    }
+  ],
+  "gaps": [
+    {
+      "area": "project inventory",
+      "reason": "only reachable through /api/projects, which rescans and may seed"
+    },
+    {
+      "area": "favorites and tags",
+      "reason": "stored in mutable maps with no side-effect-free read route"
+    },
+    {
+      "area": "portal configuration",
+      "reason": "only readable as part of the side-effecting project scan"
+    },
+    {
+      "area": "script definitions",
+      "reason": "derived during the side-effecting project scan"
+    },
+    {
+      "area": "file contents",
+      "reason": "the only route returns arbitrary paths including .env secrets"
+    }
+  ],
+  "sourceDigest": "09963409a3f68ed8adb35ba3fc228bb7a36b863effa6deb75ccc03681bbfed43"
+}

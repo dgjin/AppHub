@@ -1,0 +1,50 @@
+{
+  "recordedAt": "2026-09-13T17:12:26.112096+00:00",
+  "environment": "macOS-Zulu21.0.12.1-isolated-MySQL8.4.11",
+  "selectedSuites": [],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.BootstrapStartupIntegrationTest.xml",
+      "sha256": "bfdb79e1926dd07bf42d9c138ea62dac320c9c5a12d3807eec9ebe42eb251f7f"
+    },
+    {
+      "file": "TEST-dev.apphub.api.SecurityHttpIntegrationTest.xml",
+      "sha256": "23e948ea2e2601ba501ec4c1864753d65a507cb5170961e5ac5d58f60e97bf7d"
+    },
+    {
+      "file": "TEST-dev.apphub.api.SecurityPolicyTest.xml",
+      "sha256": "673d5d7e28db5ffbbd02f60b710b2074ff591afd4665a7577954d7cf97e4320f"
+    },
+    {
+      "file": "TEST-dev.apphub.core.audit.AuditEventTest.xml",
+      "sha256": "7bf02dc23ff34dea0339bd2bd6ae6183f0c9e769338eaf342e56a51f2194f57b"
+    },
+    {
+      "file": "TEST-dev.apphub.core.audit.AuditServiceTest.xml",
+      "sha256": "efe2a13a780c7d9975831c8e97c22b5337151b1b311fcebc2e85e1465742dcdd"
+    },
+    {
+      "file": "TEST-dev.apphub.core.authorization.ProjectPolicyTest.xml",
+      "sha256": "359049d01f39c0ec9a252448512a266eb8426353c965ff19625f29ffb9823b43"
+    },
+    {
+      "file": "TEST-dev.apphub.core.error.DomainExceptionTest.xml",
+      "sha256": "a76352a8df7c69297f55360429195c4939d08213d2c92c40df0d2a8a08a5bef5"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.AppUserTest.xml",
+      "sha256": "ac615b0f9089555b8f3cc23929a82a2c1214c66435f4696247c97787539f0dbb"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.IdentityAndAuditMySqlTest.xml",
+      "sha256": "f75b90e1a17cab7470fb8face8248134f3e8ae0664e2013668c230964c6ec988"
+    }
+  ],
+  "totals": {
+    "tests": 12571,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

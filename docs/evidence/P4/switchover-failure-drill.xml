@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="22" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.core.execution.ManagedProcessStopperTest" time="10.492" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="aVerifiedTreeReceivesTerminateAndIsConfirmedStopped" classname="dev.apphub.core.execution.ManagedProcessStopperTest" time="0.147" />
+    <testcase name="aTreeThatIgnoresTerminateIsKilledWithinTheSecondGraceAndConfirmed" classname="dev.apphub.core.execution.ManagedProcessStopperTest" time="10.22" />
+    <testcase name="aDifferentBootIdIsOnlyCheckedWhereThePlatformExposesOne" classname="dev.apphub.core.execution.ManagedProcessStopperTest" time="0.111" />
+    <testcase name="anAlreadyGoneProcessIsAConfirmedStop" classname="dev.apphub.core.execution.ManagedProcessStopperTest" time="0.006" />
+    <testcase name="aReusedPidWithADifferentStartInstantIsNeverSignalled" classname="dev.apphub.core.execution.ManagedProcessStopperTest" time="0.003" />
+    <testcase name="aRecordWithoutAUsableIdentityIsNeverSignalled" classname="dev.apphub.core.execution.ManagedProcessStopperTest" time="0.002" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="12.573" tests="11" errors="0" skipped="0" failures="0">
+    <testcase name="aFailingBuildLeavesTheActiveReleaseUntouchedAndPublishesNothing" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.722" />
+    <testcase name="aDeployJobWithoutItsDeploymentRowIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.257" />
+    <testcase name="aMissingOrEmptyArtifactIsRefusedInsteadOfBeingRegisteredAsARelease" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.505" />
+    <testcase name="aBuildScriptWithdrawnAfterEnqueueIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.294" />
+    <testcase name="aSuccessfulBuildPublishesOneVerifiedReleaseAndTheSwitchoverMakesItActive" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="1.195" />
+    <testcase name="aPayloadWithoutItsFrozenLabelIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.327" />
+    <testcase name="aLabelAlreadyRegisteredForTheTargetIsRefusedAfterTheBuildButBeforeStoring" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.301" />
+    <testcase name="aCancelledBuildIsConfirmedStoppedAndNeverPublishes" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.594" />
+    <testcase name="anUnconfirmedStopKeepsTheTargetLeaseAndBlocksTheNextDeploy" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.348" />
+    <testcase name="twoConcurrentDeploysOfOneTargetProduceExactlyOneWinner" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="3.205" />
+    <testcase name="aTargetHeldByAnotherDeployRefusesTheSecondOneBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.319" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.SwitchoverMySqlTest" time="20.186" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="anUnrecoverablePreviousReleaseRefusesTheSwitchBeforeAnythingIsStopped" classname="dev.apphub.runner.execution.SwitchoverMySqlTest" time="1.058" />
+    <testcase name="anInstanceWhoseExitCannotBeConfirmedFreezesTheTargetAndKeepsItsLease" classname="dev.apphub.runner.execution.SwitchoverMySqlTest" time="0.557" />
+    <testcase name="aHealthyNewReleaseStopsTheVerifiedOldInstanceAndSwitchesBehindTheConfirmedHealth" classname="dev.apphub.runner.execution.SwitchoverMySqlTest" time="1.497" />
+    <testcase name="aNewReleaseThatNeverBecomesHealthyIsStoppedAndThePreviousReleaseComesBackHealthy" classname="dev.apphub.runner.execution.SwitchoverMySqlTest" time="7.389" />
+    <testcase name="aFailedNewReleaseWithoutAPreviousReleaseFailsTheDeploymentWithoutARecovery" classname="dev.apphub.runner.execution.SwitchoverMySqlTest" time="5.245" />
+  </testsuite>
+</testsuites>

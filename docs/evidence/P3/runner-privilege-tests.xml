@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="20" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.execution.JobSubmissionHttpIntegrationTest" time="9.775" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="submissionPinsTheVersionAndBindsEachParameterToASingleArgvElement" classname="dev.apphub.api.execution.JobSubmissionHttpIntegrationTest" time="1.823" />
+    <testcase name="parametersAndDefinitionsAreValidatedBeforeAnythingIsQueued" classname="dev.apphub.api.execution.JobSubmissionHttpIntegrationTest" time="0.713" />
+    <testcase name="aPinnedVersionSurvivesLaterAppendsAndSecretBearingConfigsNeedSecretUse" classname="dev.apphub.api.execution.JobSubmissionHttpIntegrationTest" time="0.877" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.RunnerFoundationTest" time="8.047" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="startsWithoutWebServerOrMigrationPrivileges" classname="dev.apphub.runner.RunnerFoundationTest" time="0.247" />
+    <testcase name="databaseDeniesSchemaAndIdentityMutations" classname="dev.apphub.runner.RunnerFoundationTest" time="0.021" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.JobExecutionPlanTest" time="0.007" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="aPayloadCannotEscapeTheProjectDirectory" classname="dev.apphub.runner.execution.JobExecutionPlanTest" time="0.001" />
+    <testcase name="buildsTheExactArgvWithAnEnvironmentThatNeverInherits" classname="dev.apphub.runner.execution.JobExecutionPlanTest" time="0.004" />
+    <testcase name="malformedPayloadsAreRefusedRatherThanGuessed" classname="dev.apphub.runner.execution.JobExecutionPlanTest" time="0.001" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.ProcessRunnerTest" time="0.44" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="argumentsArePassedAsElementsAndNeverInterpretedByAShell" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.011" />
+    <testcase name="theChildSeesOnlyTheEnvironmentItWasGiven" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.005" />
+    <testcase name="anUnresolvableExecutableOrMissingDirectoryIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.001" />
+    <testcase name="aTimedOutProcessIsKilledAndNeverReportedAsFinished" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.411" />
+    <testcase name="aNonZeroExitIsReportedAsSuchAndNotAsSuccess" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.011" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="8.934" tests="7" errors="0" skipped="0" failures="0">
+    <testcase name="aNonZeroExitIsRecordedAsFailedWithTheCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.619" />
+    <testcase name="shellMetacharactersInsideAnArgumentAreNeverSplitOrInterpreted" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.104" />
+    <testcase name="aTimedOutProcessIsConfirmedKilledAndOnlyThenMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.131" />
+    <testcase name="aJobTypeThisRunnerCannotExecuteIsFrozenRatherThanLeftRunningOrDropped" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.136" />
+    <testcase name="aScriptDisabledAfterEnqueueIsRefusedAtClaimTime" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.112" />
+    <testcase name="aCommandJobRunsLogsAndReportsItsExitCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.103" />
+    <testcase name="reconcileFreezesWorkWhoseHolderDisappeared" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.446" />
+  </testsuite>
+</testsuites>

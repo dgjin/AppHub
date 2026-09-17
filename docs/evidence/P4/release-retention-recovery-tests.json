@@ -1,0 +1,50 @@
+{
+  "recordedAt": "2026-09-14T16:09:29.507160+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.ProjectSchemaMySqlTest",
+    "dev.apphub.core.release.ArtifactStoreTest",
+    "dev.apphub.api.project.RollbackHttpIntegrationTest",
+    "dev.apphub.api.project.TargetRegistryHttpIntegrationTest",
+    "dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest",
+    "dev.apphub.runner.execution.RunnerJobLoopMySqlTest",
+    "dev.apphub.runner.execution.RollbackMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest.xml",
+      "sha256": "da2a0bef74e3d8f987a10aa2c3fbfc2ebda69885eb3bc04ca705716e631d5e23"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.RollbackHttpIntegrationTest.xml",
+      "sha256": "3a291a95fcc11a83a5c0c9d6f082b8b0466403f27d5e3f8e8de8ba8a2e325cca"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.TargetRegistryHttpIntegrationTest.xml",
+      "sha256": "b8cbe11467d18954bcc652d15f67102111d4c74b5cf0a85a8f5585afe89ce724"
+    },
+    {
+      "file": "TEST-dev.apphub.core.ProjectSchemaMySqlTest.xml",
+      "sha256": "1c1e975410c4013da61efac0f525651107a2d39459e484425033aebbeaf225ed"
+    },
+    {
+      "file": "TEST-dev.apphub.core.release.ArtifactStoreTest.xml",
+      "sha256": "b729d137b16e1d32394f50aa40e5ca1bc6e4d3ad1af603d6e85112e029e60382"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RollbackMySqlTest.xml",
+      "sha256": "1607b063e1e4fd5f58f897d0e4085969161a2fd1ecb9ec8880461a14e03ed638"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerJobLoopMySqlTest.xml",
+      "sha256": "43d664583f2866677398f4dee24a886e4ba7376c8af5da5c834ab507ee5d5167"
+    }
+  ],
+  "totals": {
+    "tests": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

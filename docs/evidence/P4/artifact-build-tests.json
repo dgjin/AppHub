@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-09-14T11:57:34.142674+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.release.ArtifactStoreTest",
+    "dev.apphub.api.project.DeploymentEnqueueHttpIntegrationTest",
+    "dev.apphub.runner.execution.DeploymentBuildMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.project.DeploymentEnqueueHttpIntegrationTest.xml",
+      "sha256": "2db10f44757b92afd42d40a40368cc4f3581172221fcdca80c2ad16164caa7bf"
+    },
+    {
+      "file": "TEST-dev.apphub.core.release.ArtifactStoreTest.xml",
+      "sha256": "18bed212991091399030e4852aba91e34472d5375ad54b3fb20248526ba3c347"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.DeploymentBuildMySqlTest.xml",
+      "sha256": "b7822d7fb27ef9019871b802197fa60fe8b4e6377c337298f838b47c17ba57ca"
+    }
+  ],
+  "totals": {
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

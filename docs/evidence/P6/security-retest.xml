@@ -1,0 +1,133 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="96" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.SecurityHttpIntegrationTest" time="23.894" tests="21" errors="0" skipped="0" failures="0">
+    <testcase name="bootstrapCreatesOneHashedAdminAndNeverResetsAnExistingPassword" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.32" />
+    <testcase name="anonymousAndInvalidCsrfRequestsFailWithoutEnumeratingUsers" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.973" />
+    <testcase name="loginRotatesJdbcSessionClearsCsrfAndLogoutInvalidatesIt" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.39" />
+    <testcase name="lastEnabledAdministratorCannotBeDisabledOrDemoted" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.472" />
+    <testcase name="adminsCreateListAndUpdateUsersWithValidationAndUniqueNames" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.846" />
+    <testcase name="ordinaryUsersCannotAccessAdminActuatorOrDocumentation" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.293" />
+    <testcase name="disablingAccountRevokesAnExistingSessionAndHidesAccountStatusOnLogin" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.633" />
+    <testcase name="roleChecksUseDatabaseRatherThanTheRoleAtLogin" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.133" />
+    <testcase name="concurrentDemotionsCannotRemoveBothAdministrators" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.147" />
+    <testcase name="passwordPolicyUsesUtf8BytesAndNeverAcceptsBcryptTruncation" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.36" />
+    <testcase name="errorsAreProblemDetailsAndNeverReturnSqlStackOrRequestSecrets" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.343" />
+    <testcase name="cookieHeadersTraceAndCorsDefaultsAreSafeAndBasicIsDisabled" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.012" />
+    <testcase name="idleAndAbsoluteSessionExpiryRejectCookieReplay" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.524" />
+    <testcase name="failedReloginPermanentlyClearsPreviouslyAuthenticatedSession" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.959" />
+    <testcase name="lateSessionPersistenceAfterDisableAndReenableCannotReviveAuthentication" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.112" />
+    <testcase name="auditWriteFailuresNeverPreserveLoginOrLogoutAuthentication" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.803" />
+    <testcase name="accountUpdatesRequireAnExactVersionAndNeverOverwriteStaleState" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.655" />
+    <testcase name="generatedOpenApiDeclaresRequiredAccountVersionHeader" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.267" />
+    <testcase name="providerLookupFailureRevokesPreviousAuthenticationWithoutLeakingDetails" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.536" />
+    <testcase name="providerPasswordMatchFailureRevokesPreviousAuthenticationWithoutLeakingDetails" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.539" />
+    <testcase name="excessiveLoginAttemptsAreRejectedWith429AndRetryAfter" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.478" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.SecurityPolicyTest" time="0.007" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="serializablePrincipalContainsIdentityButNoPasswordOrRoleSnapshot" classname="dev.apphub.api.SecurityPolicyTest" time="0.001" />
+    <testcase name="boundedRateLimitExpiresEntriesWithoutEvictingActiveLimits" classname="dev.apphub.api.SecurityPolicyTest" time="0.004" />
+    <testcase name="passwordLimitsAreInBytesAndDtosNeverPrintPasswords" classname="dev.apphub.api.SecurityPolicyTest" time="0.0" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="9.15" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="aDerivedMinimalContextIsSentAndTheReplyCarriesTheTraceIdWithNoStore" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="1.073" />
+    <testcase name="aSameProjectJobAddsOnlyStoredObservationsAndTheRedactedLogTail" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.279" />
+    <testcase name="anOverlongLogSendsOnlyTheBoundedNewestTailAndReportsTruncation" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.301" />
+    <testcase name="foreignProjectsJobsAndAnonymousCallersAreRefusedWithoutAnUpstreamCall" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.599" />
+    <testcase name="invalidInputIsRefusedBeforeAnyUpstreamCall" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.32" />
+    <testcase name="everyAnswerIsAuditedWithProvenanceAndWithoutThePromptOrAnswerText" classname="dev.apphub.api.ai.AiExplanationHttpIntegrationTest" time="0.283" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.config.ConfigVersionHttpIntegrationTest" time="9.136" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="omittedKeysAreKeptAndSecretReferencesRequireTheirOwnCapability" classname="dev.apphub.api.config.ConfigVersionHttpIntegrationTest" time="1.679" />
+    <testcase name="invalidChangesAreRefusedWithoutPartialSaves" classname="dev.apphub.api.config.ConfigVersionHttpIntegrationTest" time="0.514" />
+    <testcase name="historyIsImmutableAndReadableWithoutRevealingSecrets" classname="dev.apphub.api.config.ConfigVersionHttpIntegrationTest" time="0.362" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.execution.JobLogHttpIntegrationTest" time="8.103" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="outputIsAuthorizedPerChunkAndStoredOutsideTheDatabase" classname="dev.apphub.api.execution.JobLogHttpIntegrationTest" time="1.386" />
+    <testcase name="cursorsAreSignedJobBoundAndExpiringAndOutputIsRedacted" classname="dev.apphub.api.execution.JobLogHttpIntegrationTest" time="0.332" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.file.ControlledFileHttpIntegrationTest" time="12.934" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="secretAliasesAndInvalidPathsAreRefusedForEveryone" classname="dev.apphub.api.file.ControlledFileHttpIntegrationTest" time="1.794" />
+    <testcase name="linkEscapesAreRefused" classname="dev.apphub.api.file.ControlledFileHttpIntegrationTest" time="0.335" />
+    <testcase name="writesNeedAPreconditionAndReplaceAtomicallyWithoutLeakingSecrets" classname="dev.apphub.api.file.ControlledFileHttpIntegrationTest" time="1.111" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest" time="9.1" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="aWithdrawnAuthorizationRefusesTheSubmissionAndItsReplayUntilItIsRestored" classname="dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest" time="1.723" />
+    <testcase name="theStoredTargetEnvironmentSelectsWhichCapabilityTheSubmissionNeeds" classname="dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest" time="0.343" />
+    <testcase name="theRollbackSubmissionAppliesTheSameTargetLevelCapabilities" classname="dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest" time="0.358" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.ScriptHttpIntegrationTest" time="9.535" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAdminsMayRegisterAndUnsafeDefinitionsAreRejected" classname="dev.apphub.api.project.ScriptHttpIntegrationTest" time="1.529" />
+    <testcase name="versionsAreAppendOnlyPinnedAndImmutable" classname="dev.apphub.api.project.ScriptHttpIntegrationTest" time="0.341" />
+    <testcase name="metadataRolesAndArchiveRulesAreEnforced" classname="dev.apphub.api.project.ScriptHttpIntegrationTest" time="0.938" />
+    <testcase name="scriptReadsAreScopedAndConcealed" classname="dev.apphub.api.project.ScriptHttpIntegrationTest" time="0.313" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="9.622" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="freeFormCommandsUnsupportedDriversAndUnapprovedReferencesAreRefused" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="2.463" />
+    <testcase name="theRegistryTagGuardsConcurrentEditsAndProtectedTargetsCannotBeRemoved" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="0.417" />
+    <testcase name="theLastTargetCanBeRemovedWithoutStoppingAnythingImplicitly" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="0.274" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.secret.SecretHttpIntegrationTest" time="9.385" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="onlySecretManageMayChangeValuesAndMasksAreNeverStored" classname="dev.apphub.api.secret.SecretHttpIntegrationTest" time="1.749" />
+    <testcase name="onlySecretRevealReturnsPlaintextAndTheAuditNeverCarriesIt" classname="dev.apphub.api.secret.SecretHttpIntegrationTest" time="1.121" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.execution.HealthProbeTest" time="0.443" tests="9" errors="0" skipped="0" failures="0">
+    <testcase name="downWhenThePathAnswersOutside2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.053" />
+    <testcase name="downWhenTheAnswerTakesLongerThanTheRegisteredTimeout" classname="dev.apphub.core.execution.HealthProbeTest" time="0.305" />
+    <testcase name="downWhenNothingListensOnTheRegisteredPort" classname="dev.apphub.core.execution.HealthProbeTest" time="0.002" />
+    <testcase name="aRedirectIsNeverFollowedAndCountsAsNot2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.002" />
+    <testcase name="hostileRedirectLocationsAreNeverFollowedByTheProbe" classname="dev.apphub.core.execution.HealthProbeTest" time="0.006" />
+    <testcase name="upWhenTheRegisteredPathAnswersWith2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.003" />
+    <testcase name="registrationAcceptsExactlyThePathsTheProbeCouldAttempt" classname="dev.apphub.core.execution.HealthProbeTest" time="0.004" />
+    <testcase name="unsafeOrUnusableProbeTargetsAreRefusedAsInvalid" classname="dev.apphub.core.execution.HealthProbeTest" time="0.001" />
+    <testcase name="everyRequestGoesToTheRegisteredLoopbackDestinationOnly" classname="dev.apphub.core.execution.HealthProbeTest" time="0.002" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.secret.SecretStoreTest" time="0.017" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="aTamperedBodyOrADifferentVersionContextFailsClosed" classname="dev.apphub.core.secret.SecretStoreTest" time="0.01" />
+    <testcase name="storedBytesNeverContainThePlaintextAndRoundTripExactly" classname="dev.apphub.core.secret.SecretStoreTest" time="0.004" />
+    <testcase name="aStorageKeyCannotEscapeTheConfiguredDirectory" classname="dev.apphub.core.secret.SecretStoreTest" time="0.001" />
+    <testcase name="unconfiguredStoreRefusesEveryOperation" classname="dev.apphub.core.secret.SecretStoreTest" time="0.001" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.RunnerFoundationTest" time="7.396" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="startsWithoutWebServerOrMigrationPrivileges" classname="dev.apphub.runner.RunnerFoundationTest" time="0.315" />
+    <testcase name="databaseDeniesSchemaAndIdentityMutations" classname="dev.apphub.runner.RunnerFoundationTest" time="0.016" />
+    <testcase name="executionTimeRechecksRunUnderTheLeastPrivilegeAccount" classname="dev.apphub.runner.RunnerFoundationTest" time="0.005" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.JobExecutionPlanTest" time="0.006" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="aPayloadCannotEscapeTheProjectDirectory" classname="dev.apphub.runner.execution.JobExecutionPlanTest" time="0.002" />
+    <testcase name="buildsTheExactArgvWithAnEnvironmentThatNeverInherits" classname="dev.apphub.runner.execution.JobExecutionPlanTest" time="0.003" />
+    <testcase name="malformedPayloadsAreRefusedRatherThanGuessed" classname="dev.apphub.runner.execution.JobExecutionPlanTest" time="0.0" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.ProcessRunnerTest" time="2.646" tests="9" errors="0" skipped="0" failures="0">
+    <testcase name="aCancelledProcessIsStoppedAndReportedAsCancelledRatherThanTimedOut" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.267" />
+    <testcase name="argumentsArePassedAsElementsAndNeverInterpretedByAShell" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.007" />
+    <testcase name="aTimedOutParentTakesItsDescendantsWithIt" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.522" />
+    <testcase name="killingOneJobNeverSignalsAnUnrelatedProcess" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.532" />
+    <testcase name="theChildSeesOnlyTheEnvironmentItWasGiven" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.01" />
+    <testcase name="anUnresolvableExecutableOrMissingDirectoryIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.001" />
+    <testcase name="aTimedOutProcessIsKilledAndNeverReportedAsFinished" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.511" />
+    <testcase name="aNonZeroExitIsReportedAsSuchAndNotAsSuccess" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.005" />
+    <testcase name="theCapturedIdentityIsTheLiveProcessSoAReusedPidCannotImpersonateIt" classname="dev.apphub.runner.execution.ProcessRunnerTest" time="0.786" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="16.77" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="aCapabilityWithdrawnDuringTheBuildRefusesTheSwitchWithTheOldInstanceUntouched" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="4.818" />
+    <testcase name="aProductionTargetNeedsTheProductionCapabilitySpecifically" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="1.371" />
+    <testcase name="aDowngradedMembershipRefusesTheQueuedDeploy" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="0.342" />
+    <testcase name="aRevokedCapabilityRefusesTheQueuedDeployBeforeAnythingRuns" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="0.27" />
+    <testcase name="aDisabledAccountRefusesTheDeployAndAReEnabledOneRunsItForReal" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="1.173" />
+    <testcase name="aRevokedCapabilityRefusesTheRollbackWithTheRunningInstanceUntouched" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="3.333" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="13.14" tests="12" errors="0" skipped="0" failures="0">
+    <testcase name="aNonZeroExitIsRecordedAsFailedWithTheCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.607" />
+    <testcase name="anUnconfirmedCancelIsFrozenAsUnknownAndNeverMarkedCancelled" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.111" />
+    <testcase name="anUnconfirmedTimeoutIsFrozenAsUnknownAndNeverMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.102" />
+    <testcase name="aSplitHolderCannotOverwriteAnOutcomeFrozenAfterItsLeaseExpired" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="2.146" />
+    <testcase name="shellMetacharactersInsideAnArgumentAreNeverSplitOrInterpreted" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.128" />
+    <testcase name="aTimedOutProcessIsConfirmedKilledAndOnlyThenMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.224" />
+    <testcase name="aJobTypeThisRunnerCannotExecuteIsFrozenRatherThanLeftRunningOrDropped" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.108" />
+    <testcase name="aDatabaseOutageDuringExecutionNeverAbandonsTheRunningProcess" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="2.205" />
+    <testcase name="aScriptDisabledAfterEnqueueIsRefusedAtClaimTime" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.156" />
+    <testcase name="aRunningJobCancelledByTheOperatorIsConfirmedStoppedAndOnlyThenMarkedCancelled" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.392" />
+    <testcase name="aCommandJobRunsLogsAndReportsItsExitCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.13" />
+    <testcase name="reconcileFreezesWorkWhoseHolderDisappeared" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.449" />
+  </testsuite>
+</testsuites>

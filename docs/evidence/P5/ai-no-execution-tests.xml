@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="18" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.ai.AiNoExecutionHttpIntegrationTest" time="11.868" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="maliciousUpstreamAdviceIsReturnedAsInertTextAndExecutesNothing" classname="dev.apphub.api.ai.AiNoExecutionHttpIntegrationTest" time="1.257" />
+    <testcase name="anInjectionStylePromptTravelsOnlyAsUntrustedQuestionText" classname="dev.apphub.api.ai.AiNoExecutionHttpIntegrationTest" time="0.558" />
+  </testsuite>
+  <testsuite name="src/components/ai-assistant.test.tsx" timestamp="2026-09-15T14:05:14.857Z" tests="9" failures="0" errors="0" skipped="0" time="0.054358">
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; submits the project and the attached job, then renders the answer with its auditable trace id" time="0.027391542" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; sends jobId only when a job is attached and states the derived context before submitting" time="0.007397375" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; discloses a truncated log context instead of hiding the bound" time="0.004827334" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; shows the honest unavailable wording on 503 and fabricates nothing" time="0.004004583" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; reports an upstream timeout as a timeout, not as advice" time="0.004234916" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; names the two quota dimensions when the request is rate limited" time="0.003806" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; asks for a project instead of offering an unbound request" time="0.001390458" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; renders nothing while closed" time="0.000341708" />
+    <testcase classname="src/components/ai-assistant.test.tsx" name="describeAiError &gt; keeps AI-specific statuses and falls back to shared wording for everything else" time="0.000394292" />
+  </testsuite>
+  <testsuite name="src/components/ai-no-execution.test.tsx" timestamp="2026-09-15T14:05:14.857Z" tests="7" failures="0" errors="0" skipped="0" time="0.041297625">
+    <testcase classname="src/components/ai-no-execution.test.tsx" name="hostile advice stays inert in the panel &gt; renders malicious output verbatim as text: no injected nodes, no executed scripts, no action buttons" time="0.029012708" />
+    <testcase classname="src/components/ai-no-execution.test.tsx" name="hostile advice stays inert in the panel &gt; an injection-style prompt travels only to the AI endpoint and still executes nothing" time="0.007459459" />
+    <testcase classname="src/components/ai-no-execution.test.tsx" name="source-level no-execution guards &gt; no browser module injects raw HTML or evaluates strings" time="0.002479459" />
+    <testcase classname="src/components/ai-no-execution.test.tsx" name="source-level no-execution guards &gt; the AI panel references no execution endpoint and keeps both transparency declarations" time="0.000509625" />
+    <testcase classname="src/components/ai-no-execution.test.tsx" name="source-level no-execution guards &gt; the auto-deploy / container-era dead model stays deleted" time="0.000538458" />
+    <testcase classname="src/components/ai-no-execution.test.tsx" name="source-level no-execution guards &gt; the task console keeps its explicit no-PTY / no-free-shell boundary" time="0.00046025" />
+    <testcase classname="src/components/ai-no-execution.test.tsx" name="source-level no-execution guards &gt; registered-script submission still refuses protected categories and kinds client-side" time="0.000350416" />
+  </testsuite>
+</testsuites>

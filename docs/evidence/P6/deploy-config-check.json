@@ -1,0 +1,23 @@
+{
+  "files": {
+    "deploy/README.md": "adca6a00bf3c8edc7933fa154758d23929cfd66667ec085e5406e2287c57dd35",
+    "deploy/bin/apphub-install.sh": "53c27463a02c6cbb8c4536a7d825c008376030674e5e18a4db47a8a0e4db67d2",
+    "deploy/bin/apphub-lib.sh": "0d9d29019431727c377d1b2d371756666be3fecf8d4d60b15b08cc76bb7a44cf",
+    "deploy/bin/apphub-preflight.sh": "addc9860f51844c05961036ee8a140b22269ad10635e8cc3b39ffba2b5e6eef6",
+    "deploy/bin/apphub-provision-db.sh": "49f72a3c4c182c042985582f5f3319e1f24a520598e81600f053a0744de23d31",
+    "deploy/bin/apphub-upgrade.sh": "aca9fdd71b0b72127c23571ecd9a0f2546f7c0c26c07b946af3b988be8f35d72",
+    "deploy/env/api.env.template": "51f54a2efbd663c19418ab54d8bf6dcfaca6d21cb0deda40ab7dc2676b2c5e8c",
+    "deploy/env/api.secrets.env.template": "d3b2357c45ee499269464ce03acd26559a37750399c550008f94bd4bc2d4ee1a",
+    "deploy/env/migrate.secrets.env.template": "ea5b7861b7dde288e329012435d31bd13d9fb6014e05f635094ce211088b57de",
+    "deploy/env/runner.env.template": "f055b0960b4edeac6502478af65e184e2a26d3c9ce2fafd5fe9a53e241e87d04",
+    "deploy/env/runner.secrets.env.template": "faaa39b587eb8eab1bf7a190932cfe2b677b4dccb86915a92193c3cc4222369a",
+    "deploy/nginx/apphub.conf": "9c83ff1fcb3738e05f734c943a93217f46d9f9b358722bffb1f3d259ac1430cb",
+    "deploy/sql/grants.sql.template": "e55ac218185ee608981dcee89f4faa4be976892796e2293ba48d7965b17f6b59",
+    "deploy/sql/runner-registration.sql.template": "c292f567b210a479b4e8e6664e3fe5c0f4ce8fa7a93c65d6013b125201302d9c",
+    "deploy/systemd/apphub-api.service": "e92315c7c93d416235eaa2c7de2cb31bc9641c8ae232d4bfe40be7bbca108bbd",
+    "deploy/systemd/apphub-runner.service": "fc0997170ea66321f2ea44016007e7c451a264c015d01f9466617db8715c2841"
+  },
+  "problems": [],
+  "root": "/Users/dgjin/dgjinapp/apphub",
+  "status": "passed"
+}

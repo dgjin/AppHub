@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-09-15T05:20:51.804643+00:00",
+  "environment": "macOS 27.0 (aarch64) / Node v22.23.1 / vitest 3.2.7 / jsdom 26.1.0",
+  "selectedSuites": [
+    "src/api/endpoints.test.ts",
+    "src/components/draft-protection-wiring.test.ts",
+    "src/components/draft-protection.test.tsx"
+  ],
+  "reports": [
+    {
+      "file": "TEST-p505-operations-ui.xml",
+      "sha256": "eceb5f251e48f793df743559b2f371b17208a2255dde569f6f1062bf01298c3c"
+    }
+  ],
+  "totals": {
+    "tests": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

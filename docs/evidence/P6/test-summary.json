@@ -1,0 +1,193 @@
+{
+  "stage": "P6-01",
+  "status": "passed-automated",
+  "gate": "CORE/API/RUNNER/src/test/ 与前端测试：单元、真实 MySQL 8.4 集成、OpenAPI 契约、浏览器 E2E、越权/注入/故障/并发回归覆盖所有既有风险，不用内存 DB 替代锁语义验证。",
+  "scope": "测试组合盘点与分层审计：后端三模块 55 个 suite / 12,787 例（Testcontainers 真 MySQL 8.4）；前端 vitest 12 文件 / 137 例；契约与工具回归 119 例 + check-openapi 结构检查 + Redocly lint；六个阶段浏览器 E2E 走查（75 张截图）；内存 DB 使用审计、锁语义真库核验、静默跳过审计、Mockito 范围审计、按风险类别的覆盖交叉索引。",
+  "recordedAt": "2026-09-15T14:57:26+00:00",
+  "environment": {
+    "host": "macOS 27.0 (aarch64) / Colima 隔离 profile apphub（旧服务 3000 与共享 MySQL 3306 未触碰）",
+    "backend": "Java 21 (Zulu 21.52.203) / Spring Boot 4.0.8 / Maven Wrapper；surefire user.timezone=UTC",
+    "mysql": "MySQL 8.4（Testcontainers 容器 mysql:8.4，镜像版本固定在各测试的容器声明中）",
+    "frontend": "Node v22.23.1 / vitest 3.2.7 / jsdom 26.1.0",
+    "tools": "tools/contract-venv Python / unittest"
+  },
+  "howToRun": {
+    "backendFullRegression": "env -u DOCKER_CONTEXT JAVA_HOME=\"$PWD/.tools/java21\" PATH=\"$PWD/.tools/java21/bin:$PATH\" DOCKER_HOST=\"unix://$HOME/.colima/apphub/docker.sock\" TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock ./backend/mvnw -B -ntp -f backend/pom.xml test",
+    "frontendFullRegression": "npx vitest run（或 npm run test:evidence 先将 JUnit 落 .local/vitest-junit/ 再经 tools/collect-test-evidence.py 采集）",
+    "frontendTypeCheck": "npx tsc --noEmit",
+    "toolsAndContract": ".tools/contract-venv/bin/python -B -m unittest discover -s tools -p 'test_*.py'；python3 -B tools/check-openapi.py；npx --yes @redocly/cli@2.52.1 lint docs/contracts/openapi.yaml --format=stylish",
+    "evidenceCollector": "python3 tools/collect-test-evidence.py <surefire 报告目录...> --output <证据路径> --environment \"<平台/Java/MySQL>\" [--suite <精确类名> 可重复]（计数不一致或缺 requested suite 时拒绝生成通过结论）"
+  },
+  "totals": {
+    "backend": {
+      "core": { "classes": 19, "tests": 12619 },
+      "api": { "classes": 27, "tests": 107 },
+      "runner": { "classes": 9, "tests": 61 },
+      "totalTests": 12787,
+      "reports": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "lastRun": "BUILD SUCCESS / 8:17 min（P5-07 收尾复跑，当前代码未再变更）",
+      "evidence": "E/P5/macos-full-tests.xml + E/P5/macos-full-tests.json（逐报告 SHA-256）"
+    },
+    "frontend": { "files": 12, "tests": 137, "failures": 0, "skipped": 0, "typecheck": "tsc --noEmit 退出码 0", "evidence": "E/P5/p507-vitest-full.xml + .json" },
+    "tools": { "tests": 119, "failures": 0, "result": "OK (5.450s)", "ranAt": "2026-09-15T14:56Z 本次复跑", "evidence": "本文件 howToRun.toolsAndContract 命令现场结果" },
+    "contractChecks": {
+      "openapiStructure": "PASS：60 操作 / 48 路径 / 111 Schema；标记 P1 7 / P2 24 / P3 21 / P4 6 / P5 2（P5 两项 planned：GET /system/info、POST /ai/explanations）",
+      "openapiLint": "Redocly 2.52.1 valid；3 项已解释告警（info-license、operation-4xx-response、no-unused-components JobEvent）",
+      "evidence": "E/P1/openapi-validation.txt、E/P1/contract-tests.xml"
+    },
+    "countingNote": "12,787 为测试例计数（非手写用例数）：其中 12,507（97.8%）为 ProjectPolicyTest 单个参数化授权矩阵的生成组合；分阶段证据 XML（E/P1…E/P5 各分项）与全量汇总 XML 的 suite 相互重叠，只可用于验收映射，不得相加为独立测试总量。"
+  },
+  "backendSuiteCatalog": [
+    { "suite": "dev.apphub.core.ProjectSchemaMySqlTest", "tests": 14, "levels": ["mysql"], "topic": "V1–V5 迁移约束/复合外键/索引/不可变触发器真库验证" },
+    { "suite": "dev.apphub.core.SchemaMigratorMySqlTest", "tests": 3, "levels": ["mysql"], "topic": "migrate/validate 真库运行与只向前迁移语义" },
+    { "suite": "dev.apphub.core.SchemaMigratorTest", "tests": 3, "levels": ["unit"], "topic": "clean/repair 拒绝、缺迁移凭据不回落、凭据 URL 与驱动覆盖拒绝且不回显（含 jdbc:h2 负例）" },
+    { "suite": "dev.apphub.core.audit.AuditEventTest", "tests": 4, "levels": ["unit"], "topic": "审计事件模型与结果语义" },
+    { "suite": "dev.apphub.core.audit.AuditServiceTest", "tests": 4, "levels": ["unit+mock-repo"], "topic": "审计写入结果与失败不吞（仓储 mock；真库写入另有 IdentityAndAuditMySqlTest 覆盖）" },
+    { "suite": "dev.apphub.core.authorization.ProjectPolicyTest", "tests": 12507, "levels": ["unit"], "topic": "角色×能力×动作×启用/全局管理员/降权全组合授权矩阵与空动作 NPE" },
+    { "suite": "dev.apphub.core.error.DomainExceptionTest", "tests": 1, "levels": ["unit"], "topic": "ProblemDetail 错误模型" },
+    { "suite": "dev.apphub.core.execution.EnvironmentDriverTest", "tests": 2, "levels": ["unit"], "topic": "环境枚举解析与驱动值空间（CONTAINER 明确不支持）" },
+    { "suite": "dev.apphub.core.execution.HealthProbeTest", "tests": 9, "levels": ["unit+local-http"], "topic": "真实回环 HTTP 探测、重定向不跟随、SSRF 目的地拒绝、机器可读错误码与观测时刻" },
+    { "suite": "dev.apphub.core.execution.JobLeaseServiceMySqlTest", "tests": 7, "levels": ["mysql"], "topic": "SKIP LOCKED 领取、续租、代次 CAS、陈旧写回拒绝、执行期不持锁" },
+    { "suite": "dev.apphub.core.execution.JobRecoveryServiceMySqlTest", "tests": 2, "levels": ["mysql"], "topic": "启动对账、失租冻结、UNKNOWN 不盲重试" },
+    { "suite": "dev.apphub.core.execution.ManagedProcessStopperTest", "tests": 6, "levels": ["unit+real-process"], "topic": "身份核验后 TERM→10s 宽限 KILL、未确认停止绝不清态" },
+    { "suite": "dev.apphub.core.execution.ManagedProcessVerifierTest", "tests": 5, "levels": ["unit+real-process"], "topic": "pid+启动时刻+boot id 身份核验、已退出/PID 重用永不判活" },
+    { "suite": "dev.apphub.core.identity.AppUserTest", "tests": 20, "levels": ["unit"], "topic": "账户模型、密码哈希、启用禁用与管理员保护语义" },
+    { "suite": "dev.apphub.core.identity.IdentityAndAuditMySqlTest", "tests": 10, "levels": ["mysql"], "topic": "身份与审计真库持久化、重启保留、会话撤销联动" },
+    { "suite": "dev.apphub.core.project.ProjectEntityMySqlTest", "tests": 3, "levels": ["mysql"], "topic": "项目实体真库持久化与并发版本推进" },
+    { "suite": "dev.apphub.core.release.ArtifactStoreTest", "tests": 9, "levels": ["unit+real-fs"], "topic": "制品原子落盘、同键不覆盖、保留摘要重验、路径逃逸与未配置拒绝" },
+    { "suite": "dev.apphub.core.release.TargetLeaseServiceMySqlTest", "tests": 6, "levels": ["mysql"], "topic": "目标锁独占与可重入、NULL 安全指针 CAS、并发各一胜者、对账仅回收已终态锁" },
+    { "suite": "dev.apphub.core.secret.SecretStoreTest", "tests": 4, "levels": ["unit+real-fs"], "topic": "密文受控存储、解密与版本固定、轮换不改已固定引用" },
+    { "suite": "dev.apphub.api.BootstrapStartupIntegrationTest", "tests": 1, "levels": ["http+mysql"], "topic": "缺密码启动失败、生产 Cookie Secure、重启保持既有密码" },
+    { "suite": "dev.apphub.api.SecurityHttpIntegrationTest", "tests": 21, "levels": ["http+mysql"], "topic": "登录/登出/会话轮换/CSRF/禁用即撤会话/管理员保护/错误不回显（含故障注入）" },
+    { "suite": "dev.apphub.api.SecurityPolicyTest", "tests": 3, "levels": ["unit"], "topic": "限速/同源等安全策略单元" },
+    { "suite": "dev.apphub.api.ai.AiExplanationHttpIntegrationTest", "tests": 6, "levels": ["http+mysql+local-stub"], "topic": "AI 上下文派生最少化、日志脱敏限量、越权/跨项目 404、五类校验 400、审计无文本" },
+    { "suite": "dev.apphub.api.ai.AiNoExecutionHttpIntegrationTest", "tests": 2, "levels": ["http+mysql+local-stub"], "topic": "恶意上游输出逐字惰性返回、注入式 prompt 仅 untrusted、执行面 delta=0" },
+    { "suite": "dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest", "tests": 4, "levels": ["http+mysql+local-stub"], "topic": "无 key 503 fail-closed、超时 504、user/project 两维配额 429" },
+    { "suite": "dev.apphub.api.ai.AiQuotaLimiterTest", "tests": 3, "levels": ["unit"], "topic": "固定窗口配额算法" },
+    { "suite": "dev.apphub.api.ai.AiUpstreamClientTest", "tests": 5, "levels": ["unit+local-stub"], "topic": "上游请求形状、密钥仅 URL 不进错误、畸形候选拒绝" },
+    { "suite": "dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest", "tests": 2, "levels": ["http+mysql"], "topic": "清理计划不可变冻结、单次消费、确认前置条件与直接 targets 拒绝" },
+    { "suite": "dev.apphub.api.config.ConfigVersionHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "结构化配置版本 keep/set/delete、掩码/占位词拒绝、baseVersion 冲突、密钥引用版本校验" },
+    { "suite": "dev.apphub.api.execution.HealthCheckHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "健康检查提交仅排队不声称健康、幂等、不泄露 executionToken" },
+    { "suite": "dev.apphub.api.execution.JobLogHttpIntegrationTest", "tests": 2, "levels": ["http+mysql"], "topic": "日志签名游标分页、逐块鉴权与脱敏" },
+    { "suite": "dev.apphub.api.execution.JobQueryHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "任务列表/详情授权范围（root 扫描仅 ADMIN）、404 不泄露存在性" },
+    { "suite": "dev.apphub.api.execution.JobSubmissionHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "任务提交封闭契约：scriptId/parameters 固定、任意 command/path 拒绝、幂等" },
+    { "suite": "dev.apphub.api.file.ControlledFileHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "文件穿越/绝对路径/符号链接逃逸/秘密路径 403、受保护脚本不可覆盖" },
+    { "suite": "dev.apphub.api.legacy.LegacyImportHttpIntegrationTest", "tests": 5, "levels": ["http+mysql"], "topic": "导入 dry-run/幂等批次/枚举映射/legacy-unverified 标记与不可回滚" },
+    { "suite": "dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "按环境 DEPLOY 能力正反例、三种撤权面 403、幂等重放在撤权期间同样 403" },
+    { "suite": "dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "活跃部署 409 TARGET_BUSY、双并发提交恰一 202 一 409、终态恢复" },
+    { "suite": "dev.apphub.api.project.DeploymentEnqueueHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "发布封闭契约、If-Match、幂等重放同 jobId、payload 冻结、审计恰一条" },
+    { "suite": "dev.apphub.api.project.DeploymentQueryHttpIntegrationTest", "tests": 2, "levels": ["http+mysql"], "topic": "部署历史查询 id 降序、嵌入 Release 与 provenance" },
+    { "suite": "dev.apphub.api.project.MemberAndAuditHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "成员管理三角色正反与审计写入" },
+    { "suite": "dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest", "tests": 7, "levels": ["http+mysql"], "topic": "项目 CRUD 跨项目 IDOR 拒绝、直接调用不放行、自提权与实时撤权" },
+    { "suite": "dev.apphub.api.project.ProjectRootsHttpIntegrationTest", "tests": 5, "levels": ["http+mysql"], "topic": "扫描根注册/去重/越权与归属校验" },
+    { "suite": "dev.apphub.api.project.RollbackHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "回滚封闭契约仅 releaseId、能力/密钥版本重验、幂等与 TARGET_BUSY" },
+    { "suite": "dev.apphub.api.project.ScriptHttpIntegrationTest", "tests": 4, "levels": ["http+mysql"], "topic": "脚本 CRUD/版本不可变、受保护类别、权限与并发修改" },
+    { "suite": "dev.apphub.api.project.TargetRegistryHttpIntegrationTest", "tests": 3, "levels": ["http+mysql"], "topic": "目标注册白名单解析、注册表版本 CAS、删除保护、CONTAINER/展示名拒绝" },
+    { "suite": "dev.apphub.api.secret.SecretHttpIntegrationTest", "tests": 2, "levels": ["http+mysql"], "topic": "秘密值为不透明引用、.env 经 files API 恒定 403 SECRET_PATH_FORBIDDEN" },
+    { "suite": "dev.apphub.runner.RunnerFoundationTest", "tests": 2, "levels": ["mysql"], "topic": "Runner 装配边界：无仓储/账户/迁移能力" },
+    { "suite": "dev.apphub.runner.execution.DeploymentBuildMySqlTest", "tests": 11, "levels": ["mysql+real-process"], "topic": "构建/发布/verified release 一次写入、失败不触碰活动指针、取消确认后不发布" },
+    { "suite": "dev.apphub.runner.execution.HealthCheckMySqlTest", "tests": 7, "levels": ["mysql+real-process"], "topic": "HEALTH_CHECK 先核验进程身份再探测并写真实观察、无实例不伪造" },
+    { "suite": "dev.apphub.runner.execution.JobExecutionPlanTest", "tests": 3, "levels": ["unit"], "topic": "执行计划解析与不可描述 payload 拒绝" },
+    { "suite": "dev.apphub.runner.execution.ProcessRunnerTest", "tests": 9, "levels": ["unit+real-process"], "topic": "子进程不经 shell、argv 逐元素绑定、超时/取消与子孙清理" },
+    { "suite": "dev.apphub.runner.execution.RollbackMySqlTest", "tests": 6, "levels": ["mysql+real-process"], "topic": "回滚不重建、制品重验、同一短停切换与健康门、失败恢复原版本" },
+    { "suite": "dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest", "tests": 6, "levels": ["mysql+real-process"], "topic": "领用前与停机前以裸 JDBC 撤权重验、撤销发生在副作用之前" },
+    { "suite": "dev.apphub.runner.execution.RunnerJobLoopMySqlTest", "tests": 12, "levels": ["mysql+real-process"], "topic": "队列循环/租约/双 loop 竞争恰一胜者/冻结语义/RUNNER_TYPE_UNSUPPORTED 不执行" },
+    { "suite": "dev.apphub.runner.execution.SwitchoverMySqlTest", "tests": 5, "levels": ["mysql+real-process"], "topic": "短停切换（确认停旧→确认健康）、健康失败恢复、停机时长落日志" }
+  ],
+  "frontendSuiteCatalog": [
+    { "file": "src/api/client.test.ts", "tests": 17, "topic": "同源 base path、写请求 CSRF 单次重试、If-Match/Idempotency-Key 透传、ProblemDetail→ApiError、401 钩子作用域、describeError 文案" },
+    { "file": "src/api/configDraft.test.ts", "tests": 22, "topic": "结构化草稿 keep/replace/delete、掩码永不进请求（防御断言）、占位词拒绝、no-op 拒绝" },
+    { "file": "src/api/draftGuard.test.ts", "tests": 8, "topic": "世代计数作废旧响应、reconcileDraft 冲突标记、isWriteConflict 仅 412/409" },
+    { "file": "src/api/endpoints.test.ts", "tests": 32, "topic": "各端点请求体精确匹配冻结契约（deploy/rollback/cleanup confirm）、幂等键、If-Match、相对 /api/v1 路径" },
+    { "file": "src/api/legacy-api-guard.test.ts", "tests": 8, "topic": "旧 Express API 引用零残留守卫" },
+    { "file": "src/api/session.test.ts", "tests": 11, "topic": "匿名 401、登录/登出 CSRF 轮换、会话过期真实 401 路径" },
+    { "file": "src/components/ai-assistant.test.tsx", "tests": 9, "topic": "AI 面板真实端点接线、提交体精确、503/504/429/404 诚实文案、打开即重置" },
+    { "file": "src/components/ai-no-execution.test.tsx", "tests": 7, "topic": "恶意输出纯文本逐字渲染零注入、六执行端点零调用、源码守卫（危险渲染/执行端点/死模型/PTY/受保护类别）" },
+    { "file": "src/components/draft-protection-wiring.test.ts", "tests": 15, "topic": "五条加载路径令牌守卫接线、写处理器 Promise<string|null> 契约、旧 bug 形态绊线" },
+    { "file": "src/components/draft-protection.test.tsx", "tests": 4, "topic": "jsdom 渲染级草稿保护与冲突提示" },
+    { "file": "src/components/overlay-layers.test.ts", "tests": 1, "topic": "toast z-[60] 高于弹窗遮罩（走查缺陷 2 守护）" },
+    { "file": "src/components/task-log-wiring.test.ts", "tests": 3, "topic": "日志页签接入 JobStatusPanel 与 traceId/审计关联载体（走查缺陷 1 守护）" }
+  ],
+  "supportingFiles": [
+    "backend/apphub-api/src/test/java/dev/apphub/apitest/HttpBrowser.java（HTTP+CSRF 测试助手）",
+    "backend/apphub-api/src/test/java/dev/apphub/apitest/FailureProbeConfiguration.java（故障注入配置）",
+    "backend/apphub-runner/src/test/java/dev/apphub/runner/execution/TestHealthServer.java（健康探测测试服务器）"
+  ],
+  "browserE2E": [
+    { "stage": "P5-02", "evidence": "E/P5/ui-e2e-report.html、E/P5/ui-feature-parity.csv", "screenshots": 22, "scope": "功能对照全量走查（三视图轮次）" },
+    { "stage": "P5-03", "evidence": "E/P5/p503-e2e-walkthrough.json", "screenshots": 8, "scope": "脱敏展示/草稿隔离/admin 正向 + viewer 负向" },
+    { "stage": "P5-04", "evidence": "E/P5/p504-e2e-walkthrough.json", "screenshots": 12, "scope": "轮询不覆盖草稿、跨会话冲突、显式放弃" },
+    { "stage": "P5-05", "evidence": "E/P5/p505-e2e-walkthrough.json、E/P5/operations-ui-e2e.html", "screenshots": 25, "scope": "运维 UI 真实阶段/审计关联/负路径，含 2 个走查缺陷修复复验" },
+    { "stage": "P5-06", "evidence": "E/P5/p506-e2e-walkthrough.json", "screenshots": 4, "scope": "AI 面板 503 诚实路径与桩上游成功/429、干净复现" },
+    { "stage": "P5-07", "evidence": "E/P5/scope-ui-review.json", "screenshots": 4, "scope": "恶意输出逐字渲染、CONTAINER 拒绝、部署/终端页签一期外入口审查" },
+    { "note": "全部走查记录逐张截图 SHA-256 与 DB/审计三方核验；E/P5/shots/ 共 75 张；真实 dev 栈 5174（Vite）/8081（API）/33306（MySQL），自动化浏览器（chromium）。" }
+  ],
+  "audits": {
+    "inMemoryDatabase": {
+      "patterns": ["jdbc:h2", "org.h2", "hsqldb", "derby（词界）", "EmbeddedDatabase", "@DataJpaTest", "@AutoConfigureTestDatabase"],
+      "result": "零真实使用；唯一命中为 SchemaMigratorTest.rejectsCredentialUrlsAndDriverOverridesWithoutPrintingValues 的负面用例（jdbc:h2:mem 凭据 URL 必须被拒绝且不回显）；无 @DataJpaTest/@AutoConfigureTestDatabase 切片",
+      "conclusion": "没有任何锁/并发/约束/触发器语义由内存数据库替代；这些语义全部在 Testcontainers 真 MySQL 8.4 上验证"
+    },
+    "lockSemanticsOnRealMysql": {
+      "engine": "Testcontainers MySQLContainer(\"mysql:8.4\")；38 个测试文件引用（24 API + 7 core + 7 runner）",
+      "classes": [
+        "dev.apphub.core.execution.JobLeaseServiceMySqlTest（SKIP LOCKED 领取/续租/代次 CAS/执行期不持锁）",
+        "dev.apphub.core.release.TargetLeaseServiceMySqlTest（目标锁独占/可重入/NULL 安全指针 CAS/各一胜者）",
+        "dev.apphub.core.execution.JobRecoveryServiceMySqlTest（失租冻结/UNKNOWN 不盲重试）",
+        "dev.apphub.runner.execution.RunnerJobLoopMySqlTest（双 loop 并发恰一成功）",
+        "dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest（双浏览器并发恰一 202）",
+        "dev.apphub.core.ProjectSchemaMySqlTest（V4/V5 不可变触发器与唯一键在真库生效）"
+      ]
+    },
+    "dockerMissingFailsClosed": {
+      "scan": "零 disabledWithoutDocker；仓库无 .testcontainers.properties；mysql:8.4 固定在各测试容器声明",
+      "conclusion": "Docker/Colima 缺失时容器启动抛错 → 测试失败（error）而非跳过；与 AGENTS.md 强制 DOCKER_HOST 的运行命令一致"
+    },
+    "silentSkip": {
+      "backend": "零 @Disabled/@Ignore；assumeTrue 仅 ManagedProcessStopperTest（4 处）与 ManagedProcessVerifierTest（1 处）的平台条件断言（平台不暴露进程启动时刻时中止）——最近全量回归 skipped=0，即该平台上条件满足、全部实际执行",
+      "frontend": "零 .skip/xit/todo；复跑报告 failures=0/errors=0/skipped=0",
+      "result": "无静默跳过"
+    },
+    "mockitoScope": {
+      "usage": "仅 2 个文件：SecurityHttpIntegrationTest（@MockitoSpyBean 注入数据库故障与编码器异常路径，其余走真 MySQL+真应用上下文）与 AuditServiceTest（仓储 mock 的审计写入单元测试）",
+      "conclusion": "没有以 mock 替代真库来验证锁/约束/租约/并发；审计写入另有 IdentityAndAuditMySqlTest（10 项真库）与 MemberAndAuditHttpIntegrationTest（3 项）覆盖"
+    }
+  },
+  "riskCoverage": {
+    "越权与 IDOR": { "backend": ["ProjectPolicyTest", "SecurityHttpIntegrationTest", "SecurityPolicyTest", "ProjectAuthorizationHttpIntegrationTest", "ProjectRootsHttpIntegrationTest", "MemberAndAuditHttpIntegrationTest", "ScriptHttpIntegrationTest", "TargetRegistryHttpIntegrationTest", "RollbackHttpIntegrationTest", "DeployAuthorizationRevocationHttpIntegrationTest", "RunnerAuthorizationRecheckMySqlTest", "JobQueryHttpIntegrationTest", "HealthCheckHttpIntegrationTest"], "frontend": ["src/api/legacy-api-guard.test.ts"], "evidence": ["E/P1/authorization-matrix.csv", "E/P2/project-authorization-integration.xml", "E/P4/deploy-authorization-ssrf-tests.xml", "E/P5/p505-e2e-walkthrough.json（viewer 负路径）"] },
+    "注入（路径/命令/SSRF/导入）": { "backend": ["ControlledFileHttpIntegrationTest", "JobSubmissionHttpIntegrationTest", "ProcessRunnerTest", "JobExecutionPlanTest", "HealthProbeTest", "RunnerJobLoopMySqlTest", "SchemaMigratorTest", "LegacyImportHttpIntegrationTest", "ConfigVersionHttpIntegrationTest"], "frontend": ["src/components/ai-no-execution.test.tsx（恶意输出零注入渲染）"], "evidence": ["E/P3/filesystem-boundary-tests.xml", "E/P3/runner-privilege-tests.xml", "E/P4/deploy-authorization-ssrf-tests.xml", "E/P5/scope-ui-review.json"] },
+    "故障与恢复": { "backend": ["JobRecoveryServiceMySqlTest", "ManagedProcessStopperTest", "ManagedProcessVerifierTest", "ProcessRunnerTest", "SwitchoverMySqlTest", "HealthCheckMySqlTest", "RollbackMySqlTest", "DeploymentBuildMySqlTest", "BootstrapStartupIntegrationTest", "AuditServiceTest"], "evidence": ["E/P3/unknown-result-chaos.json", "E/P3/process-lifecycle-tests.xml", "E/P4/switchover-failure-drill.json", "E/P4/health-truth-tests.xml"] },
+    "并发与锁": { "backend": ["JobLeaseServiceMySqlTest", "TargetLeaseServiceMySqlTest", "RunnerJobLoopMySqlTest", "DeploymentConcurrencyHttpIntegrationTest", "ProjectSchemaMySqlTest"], "evidence": ["E/P3/lease-concurrency-tests.xml", "E/P4/deployment-concurrency-tests.xml"] },
+    "秘密与脱敏": { "backend": ["SecretStoreTest", "SecretHttpIntegrationTest", "ConfigVersionHttpIntegrationTest", "AiExplanationHttpIntegrationTest", "AuditServiceTest", "SecurityHttpIntegrationTest"], "frontend": ["src/api/configDraft.test.ts", "src/components/ai-assistant.test.tsx"], "evidence": ["E/P3/secret-config-tests.xml", "E/P5/env-mask-regression.xml", "E/P5/ai-redaction-quota-tests.xml"] },
+    "持久化与迁移": { "backend": ["ProjectSchemaMySqlTest", "SchemaMigratorMySqlTest", "SchemaMigratorTest", "ProjectEntityMySqlTest", "IdentityAndAuditMySqlTest"], "evidence": ["E/P2/flyway-mysql84-tests.xml", "E/P2/schema-validation.txt", "E/P2/persistence-multiuser-tests.xml"] },
+    "AI 安全（零执行/配额/无虚构）": { "backend": ["AiNoExecutionHttpIntegrationTest", "AiExplanationHttpIntegrationTest", "AiQuotaAndTimeoutHttpIntegrationTest", "AiQuotaLimiterTest", "AiUpstreamClientTest"], "frontend": ["src/components/ai-no-execution.test.tsx", "src/components/ai-assistant.test.tsx"], "evidence": ["E/P5/ai-no-execution-tests.xml", "E/P5/ai-redaction-quota-tests.xml", "E/P5/scope-ui-review.json"] },
+    "UI 与 E2E": { "frontend": ["12 个 vitest 文件（137 项）", "六个阶段浏览器走查 75 张截图"], "evidence": ["E/P5/p507-vitest-full.xml", "E/P5/ui-e2e-report.html", "E/P5/p503…p507 walkthrough.json", "E/P5/operations-ui-e2e.html"] }
+  },
+  "evidence": [
+    "E/P6/test-summary.json（本文件）",
+    "E/P6/requirements-test-map.csv（需求×测试映射）",
+    "E/P5/macos-full-tests.xml + .json（后端全量 55 报告 / 12,787 例汇总）",
+    "E/P5/p507-vitest-full.xml + .json（前端 12 文件 / 137 例）",
+    "E/P1/contract-tests.xml、E/P1/openapi-validation.txt（契约）",
+    "E/P5/ui-e2e-report.html、E/P5/p503…p507 走查记录、E/P5/shots/（75 张截图）"
+  ],
+  "honestNotes": [
+    "12,787 为测试例计数：其中 12,507（97.8%）为 ProjectPolicyTest 参数化授权矩阵的生成组合，其余 280 为手写例；分阶段证据 XML 与全量汇总 XML 的 suite 重叠，只可用于验收映射、不得相加。",
+    "平台条件断言：ManagedProcessStopperTest/ManagedProcessVerifierTest 的 assumeTrue 在平台不暴露进程启动时刻时会把对应断言报为 skipped（非通过）；最近全量回归 skipped=0，说明在验证平台上条件满足、全部实际执行。",
+    "AuditServiceTest 与 SecurityHttpIntegrationTest 使用 Mockito，但均非以 mock 替代真库锁语义验证：前者是审计写入单元测试（真库写入另有覆盖），后者仅注入故障路径（其余走真 MySQL + 真上下文）。",
+    "前端 137 项运行于 jsdom（非真实浏览器）；真实浏览器证据为六个阶段 E2E 走查（75 张截图 + DOM/网络 + 审计三方核验），两者互补而非替代。",
+    "tools 119 项为本次（2026-09-15T14:56Z）复跑结果；后端全量回归与契约检查为 P5-07 收尾时点结果，其后代码未再变更（新增文件仅本 P6 证据与文档登记）。",
+    "浏览器 E2E 为自动化 chromium 单浏览器，未覆盖 Firefox/Safari 与移动端布局。",
+    "走查依赖隔离 dev 栈（5174/8081/33306），全程未触碰旧服务 3000 与共享 MySQL 3306。"
+  ],
+  "notCovered": [
+    "P2-04 对真实 127.0.0.1:3000 的只读导出待运维批准；P2-07 真实存量对账待其执行（工具与 4 项测试已通过）。",
+    "P3-09 Linux 整机恢复演练未执行（按用户指示暂缓）；P6-03/P6-06 的 Linux 安装与恢复演练将承接。",
+    "P3-01 cache 端点与父目录替换竞争用例待补；P3-07 日志轮转/保留与磁盘满用例待补；P3-04 确定性死锁用例未构造（有实现与重试上限）；P3-06 未构造真实不可杀进程与 OS PID 回绕、取消请求入口 API 未实现（测试直接置位）。",
+    "P4-08 清理计划逐项删除的 Runner 执行面未实现（CLEANUP 冻结为 UNKNOWN RUNNER_TYPE_UNSUPPORTED）；制品配额与磁盘满演练属 P6-07。",
+    "真实外部 AI 提供方未调用（无真实凭据；上游协议形状由本地桩覆盖）；504/跨用户项目配额/日志截断提示由集成测试覆盖但未在 E2E 演示。"
+  ]
+}

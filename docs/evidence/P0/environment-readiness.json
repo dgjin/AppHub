@@ -1,0 +1,96 @@
+{
+  "acceptanceId": "P0-06",
+  "status": "implementation-reviewed",
+  "executor": "Qoder automated implementation review",
+  "reviewedAt": "2026-09-13T15:30:42Z",
+  "scope": "Read-only environment snapshot; not database, build or Linux readiness acceptance",
+  "humanApproval": null,
+  "externalAcceptance": null,
+  "hostPlatform": "darwin",
+  "observations": [
+    {
+      "observedAt": "2026-09-13T15:06:33Z",
+      "command": "/usr/libexec/java_home -V",
+      "expected": "Report registered local runtimes only",
+      "actual": "Registered JDK 17.0.20 arm64 and legacy 1.8.411.09 x86_64; project-local Java 21 not registered here",
+      "interpretation": "Does not disprove project-local Java 21; prior JDK 25 inventory not verified"
+    },
+    {
+      "observedAt": "2026-09-13T15:06:33Z",
+      "command": "docker context ls --format '{{.Name}} {{.Current}}'",
+      "expected": "Identify isolated apphub without changing current context",
+      "actual": "colima true; colima-apphub false; default false; desktop-linux false",
+      "interpretation": "All Docker inspection explicitly used --context colima-apphub; no context switch"
+    },
+    {
+      "observedAt": "2026-09-13T15:06:33Z",
+      "command": "colima list",
+      "expected": "Observe profile status without start/stop",
+      "actual": "default Stopped aarch64 2 CPUs 4GiB 60GiB; apphub Running aarch64 2 CPUs 4GiB 20GiB docker",
+      "interpretation": "Isolated daemon running, not proof that MySQL is running"
+    },
+    {
+      "observedAt": "2026-09-13T15:06:49Z",
+      "command": "java -version",
+      "expected": "Observe default host runtime",
+      "actual": "openjdk version 17.0.20 2026-07-21; OpenJDK Runtime Environment Homebrew build 17.0.20+0; 64-Bit Server VM",
+      "interpretation": "Default java is not the required Java 21 runtime"
+    },
+    {
+      "observedAt": "2026-09-13T15:07:15Z",
+      "command": "\"/Users/dgjin/dgjinapp/apphub/.tools/java21/bin/java\" -version",
+      "expected": "Actually execute project-local Java 21 on the host",
+      "actual": "openjdk version 21.0.12.1 2026-08-18 LTS; OpenJDK Runtime Environment Zulu21.52+203-CA build 21.0.12.1+1-LTS; OpenJDK 64-Bit Server VM Zulu21.52+203-CA build 21.0.12.1+1-LTS, mixed mode, sharing",
+      "interpretation": "Host Java 21 runtime executed; no compilation, application start or Linux verification"
+    },
+    {
+      "observedAt": "2026-09-13T15:07:15Z",
+      "command": "if test -x /opt/homebrew/opt/openjdk/bin/java; then /opt/homebrew/opt/openjdk/bin/java -version; fi",
+      "expected": "Check optional previously mentioned host JDK without installation",
+      "actual": "No version output from this conditional command",
+      "interpretation": "No evidence confirming JDK 25; this was not a comprehensive runtime inventory"
+    },
+    {
+      "observedAt": "2026-09-13T15:06:49Z",
+      "command": "docker --context colima-apphub image inspect mysql:8.4 --format '{{json .Id}} {{json .RepoTags}} {{json .RepoDigests}} {{json .Architecture}} {{json .Os}}'",
+      "expected": "Observe isolated mysql:8.4 image metadata only, without Config.Env or secrets",
+      "actual": {
+        "id": "sha256:4d061d35d775d80e92dea32bed141509a917769da4b93efa5e0397407994eae7",
+        "repoTags": ["mysql:8.4"],
+        "repoDigests": ["mysql@sha256:4d061d35d775d80e92dea32bed141509a917769da4b93efa5e0397407994eae7"],
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "interpretation": "Image presence confirmed; user reported successful earlier import, which this review did not perform or replay"
+    },
+    {
+      "observedAt": "2026-09-13T15:06:49Z",
+      "command": "docker --context colima-apphub ps -a --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}'",
+      "expected": "Observe containers without creation or startup",
+      "actual": "No rows and no reported error",
+      "interpretation": "No containers in isolated context at observation time; isolated DB not started then, no later-state claim"
+    },
+    {
+      "observedAt": "2026-09-13T15:06:49Z",
+      "command": "lsof -nP -iTCP:3000 -sTCP:LISTEN",
+      "expected": "Read-only check of protected old-service listener",
+      "actual": "node PID 53975 user dgjin TCP 127.0.0.1:3000 LISTEN",
+      "interpretation": "Protected listener exists; not proof of application health or permission to stop it"
+    },
+    {
+      "observedAt": "2026-09-13T15:06:49Z",
+      "command": "lsof -nP -iTCP:3306 -sTCP:LISTEN",
+      "expected": "Read-only check of protected shared-database listener",
+      "actual": "mysqld PID 79565 user dgjin TCP *:3306 LISTEN",
+      "interpretation": "Shared listener exists; no connection, query or database operation performed"
+    }
+  ],
+  "priorInformation": [
+    "User supplied: Java 21 host runtime previously executed, apphub profile running, mysql:8.4 image imported, isolated DB not yet started.",
+    "Earlier documentation mentioned package SHA-256 verification and JDK 25. This review did not repeat package verification or confirm JDK 25; neither is counted as a successful check."
+  ],
+  "pending": ["P1-02 Linux Java 21 build/unit/API/Runner startup", "isolated MySQL runtime/bindings/account/volume verification", "Flyway and real MySQL integration", "all P1-P7 implementation acceptance"],
+  "notPerformed": ["database connection or startup", "image pull/load", "container creation/start/stop", "context switch", "old 3000/shared 3306 changes", "secret/environment-value dump", "application test or external approval"],
+  "result": "P0 environment facts and limitations recorded; readiness for implementation validation remains incomplete.",
+  "checksumManifest": "docs/evidence/index.json"
+}

@@ -1,0 +1,54 @@
+{
+  "recordedAt": "2026-09-13T17:12:28.501792+00:00",
+  "environment": "Linux-Temurin21.0.12-isolated-MySQL8.4.11",
+  "selectedSuites": [],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.BootstrapStartupIntegrationTest.xml",
+      "sha256": "62069937f788f11f7fa2a2a89dbe1840b5664a8a50c9f84697e35d7fc2367d46"
+    },
+    {
+      "file": "TEST-dev.apphub.api.SecurityHttpIntegrationTest.xml",
+      "sha256": "72049f34c725166b08d08ee0e22d04f6ee6af9ce99377a9dc6ad072194c21b77"
+    },
+    {
+      "file": "TEST-dev.apphub.api.SecurityPolicyTest.xml",
+      "sha256": "d1cd2e77fa3252cd61918bded5ce8c046f889b4c64b55507bc83ba60256a14a0"
+    },
+    {
+      "file": "TEST-dev.apphub.core.audit.AuditEventTest.xml",
+      "sha256": "5cd3adaded1d804efe472085be70ad36ffba1a1c2d7c350c0e342d52f79c5875"
+    },
+    {
+      "file": "TEST-dev.apphub.core.audit.AuditServiceTest.xml",
+      "sha256": "1b4f41993235d85654f6b68ce57b62f5c21b90ae24fbeaa1ed8c30a397b622c8"
+    },
+    {
+      "file": "TEST-dev.apphub.core.authorization.ProjectPolicyTest.xml",
+      "sha256": "3001b40505cb44a67eade379be6b64cacf5d00589d345dcabb8c25337107797c"
+    },
+    {
+      "file": "TEST-dev.apphub.core.error.DomainExceptionTest.xml",
+      "sha256": "02257885c5642a369f2e9fde0aee17588a8fded05db06e470d0fa2a02f49f412"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.AppUserTest.xml",
+      "sha256": "8141df0ddf80645361f6c038377f84a6347c525fc4f3b55382e754dd09ff1e82"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.IdentityAndAuditMySqlTest.xml",
+      "sha256": "6f745cba2fa0e4bdba47739624dcbfdd2e8138baba6c2e231c15b400f46f9402"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.RunnerFoundationTest.xml",
+      "sha256": "fd75330627e6f14a19dc93693e05eb637ecab7f50dc974a69f0aa518ade4862e"
+    }
+  ],
+  "totals": {
+    "tests": 12573,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

@@ -1,0 +1,4 @@
+Docker preflight failed: no reachable Docker engine.
+Integration tests (Testcontainers MySQL 8.4) and the E2E stack need a real engine; this run fails closed instead of silently skipping them.
+DOCKER_HOST=unix:///tmp/apphub-no-such-docker.sock
+detail: failed to connect to the docker API at unix:///tmp/apphub-no-such-docker.sock; check if the path is correct and if the daemon is running: dial unix /tmp/apphub-no-such-docker.sock: connect: no such file or directory

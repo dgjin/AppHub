@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-09-14T13:22:50.193555+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.release.TargetLeaseServiceMySqlTest",
+    "dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest",
+    "dev.apphub.runner.execution.DeploymentBuildMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest.xml",
+      "sha256": "7bb2730084dece3685fd69dbd58bf71c0e10514b17b4de127cc9d43e20d1087a"
+    },
+    {
+      "file": "TEST-dev.apphub.core.release.TargetLeaseServiceMySqlTest.xml",
+      "sha256": "a7cdc18e31d971edb30fe5413d976afc0a5303c5ccc093cb6a4f87645878b5c0"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.DeploymentBuildMySqlTest.xml",
+      "sha256": "f867c15f0d37ad2b6cf78a128a760ae305cb0bc8997583747241766f85b8861c"
+    }
+  ],
+  "totals": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

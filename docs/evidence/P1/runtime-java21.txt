@@ -1,0 +1,7 @@
+2026-09-13T17:12:58.543946+00:00
+macOS runtime:
+openjdk version "21.0.12.1" 2026-08-18 LTS
+OpenJDK Runtime Environment Zulu21.52+203-CA (build 21.0.12.1+1-LTS)
+OpenJDK 64-Bit Server VM Zulu21.52+203-CA (build 21.0.12.1+1-LTS, mixed mode, sharing)
+
+Linux runtime/build reports: linux-full-tests.json and linux-packaged-runtime.json.

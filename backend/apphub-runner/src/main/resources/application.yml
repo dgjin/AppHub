@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: apphub-runner
+  main:
+    web-application-type: none
+  datasource:
+    url: ${APPHUB_DB_URL:jdbc:mysql://127.0.0.1:33306/apphub?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${APPHUB_RUNNER_DB_USERNAME:apphub_runner}
+    password: ${APPHUB_RUNNER_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 4
+  flyway:
+    enabled: false
+  sql:
+    init:
+      mode: never
+  # The JPA stack is excluded from this module: raw JDBC only, so there is no schema validator that
+  # the least-privilege runner account's filtered metadata could make fail.
+apphub:
+  runner:
+    # Identity is required before any work is leased; without it the runner stays inert.
+    identity: ${APPHUB_RUNNER_IDENTITY:}
+    lease-ttl-seconds: ${APPHUB_RUNNER_LEASE_TTL_SECONDS:30}
+    max-jobs-per-pass: ${APPHUB_RUNNER_MAX_JOBS_PER_PASS:4}
+    # A child receives only this PATH plus the explicitly named variables, never the runner's environment.
+    baseline-path: ${APPHUB_RUNNER_BASELINE_PATH:/usr/bin:/bin}
+    allowed-environment-names: ${APPHUB_RUNNER_ALLOWED_ENV:}
+    log-directory: ${APPHUB_RUNNER_LOG_DIRECTORY:}
+    # One job's output is cut at this many bytes (the confirmed P6-07 budget, 50 MiB) and marked as
+    # truncated; every later append is discarded, so a runaway producer cannot fill the disk.
+    log-max-bytes: ${APPHUB_RUNNER_LOG_MAX_BYTES:52428800}
+    # Verified release artifacts land here; unset means deployments fail closed instead of publishing.
+    artifact-directory: ${APPHUB_RUNNER_ARTIFACT_DIRECTORY:}
+    # Total capacity of the artifact tree (the confirmed P6-07 budget, 5 GiB); a publish that would
+    # exceed it is refused before any byte lands.
+    artifact-quota-bytes: ${APPHUB_RUNNER_ARTIFACT_QUOTA_BYTES:5368709120}
+    # The drive loop claims and executes work continuously and refreshes the runner heartbeat. It is off
+    # by default so the packaged-artifact lifecycle check (reconcile once, exit normally) stays valid;
+    # production enables it explicitly via /etc/apphub/runner.env.
+    drive-loop: ${APPHUB_RUNNER_DRIVE_LOOP:false}
+    # Idle wait between passes, and the retry delay after a failed pass.
+    idle-interval-seconds: ${APPHUB_RUNNER_IDLE_INTERVAL_SECONDS:5}
+    # How often a live process refreshes its runner_instances heartbeat; the staleness alert threshold
+    # must stay comfortably above this.
+    heartbeat-interval-seconds: ${APPHUB_RUNNER_HEARTBEAT_INTERVAL_SECONDS:10}
+management:
+  endpoints:
+    enabled-by-default: false
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+logging:
+  # journald receives one JSON object per line. Job output itself stays a plain file under the log
+  # directory; only the service log becomes structured.
+  structured:
+    format:
+      console: ecs
+    ecs:
+      service:
+        environment: production

@@ -1,0 +1,174 @@
+{
+  "stage": "P5-05",
+  "status": "passed-automated",
+  "scope": "Real-stack browser walkthrough for the operations UI: jobs / services / logs / health / deploy / rollback / cleanup / terminal must show the real stored phase, error and UNKNOWN states; the single-command terminal may only trigger controlled jobs (no PTY claim); sensitive operations must have confirmation and a verifiable audit link (traceId)",
+  "recordedAt": "2026-09-15T12:05:00+00:00",
+  "executor": "Qoder automated walkthrough (three browser subagent runs: run 1 admin end-to-end before the two UI fixes, run 2 admin re-capture after the fixes, run 3 toast-fix verification plus viewer negative paths)",
+  "devStack": {
+    "spa": "http://localhost:5174 (Vite dev server, same-origin /api/v1 proxy to the API; the leftover IPv6-only listener on 5173 and the legacy service on 3000 were left untouched)",
+    "api": "http://127.0.0.1:8081 (Java 21 Spring Boot, pid 3965, rebuilt jar; runtime env .local/api-runtime.env, state .local/api-state/)",
+    "db": "MySQL 8.4 @ 127.0.0.1:33306 (isolated Colima profile apphub; shared 3306 untouched)",
+    "accounts": "admin (app_users #1) and e2e-viewer (app_users #4, member of project #1 with role OPERATOR, no deploy capabilities); credentials were read from .local/api.env and .local/e2e-viewer.env only and are never recorded"
+  },
+  "automatedEvidence": {
+    "frontendRegression": {
+      "file": "docs/evidence/P5/p505-vitest-full.xml",
+      "sha256": "f48881a932b617fea9501f6763844959e0cc7330a7b0cfc3f722b0cfb5806494",
+      "totals": {"tests": 119, "failures": 0, "errors": 0, "skipped": 0},
+      "notes": "10 suites; includes the two guards added for the defects found in this walkthrough (overlay-layers.test.ts, task-log-wiring.test.ts); tsc --noEmit exit 0"
+    },
+    "jobsAndDeploymentsApi": {
+      "file": "docs/evidence/P5/operations-query-api-tests.xml",
+      "totals": {"tests": 5, "failures": 0, "errors": 0, "skipped": 0},
+      "notes": "JobQueryHttpIntegrationTest (3) + DeploymentQueryHttpIntegrationTest (2)"
+    },
+    "backendFullRegression": {
+      "file": "docs/evidence/P5/macos-full-tests.xml",
+      "sha256": "fd3c40a595b55b843df773ab61d181a0d4a1f7dd2ac74cf6ef20956a15421016",
+      "totals": {"tests": 12767, "failures": 0, "errors": 0, "skipped": 0},
+      "notes": "re-run after the P5-05 backend additions (core 12,619 / API 87 / Runner 61, BUILD SUCCESS, 7:44 min, 50 raw reports); the +5 over the P5-02 baseline is exactly the jobs/deployments query API tests; P5-02 baseline copy kept at .local/p505-reports/"
+    }
+  },
+  "walkthroughRuns": [
+    {
+      "run": 1,
+      "what": "admin end-to-end: login, overview instances, log tab job list, cleanup frozen plan -> confirm -> second confirm 409, rollback two-step submit, health check, deploy two-step cancel, terminal tab + drawer refusal, deployment manager view",
+      "produced": "shots 01-10, 12, 15-18 (captured 09:38-09:48 UTC)",
+      "outcome": "one real defect found: the log tab showed a selected job's raw log text but no stored-state panel, so the promised traceId/audit link was missing"
+    },
+    {
+      "run": 2,
+      "what": "admin re-capture after the two fixes: default job panel render, UNKNOWN job detail with traceId, rollback job detail, full job list, health check submissions",
+      "produced": "shots 02b, 03, 11, 13, 13b, 13c, 14 (captured 11:42-11:47 UTC)",
+      "outcome": "second real defect found and proven at runtime: a toast fired by a submission inside the modal was painted underneath the modal overlay (document.elementFromPoint returned the overlay at the toast centre); the retried health check produced jobs 8-12"
+    },
+    {
+      "run": 3,
+      "what": "toast-fix verification (health check submitted inside the modal, toast visible above the overlay) and viewer negative paths (project scope, rollback 403, cleanup 403, members 403)",
+      "produced": "shots 11b, v01-v04 (captured 11:56-11:58 UTC)",
+      "outcome": "both fixes verified on the real stack; viewer restrictions rendered as honest refusals"
+    }
+  ],
+  "cleanupBusyChain": [
+    "execution_jobs #1 (SCAN, project_id NULL) is a root scan and does not block project cleanup (countActiveForProject filters status IN ('QUEUED','RUNNING') AND project_id = :id)",
+    "the cleanup plan #3 was created while the project had no active job and no non-stopped instance; the confirmation produced job #5 (CLEANUP, QUEUED, traceId 4f0759a5-5978-4b24-9a2c-d5713ee62f1d)",
+    "job #5 itself is the genuine cause of the second cleanup attempt's 409 PROJECT_BUSY shown in shot p505-08 (the runner does not drain the queue - see honest notes)"
+  ],
+  "findingsFixed": [
+    {
+      "finding": "the log tab pinned a selected job as the log source but rendered no stored-state panel, so the deployment history's promise that a job's traceId 可用于关联审计条目 had no visible carrier (the comment in ProjectDetailModal.tsx and the audit row's own copy both promise the link)",
+      "fix": "ProjectDetailModal.tsx now imports the shared JobStatusPanel and renders {selectedJobId && <JobStatusPanel jobId={selectedJobId} />} above the raw log block, giving the log tab the same stored state / UNKNOWN explanation / traceId line the cleanup console already had; guard test src/components/task-log-wiring.test.ts (3 assertions, source-level on purpose)",
+      "verifiedBy": "run 2 shot p505-03-job-cleanup-unknown.png: clicking job #4 shows the UNKNOWN panel with RUNNER_TYPE_UNSUPPORTED explanation and traceId p505-fixture-cleanup-frozen; shot p505-14-job-rollback-detail.png shows job #6 with traceId 1878c725-2c43-4bf4-b838-e1e365b6adb2"
+    },
+    {
+      "finding": "the toast shared z-50 with the ProjectDetailModal overlay and the modal comes later in the DOM, so every submission started inside the modal (publish / rollback / health check / cleanup confirm) produced feedback that was painted underneath the overlay; runtime-proof: document.elementFromPoint at the toast's centre returned the overlay element",
+      "fix": "src/App.tsx toast container raised to z-[60] with a comment stating why; guard test src/components/overlay-layers.test.ts parses both z values and asserts toast > modal",
+      "verifiedBy": "run 3 shot p505-11b-toast-over-modal.png: a health check submitted inside the modal (job #13) shows the success toast above the dimmed overlay"
+    }
+  ],
+  "databaseVerification": {
+    "runAt": "2026-09-15T12:01:00+00:00",
+    "command": "docker --context colima-apphub exec apphub-dev-mysql mysql -uapphub_api apphub -e \"SELECT ... execution_jobs / deployments / audit_events / service_instances\"",
+    "executionJobs": [
+      {"id": 1, "type": "SCAN", "status": "QUEUED", "projectId": null},
+      {"id": 2, "type": "DEPLOY", "status": "CANCELLED", "projectId": 1},
+      {"id": 3, "type": "DEPLOY", "status": "SUCCEEDED", "projectId": 1, "traceId": "p505-e2e-history"},
+      {"id": 4, "type": "CLEANUP", "status": "UNKNOWN", "projectId": 1, "errorCode": "RUNNER_TYPE_UNSUPPORTED", "traceId": "p505-fixture-cleanup-frozen"},
+      {"id": 5, "type": "CLEANUP", "status": "QUEUED", "projectId": 1, "traceId": "4f0759a5-5978-4b24-9a2c-d5713ee62f1d"},
+      {"id": 6, "type": "ROLLBACK", "status": "QUEUED", "projectId": 1, "traceId": "1878c725-2c43-4bf4-b838-e1e365b6adb2"},
+      {"id": 7, "type": "HEALTH_CHECK", "status": "QUEUED", "traceId": "11049f81-24a6-4c71-8101-9bda40e995c9"},
+      {"id": 8, "type": "HEALTH_CHECK", "status": "QUEUED", "traceId": "4bcda918-5cb1-46eb-a04e-2e2a5c5aca97"},
+      {"id": 9, "type": "HEALTH_CHECK", "status": "QUEUED", "traceId": "87c06402-09ff-47a6-b77b-c626e015c15d"},
+      {"id": 10, "type": "HEALTH_CHECK", "status": "QUEUED", "traceId": "c1ba69df-c3ce-4d84-a649-d27f77d681bc"},
+      {"id": 11, "type": "HEALTH_CHECK", "status": "QUEUED", "traceId": "d22a288d-6b84-4bd0-82be-3a578d8535bf"},
+      {"id": 12, "type": "HEALTH_CHECK", "status": "QUEUED", "traceId": "2668fec2-69cf-4a2b-8875-b1a74f347131"},
+      {"id": 13, "type": "HEALTH_CHECK", "status": "QUEUED", "traceId": "7c5d12a3-0993-464d-a2c4-60bab261baa7"}
+    ],
+    "deployments": [
+      {"id": 1, "projectId": 1, "targetId": 1, "releaseId": null, "jobId": 2, "operation": "DEPLOY", "status": "CANCELLED"},
+      {"id": 2, "projectId": 1, "targetId": 1, "releaseId": 1, "jobId": 3, "operation": "DEPLOY", "status": "SUCCEEDED"},
+      {"id": 3, "projectId": 1, "targetId": 1, "releaseId": null, "jobId": 6, "operation": "ROLLBACK", "status": "QUEUED"}
+    ],
+    "auditEvents": [
+      {"id": 136, "action": "CLEANUP_PLAN_CREATE", "targetType": "CLEANUP_PLAN", "targetId": "3", "outcome": "SUCCESS"},
+      {"id": 137, "action": "CLEANUP_CONFIRM", "targetType": "CLEANUP_PLAN", "targetId": "3", "traceId": "4f0759a5-5978-4b24-9a2c-d5713ee62f1d"},
+      {"id": 138, "action": "ROLLBACK_QUEUE", "targetType": "TARGET", "targetId": "1", "traceId": "1878c725-2c43-4bf4-b838-e1e365b6adb2"},
+      {"id": 139, "action": "HEALTH_CHECK_QUEUE", "targetType": "TARGET", "targetId": "1", "traceId": "11049f81-24a6-4c71-8101-9bda40e995c9"},
+      {"id": 141, "action": "HEALTH_CHECK_QUEUE", "traceId": "4bcda918-5cb1-46eb-a04e-2e2a5c5aca97"},
+      {"id": 142, "action": "HEALTH_CHECK_QUEUE", "traceId": "87c06402-09ff-47a6-b77b-c626e015c15d"},
+      {"id": 143, "action": "HEALTH_CHECK_QUEUE", "traceId": "c1ba69df-c3ce-4d84-a649-d27f77d681bc"},
+      {"id": 145, "action": "HEALTH_CHECK_QUEUE", "traceId": "d22a288d-6b84-4bd0-82be-3a578d8535bf"},
+      {"id": 146, "action": "HEALTH_CHECK_QUEUE", "traceId": "2668fec2-69cf-4a2b-8875-b1a74f347131"},
+      {"id": 147, "action": "HEALTH_CHECK_QUEUE", "traceId": "7c5d12a3-0993-464d-a2c4-60bab261baa7"},
+      {"id": 149, "action": "AUTH_LOGIN", "actorId": 4, "outcome": "SUCCESS", "note": "the viewer session used in run 3"}
+    ],
+    "crossChecks": [
+      "shot p505-07 (cleanup confirmed, job #5) traceId 4f0759a5... matches execution_jobs #5 and audit_events #137",
+      "shot p505-14 (rollback job detail) traceId 1878c725... matches execution_jobs #6, deployments #3 and audit_events #138",
+      "all seven HEALTH_CHECK_QUEUE audit rows (139/141/142/143/145/146/147) match execution_jobs #7-#13 one-to-one",
+      "service_instances #2: status STOPPED / desired_state STOPPED / health_status UNKNOWN - matches the overview panel in shot p505-01"
+    ]
+  },
+  "fixturesDisclosed": [
+    "execution_jobs #4 (CLEANUP / UNKNOWN / RUNNER_TYPE_UNSUPPORTED / traceId p505-fixture-cleanup-frozen) was written directly to the dev database by .local/p505-e2e/seed-ui-fixtures.py to mirror what the runner records when it claims an unimplemented job type (freeze semantics); it lets the UI render the real UNKNOWN shape instead of a mocked one",
+    "service_instances #2 (STOPPED / health UNKNOWN) was seeded by the same script so the overview shows a stopped instance with an unchecked health state",
+    "execution_jobs #3 (DEPLOY / SUCCEEDED / traceId p505-e2e-history) plus deployments #2 and release #1 (e2e-p505, verified) are history fixtures so the deploy history and the log tab's default selection have real rows",
+    "all four fixtures stay in place after the walkthrough in the dev database; no fixture row was edited by the UI during the walkthrough"
+  ],
+  "honestNotes": [
+    "the runner has no standalone driver process: the non-web application reconciles on startup and exits, so jobs #5-#13 stay QUEUED in the dev stack; every UI surface faithfully renders that stored state - the queue is real, it is simply not being drained. CLEANUP/ROLLBACK/HEALTH_CHECK execution faces beyond queueing are therefore not exercised here",
+    "the repeated health check submissions in run 2 (jobs #8-#12) were caused by the toast defect: the accepted submission gave no visible feedback, the subagent retried, and each retry is a real side effect with a real audit row; the retry sequence is kept as-is and not disguised. Job #13 is the run 3 submission that verified the fix",
+    "the terminal console's success path is not covered: the API contract has no script-creation endpoint and both registered scripts (deploy-build, deploy-start) are protected categories, while the console only accepts GENERAL-category scripts; the covered terminal evidence is the honest refusal shot p505-17a (deploy-build rejected as a protected DEPLOY flow) and the non-PTY statement in the drawer",
+    "the eight screenshots archived at 14:32-14:36 (drawn by the pre-rebuild jar, all failure shapes) were removed from the evidence directory and backed up under .local/p505-deprecated-backup/; every archived screenshot in this walkthrough comes from the rebuilt current build",
+    "shot-04 (independent empty-log-state capture) is byte-identical to shot-02 because the capture tool returned the same frame twice; the empty-log state is carried by p505-02 in the same frame, and the separate shot-04 was dropped instead of faking a variant",
+    "fullPage captures repeat fixed elements (navbar/toast) at the page bottom on some shots; this is a capture artifact, not a product defect",
+    "the viewer cleanup 403 renders only the red inline error while the viewer rollback 403 renders toast plus red box; the difference is accepted as-is (no UI change was made for it)",
+    "browser subagents could not use viewport-sized captures (NATIVE_BROWSER_VIEWPORT_UNAVAILABLE in the automation browser); all shots are fullPage with a visibilityState patch applied",
+    "the walkthrough never touched the legacy service on 3000 or the shared MySQL on 3306; dev-stack database, port 5174 SPA and 8081 API only"
+  ],
+  "screenshots": [
+    {"file": "docs/evidence/P5/shots/p505-01-overview-instances.png", "sha256": "0ae3a5d1689baee76bd3b63613254e5f1728e41f5e0afb1f94c33f7ae578834b", "shows": "overview tab: the running-instances panel with fixture instance #2 STOPPED / 尚未检查 (health UNKNOWN)"},
+    {"file": "docs/evidence/P5/shots/p505-02-jobs-list.png", "sha256": "57180fac24e54f872bae65447a84ab50dfe5d3f5388cd92fabc0e6a8f2fec50f", "shows": "log tab: 最近任务 list (3 rows) with job #3 SUCCEEDED selected and its empty-log state; carries both list and empty-log evidence in one frame"},
+    {"file": "docs/evidence/P5/shots/p505-02b-jobs-default-panel.png", "sha256": "68e37917a1e4b51357c8121839cdeb99a65b4c4e9eda81814bbae4b36f47d6e0", "shows": "run 2: the default selected job #3 renders the shared JobStatusPanel with traceId p505-e2e-history above the log block (fix verification)"},
+    {"file": "docs/evidence/P5/shots/p505-03-job-cleanup-unknown.png", "sha256": "93ff2c620986ea446bc6990a1cdab71eb2f01ea303c2e77d3ce99708b1434eef", "shows": "run 2: clicking job #4 shows the UNKNOWN stored state, the RUNNER_TYPE_UNSUPPORTED explanation panel and traceId p505-fixture-cleanup-frozen (defect 1 fix verification)"},
+    {"file": "docs/evidence/P5/shots/p505-05-deploy-history.png", "sha256": "313938994de0356444e9ae426d64e901cefc2a599a690a4fbe561326824db780", "shows": "deploy tab: deployment history rows #2 DEPLOY SUCCEEDED (job 3) and #1 DEPLOY CANCELLED (job 2) read from GET /projects/1/deployments"},
+    {"file": "docs/evidence/P5/shots/p505-06-cleanup-frozen-plan.png", "sha256": "25ad9de471fe0439ef2f78f8629fe88495a44844ee30910d86b4e22cd0d990cb", "shows": "cleanup modal: frozen plan #3 preview (sha256:fa2ee9..., 78 B) with the preconditions shown before any confirmation"},
+    {"file": "docs/evidence/P5/shots/p505-07-cleanup-confirmed.png", "sha256": "fe217f175def5df4670f031ea0af10de8f562b431a29df51c30ad0c52f647574", "shows": "cleanup confirmation accepted: job #5 CLEANUP QUEUED with traceId 4f0759a5... (matches audit_events #137)"},
+    {"file": "docs/evidence/P5/shots/p505-08-cleanup-409-busy.png", "sha256": "fe2fe97d2976b7149a3b195f0ac67d4097576eb031c3c22d0cb6d29b836812e9", "shows": "second cleanup attempt refused with the real 409 PROJECT_BUSY message and its own traceId in the red error box"},
+    {"file": "docs/evidence/P5/shots/p505-09-rollback-step2.png", "sha256": "404ccbaa30bf7a5e53d10a4c8c5480a160e90d6fb33be7c82cb6605ad8190bb1", "shows": "rollback two-step confirmation panel before submission"},
+    {"file": "docs/evidence/P5/shots/p505-10-rollback-submitted.png", "sha256": "3f4ac62f11c46b52f57b84a545eb24373669bc5db1c6f15db4934fdaaf242220", "shows": "rollback accepted: toast 已提交回滚任务（目标 1，release 1，任务 6，状态 QUEUED）。and history row #3 ROLLBACK QUEUED"},
+    {"file": "docs/evidence/P5/shots/p505-11-health-check-submitted.png", "sha256": "36fc7b4a1cf120174fcbfdbf1e970c52148a3f923fdf773c9255157373a3454e", "shows": "run 2: health check submitted from the target card (job #7)"},
+    {"file": "docs/evidence/P5/shots/p505-11b-toast-over-modal.png", "sha256": "9a127e06e113c189b4de3bcc1a256364e6dd20c9599a50d72c361079f18a54e1", "shows": "run 3: toast 已提交健康检查（任务 13，状态 QUEUED）。visible above the modal overlay after the z-layer fix (defect 2 fix verification)"},
+    {"file": "docs/evidence/P5/shots/p505-12-deploy-step2-cancelled.png", "sha256": "de7dccedc9efc3d9c3ea122006d3b841561e458335186f6c5213c05c32b4c846", "shows": "publish two-step confirmation cancelled - no job was created (deployments has no extra row)"},
+    {"file": "docs/evidence/P5/shots/p505-13-jobs-all-rows.png", "sha256": "7e952715bb1ac4972373469e059dad01eeef0e399db3d6494c4b44f220204d71", "shows": "log tab at the end of run 3: the full job list including the retry sequence"},
+    {"file": "docs/evidence/P5/shots/p505-13c-jobs-scrolled.png", "sha256": "cadfbd82bc75a22cbd0f9560940a22c2901dc4db28f34197d7c959ca4a4d8192", "shows": "log tab scrolled to the last rows of the job list"},
+    {"file": "docs/evidence/P5/shots/p505-14-job-rollback-detail.png", "sha256": "29ab50b4d34cb01f5dcdaa9f06557d2f9c79d1692183319581a371a2b1046a9b", "shows": "job #6 ROLLBACK detail panel with traceId 1878c725... (matches deployments #3 and audit_events #138)"},
+    {"file": "docs/evidence/P5/shots/p505-15-terminal-tab-note.png", "sha256": "7c9d97222ffadb33bf8f48b87823d7f614309d43fca8932ceaf499698cb4c363", "shows": "terminal tab: the honest non-PTY statement (single controlled commands only, no interactive shell claim)"},
+    {"file": "docs/evidence/P5/shots/p505-16-terminal-drawer.png", "sha256": "680135eb4de39c9eaa388544a4850094a99308386a5df8b522e8aaf9f1fb6e31", "shows": "terminal drawer: the controlled job console (project + registered script select + submission button), presented as a job console rather than a shell"},
+    {"file": "docs/evidence/P5/shots/p505-17a-terminal-refused.png", "sha256": "90cea6135a951b76e432abde9da695d922b83e4c20d8d48d3593ae014c8aabc9", "shows": "terminal console refusal: deploy-build belongs to a protected category (DEPLOY) and is directed to the dedicated controlled flow; no submission was made"},
+    {"file": "docs/evidence/P5/shots/p505-18-deployment-manager.png", "sha256": "96a54da2bda644444b3765ff6249877fc49ad984a3e78e60f3bc96e3b892f1f2", "shows": "deployment manager view (deployment nav) rendering real targets and status, cross-linked with the project deploy tab"},
+    {"file": "docs/evidence/P5/shots/p505-v01-viewer-jobs-scope.png", "sha256": "4b35990368cc0c7ad469d9594f110694f00db84e38a127dc317e41c072d0acf7", "shows": "viewer: the job list is scoped to authorized projects (12 rows, no root scan row) and the selected job panel shows the audit-row hint as ADMIN-only"},
+    {"file": "docs/evidence/P5/shots/p505-v02-viewer-rollback-403.png", "sha256": "9fd2fd51c947ac478e2128edd60768fa0934b8f4480b498ed620303c5fca31f2", "shows": "viewer rollback refused: 403 权限不足 toast from the server message"},
+    {"file": "docs/evidence/P5/shots/p505-v02b-viewer-rollback-403-redbox.png", "sha256": "767aa52d1ee7c83f3d461944f21c92dec8d08d1349ab5bf927414b92ba98aa09", "shows": "viewer rollback refused: the same 403 also rendered inline as the red error box (dual presentation)"},
+    {"file": "docs/evidence/P5/shots/p505-v03-viewer-cleanup-403.png", "sha256": "34b61413d991346bc71b17797ab1fe992864718d7e5a5dcdda82365036cf0f12", "shows": "viewer cleanup refused: 403 rendered inline only; the cleanup modal stays on the plan step with no submission"},
+    {"file": "docs/evidence/P5/shots/p505-v04-viewer-members-403.png", "sha256": "4b5473cf480c06626912e91e34f7f8365bc58e38238dbd331594d71934cd847f", "shows": "viewer members tab: the honest 403 panel instead of a roster"}
+  ],
+  "uiCodeChecksums": {
+    "src/App.tsx": "196509240bfcafd2441e4ae180936860fbf18a66ee51dab2d19ce238aba1dfb4",
+    "src/components/ProjectDetailModal.tsx": "ec78937486510e2168fb8947f0d16e6927336279aa6b97fa4afa7f7ef9a9b28d",
+    "src/components/JobStatusPanel.tsx": "a7c031da2d45716453ec128cd6221831a072b75a54a56da6af06f0b64340cd83",
+    "src/components/TerminalDrawer.tsx": "b5d0235919f819b6845e406ffec65394a867aa13d2d2153b6272878d3bc4d87f",
+    "src/components/DeploymentManagerView.tsx": "e0f8529581fb539c8bcd09c458f79d64ad73aae8d068c156f645f95e17641833",
+    "src/components/CleanCacheModal.tsx": "26c6c2885efd656f651168e4863f819c3515e6c1bf761ef1c389299c74f25e1b",
+    "src/components/Navbar.tsx": "16ef2e2c9d9fe49561559f553e5dc0bbd362b65abafbdaee1bf6f1f28819a6d8",
+    "src/components/overlay-layers.test.ts": "832f39be7f1927200c539bebc713661aa52f573c42a255b86532531a684ec987",
+    "src/components/task-log-wiring.test.ts": "f806dca286cf9b1498a5d268a234c48605ed6570205380bc76cac3e152d2313f"
+  },
+  "notCovered": [
+    "the terminal console's successful submission path (no GENERAL-category script can be registered through the current API contract; only the refusal path is covered)",
+    "actual execution of CLEANUP / ROLLBACK / HEALTH_CHECK beyond queueing (jobs stay QUEUED because the runner has no standalone driver in the dev stack)",
+    "service start/stop actions from the services surface (read-only rendering covered only)",
+    "cross-browser rendering (single automation browser only)",
+    "no load or timing measurement of the 2s job-status poll under many jobs"
+  ]
+}

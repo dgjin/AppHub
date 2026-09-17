@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="16" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.DeploymentEnqueueHttpIntegrationTest" time="10.117" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAMaintainerWithTheCapabilityQueuesAndTheTargetTagGuardsTheSubmission" classname="dev.apphub.api.project.DeploymentEnqueueHttpIntegrationTest" time="2.536" />
+    <testcase name="withdrawnScriptsForeignConfigurationsAndTakenLabelsAreRefusedWithoutQueuing" classname="dev.apphub.api.project.DeploymentEnqueueHttpIntegrationTest" time="0.874" />
+    <testcase name="anAcceptedSubmissionFreezesEverythingTheRunnerNeedsAndReplaysIdempotently" classname="dev.apphub.api.project.DeploymentEnqueueHttpIntegrationTest" time="0.324" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.release.ArtifactStoreTest" time="0.01" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="anOccupiedVersionKeyIsRefusedAndTheStoredBytesStayUntouched" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.004" />
+    <testcase name="theStoredBytesAreDigestedAndLiveUnderTheVersionKey" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.003" />
+    <testcase name="aVersionLabelThatWouldLeaveTheStoreIsRefused" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.0" />
+    <testcase name="anUnreadableOrVanishedArtifactIsRefusedAsMissing" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.002" />
+    <testcase name="anUnconfiguredStoreRefusesEveryWrite" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.0" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="7.951" tests="8" errors="0" skipped="0" failures="0">
+    <testcase name="aFailingBuildLeavesTheActiveReleaseUntouchedAndPublishesNothing" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.645" />
+    <testcase name="aDeployJobWithoutItsDeploymentRowIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.192" />
+    <testcase name="aMissingOrEmptyArtifactIsRefusedInsteadOfBeingRegisteredAsARelease" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.391" />
+    <testcase name="aBuildScriptWithdrawnAfterEnqueueIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.188" />
+    <testcase name="aPayloadWithoutItsFrozenLabelIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.192" />
+    <testcase name="aLabelAlreadyRegisteredForTheTargetIsRefusedAfterTheBuildButBeforeStoring" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.217" />
+    <testcase name="aCancelledBuildIsConfirmedStoppedAndNeverPublishes" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.502" />
+    <testcase name="aSuccessfulBuildPublishesExactlyOneVerifiedReleaseAndLeavesTheDeploymentBuilding" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.282" />
+  </testsuite>
+</testsuites>

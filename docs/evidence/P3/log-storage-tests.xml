@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="2" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.execution.JobLogHttpIntegrationTest" time="11.646" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="outputIsAuthorizedPerChunkAndStoredOutsideTheDatabase" classname="dev.apphub.api.execution.JobLogHttpIntegrationTest" time="1.882" />
+    <testcase name="cursorsAreSignedJobBoundAndExpiringAndOutputIsRedacted" classname="dev.apphub.api.execution.JobLogHttpIntegrationTest" time="0.356" />
+  </testsuite>
+</testsuites>

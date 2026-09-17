@@ -1,0 +1,59 @@
+{
+  "stage": "P2-07",
+  "method": "read-only comparison performed inside the isolated import verification",
+  "readsOnly": true,
+  "statementsUsed": ["SELECT"],
+  "writesPerformedByReconciliation": false,
+  "verifiedBy": "dev.apphub.api.legacy.LegacyImportHttpIntegrationTest.readOnlyReconciliationMatchesEveryImportedBatchFact",
+  "junitEvidence": "docs/evidence/P2/import-idempotency-tests.xml",
+  "checks": [
+    {
+      "check": "batch status matches the recorded outcome",
+      "query": "SELECT status FROM legacy_imports WHERE id = ?",
+      "expectation": "SUCCEEDED",
+      "result": "passed"
+    },
+    {
+      "check": "archived rows equal the counts the batch reported",
+      "query": "SELECT COUNT(*) FROM legacy_records WHERE import_id = ?",
+      "expectation": "equals summary.scripts + summary.legacyRecords",
+      "result": "passed"
+    },
+    {
+      "check": "project mappings equal the reported project count",
+      "query": "SELECT COUNT(*) FROM legacy_project_mappings WHERE import_id = ?",
+      "expectation": "equals summary.counts",
+      "result": "passed"
+    },
+    {
+      "check": "favorites equal the reported favorite count for the designated owner",
+      "query": "SELECT COUNT(*) FROM user_favorites WHERE user_id = ?",
+      "expectation": "equals summary.favorites and the owner is the explicitly designated user",
+      "result": "passed"
+    },
+    {
+      "check": "every mapped source project resolves to a real project",
+      "query": "LEFT JOIN projects on mapping project_id where p.id IS NULL",
+      "expectation": "0 orphaned mappings",
+      "result": "passed"
+    },
+    {
+      "check": "no archived row is ever verified",
+      "query": "SELECT COUNT(*) FROM legacy_records WHERE verified <> b'0'",
+      "expectation": "0",
+      "result": "passed"
+    },
+    {
+      "check": "source coverage: each staged project record has exactly one mapping",
+      "query": "SELECT COUNT(*) FROM legacy_project_mappings WHERE import_id = ? AND source_project_id = ?",
+      "expectation": "1 per staged source project, and the staged total equals the reported count",
+      "result": "passed"
+    }
+  ],
+  "differencesFound": 0,
+  "scope": {
+    "comparedAgainst": "the staged package and the batch's own stored summary, inside the isolated test database",
+    "realLegacyData": "not reconciled; the real export and import require explicit operator approval and have not been run",
+    "doubleWrite": "none: cutover has not happened and the two systems are not written concurrently"
+  }
+}

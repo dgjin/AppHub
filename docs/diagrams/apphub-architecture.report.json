@@ -1,0 +1,293 @@
+{
+  "canvas": {
+    "height": 930.0,
+    "width": 960.0
+  },
+  "composition": {
+    "limits": {
+      "max_bends_per_edge": 2,
+      "max_bridged_crossings": 0,
+      "max_route_stretch": 1.35,
+      "max_total_bends": 8,
+      "min_container_gutter": 20.0,
+      "min_label_clearance": 4.0,
+      "min_node_gap": 40.0,
+      "min_segment_length": 16.0,
+      "profile": "showcase"
+    },
+    "metrics": {
+      "bridged_crossings": 0,
+      "max_route_stretch": 1.16,
+      "minimum_container_gutter": 20.0,
+      "minimum_node_gap": 80.0,
+      "shortest_segment": 24.0,
+      "total_bends": 4
+    },
+    "ok": true,
+    "profile": "showcase",
+    "score": 100,
+    "violations": []
+  },
+  "edges": [
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "access",
+      "length": 80.0,
+      "route": [
+        [
+          210.0,
+          155.0
+        ],
+        [
+          290.0,
+          155.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "user",
+      "source_port": [
+        210.0,
+        155.0
+      ],
+      "target": "web",
+      "target_port": [
+        290.0,
+        155.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "api-call",
+      "length": 98.0,
+      "route": [
+        [
+          365.0,
+          181.0
+        ],
+        [
+          365.0,
+          279.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "web",
+      "source_port": [
+        365.0,
+        181.0
+      ],
+      "target": "auth",
+      "target_port": [
+        365.0,
+        279.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "enqueue",
+      "length": 328.0,
+      "route": [
+        [
+          595.0,
+          331.0
+        ],
+        [
+          595.0,
+          380.0
+        ],
+        [
+          365.0,
+          380.0
+        ],
+        [
+          365.0,
+          429.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "deploy",
+      "source_port": [
+        595.0,
+        331.0
+      ],
+      "target": "exec",
+      "target_port": [
+        365.0,
+        429.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "persist",
+      "length": 348.0,
+      "route": [
+        [
+          750.0,
+          455.0
+        ],
+        [
+          726.0,
+          455.0
+        ],
+        [
+          726.0,
+          755.0
+        ],
+        [
+          750.0,
+          755.0
+        ]
+      ],
+      "route_stretch": 1.16,
+      "source": "store",
+      "source_port": [
+        750.0,
+        455.0
+      ],
+      "target": "db",
+      "target_port": [
+        750.0,
+        755.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "run-target",
+      "length": 98.0,
+      "route": [
+        [
+          595.0,
+          631.0
+        ],
+        [
+          595.0,
+          729.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "switchover",
+      "source_port": [
+        595.0,
+        631.0
+      ],
+      "target": "targetapp",
+      "target_port": [
+        595.0,
+        729.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "heartbeat",
+      "length": 80.0,
+      "route": [
+        [
+          210.0,
+          605.0
+        ],
+        [
+          290.0,
+          605.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "loop",
+      "source_port": [
+        210.0,
+        605.0
+      ],
+      "target": "beat",
+      "target_port": [
+        290.0,
+        605.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "publish",
+      "length": 98.0,
+      "route": [
+        [
+          825.0,
+          631.0
+        ],
+        [
+          825.0,
+          729.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "release",
+      "source_port": [
+        825.0,
+        631.0
+      ],
+      "target": "db",
+      "target_port": [
+        825.0,
+        729.0
+      ],
+      "waypoints": []
+    }
+  ],
+  "input_schema": "v1",
+  "issues": [],
+  "mode": "architecture",
+  "ok": true,
+  "placements": {
+    "legend": {
+      "actual": [
+        48.0,
+        850.0
+      ],
+      "bounds": [
+        38.0,
+        836.0,
+        427.6,
+        882.0
+      ],
+      "moved": false,
+      "requested": [
+        48.0,
+        850.0
+      ]
+    }
+  },
+  "schema_version": 1,
+  "semantics": {
+    "details": {},
+    "ok": true,
+    "profile": "generic",
+    "style": 1,
+    "visual_theme": "Flat Icon"
+  },
+  "style": {
+    "id": 1,
+    "name": "Flat Icon"
+  },
+  "summary": {
+    "bridged_crossings": 0,
+    "edges": 7,
+    "nodes": 18
+  },
+  "text_metrics": "heuristic-v1"
+}

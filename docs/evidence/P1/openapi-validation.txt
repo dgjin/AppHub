@@ -1,0 +1,28 @@
+P1 contract verification — 2026-09-13 UTC
+Contract: docs/contracts/openapi.yaml
+SHA-256: 70a55c8df65766f42a11561ec7d16b0d3ef72ab663a031414e1ebaedb3aea114
+
+Executed commands (all exit code 0):
+.tools/contract-venv/bin/python -B -m unittest discover -s tools -p 'test_*.py'
+python3 -B tools/check-openapi.py
+npx --yes @redocly/cli@2.52.1 lint docs/contracts/openapi.yaml --format=stylish
+
+Observed results:
+Ran 112 tests in 2.062s; OK.
+PASS structural checks: 60 operations, 48 paths, 111 schemas.
+Stages: P1=7, P2=24, P3=21, P4=6, P5=2.
+Redocly 2.52.1 built-in recommended configuration: valid; 0 errors, 3 warnings.
+
+Warnings retained without suppressing rules:
+info-license: no license decision has been supplied; no license was invented.
+operation-4xx-response: anonymous GET /auth/csrf has no declared 4xx; no nonexistent behavior was added merely to satisfy lint.
+no-unused-components: JobEvent is referenced through the SSE media x-event-data-schema extension, which this linter does not count as ordinary schema usage. The SSE wire remains a string, and each data JSON is independently validated against JobEvent in test_api_contract.py.
+
+Standard response validation:
+jsonschema 4.25.1 Draft 2020-12 plus FormatChecker.
+Latest packaged API at 127.0.0.1:8081: 19 checks, all 7 P1 operations passed; see contract-tests.xml/json.
+Generated runtime controller operations: 5, plus 2 Spring Security filter operations.
+Synthetic validation account disabled; audit references retained.
+
+Scope:
+The structure checker is not the standard linter. Synthetic Job/SSE payload tests do not prove P2–P5 runtime implementations. Provider/audit/DB/transaction failure behavior is covered separately by the real-MySQL SecurityHttpIntegrationTest. No human or external acceptance is claimed.

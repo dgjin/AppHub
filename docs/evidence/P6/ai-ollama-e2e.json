@@ -1,0 +1,54 @@
+{
+  "date": "2026-09-16",
+  "scope": "Real end-to-end verification of the OpenAI-compatible upstream protocol against a local ollama (user decision 2026-09-15: local qwen3.8 model), run during P6-04.",
+  "environment": {
+    "api": "http://127.0.0.1:8081 dev stack, environment from .local/api-runtime.env",
+    "protocol": "openai (place-holder key; the local server ignores it)",
+    "baseUrl": "http://127.0.0.1:11434/v1",
+    "model": "qwen3.8:27b-mlx",
+    "timeoutSeconds": 120,
+    "ollama": "running locally with the model pulled"
+  },
+  "warmup": "one direct /v1/chat/completions ping to the local server before the API call so a cold model load cannot eat the API-side 120s budget",
+  "call": {
+    "endpoint": "POST /api/v1/ai/explanations",
+    "loginStatus": 200,
+    "aiStatus": 200,
+    "elapsedSeconds": 4.9,
+    "cacheControl": "no-store",
+    "traceIdMatchesHeader": true,
+    "contextTruncated": false,
+    "textLength": 222,
+    "textHead": "根据当前服务器提供的上下文，仅含项目名\"Demo Portal\"与运行环境\"NODE\"两项元数据，并未携带任何任务队列（如 Bull、BullMQ、Kafka 消费组等）的注册、积压或运行状态字段，因此无法给出队列现状的判断；建议您在本平台的\"队列/Worker\"面板或项目目录下的队列配置文件（如 `queue.config.js`、`docker-compose.yml` 中的 worker 服务段）中手动查看当前积压数与消费者存活情况。"
+  },
+  "audit": {
+    "row": 166,
+    "action": "AI_EXPLAIN",
+    "outcome": "SUCCESS",
+    "details": "model=qwen3.8:27b-mlx;contextTruncated=false",
+    "traceId": "d599148f-39ef-4307-9ee0-b1cc7b715b1b",
+    "crossCheck": "response body traceId == X-Trace-Id header == audit row trace_id"
+  },
+  "earlierCall": {
+    "note": "the previous session already proved the same path once; kept here so the record is complete",
+    "auditRow": 163,
+    "createdAtUtc": "2026-09-15 23:48:41.040071",
+    "details": "model=qwen3.8:27b-mlx;contextTruncated=false"
+  },
+  "incident": {
+    "symptom": "the first re-verification attempt timed out after 150s",
+    "rootCause": "the running dev api JVM had started at 07:47 on the pre-fix jar; the jar was rebuilt at 08:16 with the P6-04 wait-window fix, so lazily-loaded classes (logback ThrowableProxy and friends) were no longer resolvable - NoClassDefFoundError on the request path",
+    "resolution": "stopped the stale dev api and relaunched it on the current jar; re-verified immediately (200 in 4.9s, audit row 166)",
+    "classification": "environment accident (stale JVM vs rebuilt jar), not a product defect",
+    "rawEvidence": {
+      "beforeRestartLog": ".local/api.log.before-p604-restart",
+      "afterRestartLog": ".local/api.log",
+      "checkScript": ".local/p604-ollama-check.py",
+      "warmupResponse": ".local/ollama-warmup.json"
+    }
+  },
+  "notCovered": [
+    "Carrier-side AI provider: the local ollama is the whole upstream in this environment.",
+    "Latency and quality are local-hardware observations, not service budgets (P6-07)."
+  ]
+}

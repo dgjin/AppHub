@@ -1,0 +1,534 @@
+{
+  "id": "P6-09-delivery-manifest",
+  "recordedAtUtc": "2026-09-17T08:36:18Z",
+  "status": "passed",
+  "deliveryVersion": "0.1.0-SNAPSHOT",
+  "deliveryRoot": ".local/delivery",
+  "deliverySetDigest": "a0f4bf2dd024c1312b1b9c8413d8f2b770d12cd58e8ae06e388a7fbea571dc45",
+  "release": {
+    "layout": [
+      "VERSION",
+      "SHA256SUMS",
+      "apphub-api.jar",
+      "apphub-runner.jar",
+      "web/"
+    ],
+    "producedBy": "deploy/bin/apphub-lib.sh stage_release (shipped function)",
+    "version": "0.1.0-SNAPSHOT",
+    "files": [
+      {
+        "path": "SHA256SUMS",
+        "sha256": "6ec685f183f32e9f1250ea1e7a1adcd7a3284f7e0adbc40ecc50059aefa74cad",
+        "bytes": 437
+      },
+      {
+        "path": "VERSION",
+        "sha256": "d8c7cf0226fc9580e38d68e9fb39e7cb416cb2fab6a97f1150c7bdb637bcdd39",
+        "bytes": 15
+      },
+      {
+        "path": "apphub-api.jar",
+        "sha256": "ba04a97e1fe818ccca27f4646f86011247256dbadc82a0a9f782a7986e54f0da",
+        "bytes": 72810519
+      },
+      {
+        "path": "apphub-runner.jar",
+        "sha256": "3baecb162fd0e857e99c1dbdf581f57d63b7e963f9618ccbe3d2107f49126ece",
+        "bytes": 22884647
+      },
+      {
+        "path": "web/assets/index-BvNVcGiE.css",
+        "sha256": "88f4b11df63dc320103809cd74ef4457e8949e6ef54cd9805062caeeeacb879d",
+        "bytes": 94131
+      },
+      {
+        "path": "web/assets/index-SlPYuZxX.js",
+        "sha256": "906a033321f938538a876f3b780e6b6b44d4851a7ef7835871bb4a1422c71527",
+        "bytes": 502347
+      },
+      {
+        "path": "web/index.html",
+        "sha256": "0972c4a9f79dfc40277db1521d014d5a0b6d8b00e1d0a5717a49dc846e2f4ba5",
+        "bytes": 954
+      }
+    ],
+    "sha256sums": {
+      "sha256": "6ec685f183f32e9f1250ea1e7a1adcd7a3284f7e0adbc40ecc50059aefa74cad",
+      "entries": 5,
+      "verified": true
+    },
+    "jarManifests": {
+      "apphub-api.jar": {
+        "implementationVersion": "0.1.0-SNAPSHOT",
+        "mainClass": "org.springframework.boot.loader.launch.JarLauncher",
+        "startClass": "dev.apphub.api.AppHubApiApplication",
+        "springBootVersion": "4.0.8",
+        "buildJdkSpec": "21",
+        "propertiesLauncher": true
+      },
+      "apphub-runner.jar": {
+        "implementationVersion": "0.1.0-SNAPSHOT",
+        "mainClass": "org.springframework.boot.loader.launch.JarLauncher",
+        "startClass": "dev.apphub.runner.AppHubRunnerApplication",
+        "springBootVersion": "4.0.8",
+        "buildJdkSpec": "21",
+        "propertiesLauncher": true
+      }
+    },
+    "versionMatch": true
+  },
+  "share": {
+    "files": [
+      {
+        "group": "contracts",
+        "path": "share/contracts/data-model.md",
+        "sha256": "1b25267374a639625df04b34ba41a6dc1215d68bcbc5131062270c6dc0f56ab8",
+        "bytes": 19650
+      },
+      {
+        "group": "contracts",
+        "path": "share/contracts/http-api.md",
+        "sha256": "f6ebcfa3552cabcce37b8a278d6a13bab18ba448dd355cedf0f7db9527b4aeae",
+        "bytes": 22598
+      },
+      {
+        "group": "contracts",
+        "path": "share/contracts/openapi.yaml",
+        "sha256": "ec26dc43471cf2db2739f8340d08e166f69e60995d5da5d64e6a2a90e263e962",
+        "bytes": 152974
+      },
+      {
+        "group": "importer",
+        "path": "share/importer/legacy-export.ts",
+        "sha256": "073cfe0ede5d5426e0edc1ede9bb5a57e39f74d86c823ba99a3bf87c8a4f18e2",
+        "bytes": 10525
+      },
+      {
+        "group": "manuals",
+        "path": "share/manuals/README.md",
+        "sha256": "4bfa94737bd514e7dcd428248b92b937a0677abe2a5ea9af5ecc3d1b48dff4a1",
+        "bytes": 542
+      },
+      {
+        "group": "manuals",
+        "path": "share/manuals/architecture.md",
+        "sha256": "e317f48eee121a0c6e985433c730eb03e3719caa707047b8b8688f9dd78ccf01",
+        "bytes": 22541
+      },
+      {
+        "group": "manuals",
+        "path": "share/manuals/backup-restore.md",
+        "sha256": "926ccd059623d980564097d8bcb8366129427987265a55ac74876c9ad9674448",
+        "bytes": 15885
+      },
+      {
+        "group": "manuals",
+        "path": "share/manuals/database.md",
+        "sha256": "c2bca7044de270b0915c55812975a28c2031f7255dcae77982c5724de926eca6",
+        "bytes": 8126
+      },
+      {
+        "group": "manuals",
+        "path": "share/manuals/deployment.md",
+        "sha256": "d2473d7ec248dea7bbce5e55edb3875bad4daed7517f8ad646c70c6b63572192",
+        "bytes": 24961
+      },
+      {
+        "group": "manuals",
+        "path": "share/manuals/migration.md",
+        "sha256": "10bbb66358ab58ecf459c202e09b966193fdcedb770e8a58333d8ea85d07cf0c",
+        "bytes": 5381
+      },
+      {
+        "group": "manuals",
+        "path": "share/manuals/operations.md",
+        "sha256": "5aff78c21f9153ae179de45b8a0a5ecf96601d584859b8f0e54e14955bdd0f93",
+        "bytes": 18899
+      },
+      {
+        "group": "manuals",
+        "path": "share/manuals/runner-recovery.md",
+        "sha256": "8c8ba3372257ebefa588316fc92df9280395d9d0237ca71d1662dcf0184d23a5",
+        "bytes": 4646
+      },
+      {
+        "group": "migrations",
+        "path": "share/migrations/V1__identity_and_audit.sql",
+        "sha256": "397ce3ec3606e6a08bdd22af3756b936d169a64ae7edc2a850aecd70cb57749e",
+        "bytes": 1624
+      },
+      {
+        "group": "migrations",
+        "path": "share/migrations/V2__jdbc_sessions.sql",
+        "sha256": "8c2e6041b7d2e58bef6e6f213b629c7bbc8055171d3214268da5bf438799f798",
+        "bytes": 1368
+      },
+      {
+        "group": "migrations",
+        "path": "share/migrations/V3__session_revocation.sql",
+        "sha256": "c118b3af6890176e5b829c1ee09365e0276bbdf1191ddee997163f829290abc0",
+        "bytes": 158
+      },
+      {
+        "group": "migrations",
+        "path": "share/migrations/V4__project_execution_schema.sql",
+        "sha256": "281ed96bc4a021ba6fb3e88ed1cdd8c506f31601ffbaeab6d0a9190abf8356dd",
+        "bytes": 46601
+      },
+      {
+        "group": "migrations",
+        "path": "share/migrations/V5__immutable_version_guards.sql",
+        "sha256": "d560fae976583e80f6daa34ee6d42ab6436260836db2588d9224649222eedd25",
+        "bytes": 2816
+      }
+    ],
+    "migrations": [
+      "share/migrations/V1__identity_and_audit.sql",
+      "share/migrations/V2__jdbc_sessions.sql",
+      "share/migrations/V3__session_revocation.sql",
+      "share/migrations/V4__project_execution_schema.sql",
+      "share/migrations/V5__immutable_version_guards.sql"
+    ],
+    "importer": {
+      "exportTool": "share/importer/legacy-export.ts",
+      "endpoints": [
+        "/admin/imports",
+        "/admin/imports/preview"
+      ],
+      "packageFormat": "share/manuals/migration.md"
+    }
+  },
+  "sourceSnapshot": {
+    "file": ".local/delivery/source/apphub-0.1.0-SNAPSHOT-src.tar.gz",
+    "sha256": "db6d5995ae934a041b5d5458a67730622d1f70f3e381047cf8ea2c681a1f24de",
+    "bytes": 16677187,
+    "fileCount": 610,
+    "excludes": {
+      "directories": [
+        ".git",
+        ".local",
+        ".tools",
+        "__pycache__",
+        "dist",
+        "node_modules",
+        "target"
+      ],
+      "files": [
+        ".DS_Store"
+      ]
+    }
+  },
+  "versions": {
+    "release": "0.1.0-SNAPSHOT",
+    "backendPom": "0.1.0-SNAPSHOT",
+    "frontend": "0.0.0"
+  },
+  "dependencies": {
+    "maven": {
+      "coordinates": 168,
+      "sources": [
+        {
+          "path": "backend/apphub-api/target/security-deps.txt",
+          "sha256": "e09e080950ca86ca134b507d9424f46c785a871ceb1320b91752523a40b0cff1"
+        },
+        {
+          "path": "backend/apphub-core/target/security-deps.txt",
+          "sha256": "2ab685133e2f66d725be69cd867fabc58e9dd3ab4f41e39a930ae5c6996af445"
+        },
+        {
+          "path": "backend/apphub-runner/target/security-deps.txt",
+          "sha256": "f745ebfcb423f14d7a67a4e5d74cdfe6832cfe4db926acbcddb5a3a3172ae1a6"
+        }
+      ]
+    },
+    "npm": {
+      "packages": 308,
+      "lockfile": {
+        "path": "package-lock.json",
+        "sha256": "9c3fb13fa595e99d2c0fe754df9a77f2c5bfc8d560ef4bb1aafaf433a293647c"
+      }
+    }
+  },
+  "ciArtifacts": {
+    "workflow": ".github/workflows/ci.yml",
+    "workflowSha256": "3c07e77ce3dbfdfbd646c3d738a3f1427ee7ea003446a8647bf5491db93a3b00",
+    "uploadSteps": [
+      {
+        "job": "backend",
+        "artifact": "surefire-reports",
+        "paths": [
+          "backend/**/target/surefire-reports/**"
+        ]
+      },
+      {
+        "job": "contracts",
+        "artifact": "contract-artifacts",
+        "paths": [
+          ".local/ci-gates/**"
+        ]
+      },
+      {
+        "job": "e2e",
+        "artifact": "e2e-artifacts",
+        "paths": [
+          ".local/ci-e2e/playwright-report",
+          ".local/ci-e2e/test-results",
+          ".local/ci-e2e/shots",
+          ".local/ci-e2e/playwright-junit.xml",
+          ".local/ci-e2e/api.log",
+          ".local/ci-e2e/web.log",
+          ".local/ci-e2e/seed.log"
+        ]
+      },
+      {
+        "job": "frontend",
+        "artifact": "frontend-test-artifacts",
+        "paths": [
+          ".local/ci-gates/**"
+        ]
+      }
+    ],
+    "staticCheck": {
+      "allowlistOk": true,
+      "unknownUploads": [],
+      "missingUploads": [],
+      "forbiddenPaths": []
+    },
+    "surfaces": [
+      {
+        "upload": "backend/surefire-reports",
+        "pattern": "backend/**/target/surefire-reports/**",
+        "files": 124,
+        "findings": 0
+      },
+      {
+        "upload": "contracts/contract-artifacts",
+        "pattern": ".local/ci-gates/**",
+        "files": 10,
+        "findings": 0
+      },
+      {
+        "upload": "e2e/e2e-artifacts",
+        "pattern": ".local/ci-e2e/playwright-report",
+        "files": 1,
+        "findings": 0
+      },
+      {
+        "upload": "e2e/e2e-artifacts",
+        "pattern": ".local/ci-e2e/test-results",
+        "files": 1,
+        "findings": 0
+      },
+      {
+        "upload": "e2e/e2e-artifacts",
+        "pattern": ".local/ci-e2e/shots",
+        "files": 6,
+        "findings": 0
+      },
+      {
+        "upload": "e2e/e2e-artifacts",
+        "pattern": ".local/ci-e2e/playwright-junit.xml",
+        "files": 1,
+        "findings": 0
+      },
+      {
+        "upload": "e2e/e2e-artifacts",
+        "pattern": ".local/ci-e2e/api.log",
+        "files": 1,
+        "findings": 0
+      },
+      {
+        "upload": "e2e/e2e-artifacts",
+        "pattern": ".local/ci-e2e/web.log",
+        "files": 1,
+        "findings": 0
+      },
+      {
+        "upload": "e2e/e2e-artifacts",
+        "pattern": ".local/ci-e2e/seed.log",
+        "files": 1,
+        "findings": 0
+      },
+      {
+        "upload": "frontend/frontend-test-artifacts",
+        "pattern": ".local/ci-gates/**",
+        "files": 10,
+        "findings": 0
+      }
+    ],
+    "coveredFiles": 146,
+    "coveredFindings": 0,
+    "uncoveredScan": {
+      "roots": [
+        ".local/ci-e2e",
+        ".local/ci-gates"
+      ],
+      "files": 7,
+      "binarySkipped": 0,
+      "findings": [
+        {
+          "path": ".local/ci-e2e/creds.env",
+          "rule": "secret-assignment"
+        },
+        {
+          "path": ".local/ci-e2e/creds.env",
+          "rule": "secret-assignment"
+        },
+        {
+          "path": ".local/ci-e2e/creds.env",
+          "rule": "secret-assignment"
+        },
+        {
+          "path": ".local/ci-e2e/creds.env",
+          "rule": "secret-assignment"
+        },
+        {
+          "path": ".local/ci-e2e/creds.env",
+          "rule": "secret-assignment"
+        },
+        {
+          "path": ".local/ci-e2e/creds.env",
+          "rule": "base64-blob"
+        }
+      ]
+    },
+    "credsEnvCovered": false
+  },
+  "checks": [
+    {
+      "id": "release-layout-and-version",
+      "result": "passed",
+      "detail": {
+        "requiredFiles": [
+          "VERSION",
+          "SHA256SUMS",
+          "apphub-api.jar",
+          "apphub-runner.jar"
+        ],
+        "version": "0.1.0-SNAPSHOT",
+        "versionMatch": true
+      }
+    },
+    {
+      "id": "sha256sums-recomputed-complete",
+      "result": "passed",
+      "detail": {
+        "sha256": "6ec685f183f32e9f1250ea1e7a1adcd7a3284f7e0adbc40ecc50059aefa74cad",
+        "entries": 5,
+        "verified": true
+      }
+    },
+    {
+      "id": "delivery-set-secret-scan",
+      "result": "passed",
+      "detail": {
+        "scannedFiles": 24,
+        "binarySkipped": 2,
+        "findings": []
+      }
+    },
+    {
+      "id": "ci-uploads-reviewed-allowlist",
+      "result": "passed",
+      "detail": {
+        "allowlistOk": true,
+        "unknownUploads": [],
+        "missingUploads": [],
+        "forbiddenPaths": []
+      }
+    },
+    {
+      "id": "ci-upload-surfaces-secret-scan",
+      "result": "passed",
+      "detail": {
+        "coveredFiles": 146,
+        "surfaces": [
+          {
+            "upload": "backend/surefire-reports",
+            "pattern": "backend/**/target/surefire-reports/**",
+            "files": 124,
+            "findings": 0
+          },
+          {
+            "upload": "contracts/contract-artifacts",
+            "pattern": ".local/ci-gates/**",
+            "files": 10,
+            "findings": 0
+          },
+          {
+            "upload": "e2e/e2e-artifacts",
+            "pattern": ".local/ci-e2e/playwright-report",
+            "files": 1,
+            "findings": 0
+          },
+          {
+            "upload": "e2e/e2e-artifacts",
+            "pattern": ".local/ci-e2e/test-results",
+            "files": 1,
+            "findings": 0
+          },
+          {
+            "upload": "e2e/e2e-artifacts",
+            "pattern": ".local/ci-e2e/shots",
+            "files": 6,
+            "findings": 0
+          },
+          {
+            "upload": "e2e/e2e-artifacts",
+            "pattern": ".local/ci-e2e/playwright-junit.xml",
+            "files": 1,
+            "findings": 0
+          },
+          {
+            "upload": "e2e/e2e-artifacts",
+            "pattern": ".local/ci-e2e/api.log",
+            "files": 1,
+            "findings": 0
+          },
+          {
+            "upload": "e2e/e2e-artifacts",
+            "pattern": ".local/ci-e2e/web.log",
+            "files": 1,
+            "findings": 0
+          },
+          {
+            "upload": "e2e/e2e-artifacts",
+            "pattern": ".local/ci-e2e/seed.log",
+            "files": 1,
+            "findings": 0
+          },
+          {
+            "upload": "frontend/frontend-test-artifacts",
+            "pattern": ".local/ci-gates/**",
+            "files": 10,
+            "findings": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "dependencies-inventoried",
+      "result": "passed",
+      "detail": {
+        "mavenCoordinates": 168,
+        "npmPackages": 308
+      }
+    }
+  ],
+  "problems": [],
+  "tools": {
+    "tools/delivery-manifest.py": "99bdc8d06784ef3178335039a6bedb0d13a9e4ae5c851a8cc000811283fcd2ff",
+    "tools/rebuild-drill.py": "b5a3f66b4dddb630cf01bede760561080f80fa5a8a70c423a75b00d4e95643d4",
+    "tools/security-scan.py": "75ba865149216a46843df5296cd99c66e55a007e9bd07b11a6bde2878123f73a",
+    "deploy/bin/apphub-lib.sh": "24784e0e7ad009a2b1377d86b082d682c171bad76f3caf32bc754ddb4e3fd8d2",
+    "deploy/bin/apphub-preflight.sh": "addc9860f51844c05961036ee8a140b22269ad10635e8cc3b39ffba2b5e6eef6"
+  },
+  "rebuildVerification": "docs/evidence/P6/rebuild-verification.txt",
+  "notCovered": [
+    "GitHub Actions itself: the check runs against the YAML upload definition and the local equivalents of the uploaded surfaces; the real run archives are not fetched",
+    "byte-for-byte reproducible builds: digests pin this build's artifacts (jar entries carry build timestamps); rebuild equality is not claimed",
+    "the production host steps (systemd, nginx, TLS, OS least privilege): P6-03 field execution stays deferred; this manifest verifies the release contract and the isolated Linux run",
+    "container images: the delivery ships jars, static web and source only",
+    "the real legacy export/import (P2-04/P2-05 field runs) remain operator-gated"
+  ]
+}

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="18" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.RollbackHttpIntegrationTest" time="17.398" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAMaintainerWithAClosedBodyAndAValidTagReachesTheRollbackQueue" classname="dev.apphub.api.project.RollbackHttpIntegrationTest" time="4.107" />
+    <testcase name="theEnvironmentCapabilityAndThePinnedSecretAreRecheckedAtSubmission" classname="dev.apphub.api.project.RollbackHttpIntegrationTest" time="0.628" />
+    <testcase name="anAcceptedRollbackFreezesTheReleaseAndReplaysIdempotently" classname="dev.apphub.api.project.RollbackHttpIntegrationTest" time="0.446" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.release.ArtifactStoreTest" time="0.099" tests="9" errors="0" skipped="0" failures="0">
+    <testcase name="anOccupiedVersionKeyIsRefusedAndTheStoredBytesStayUntouched" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.056" />
+    <testcase name="aRetainedArtifactVerifiesAgainstItsRecordedDigest" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.006" />
+    <testcase name="aVanishedOrEscapingRetainedArtifactIsRefusedAsMissing" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.004" />
+    <testcase name="aTamperedRetainedArtifactIsRefusedByDigest" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.003" />
+    <testcase name="theStoredBytesAreDigestedAndLiveUnderTheVersionKey" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.01" />
+    <testcase name="aVersionLabelThatWouldLeaveTheStoreIsRefused" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.002" />
+    <testcase name="anUnconfiguredStoreRefusesVerificationToo" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+    <testcase name="anUnreadableOrVanishedArtifactIsRefusedAsMissing" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.003" />
+    <testcase name="anUnconfiguredStoreRefusesEveryWrite" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.002" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RollbackMySqlTest" time="19.264" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="aVanishedRetainedArtifactRefusesTheRollbackBeforeAnythingStops" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="1.559" />
+    <testcase name="anUnverifiedLegacyReleaseCannotBeRolledBack" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="0.703" />
+    <testcase name="aRollbackRestoresTheExactRetainedReleaseWithoutRebuilding" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="3.386" />
+    <testcase name="aRollbackThatNeverBecomesHealthyRecoversTheActiveReleaseAndKeepsThePointer" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="7.319" />
+    <testcase name="aTamperedRetainedArtifactIsRefusedAsADigestMismatch" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="0.512" />
+    <testcase name="aRollbackOfAnUnknownReleaseIsRefusedBeforeAnythingStops" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="0.462" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="17" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="9.445" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="freeFormCommandsUnsupportedDriversAndUnapprovedReferencesAreRefused" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="2.412" />
+    <testcase name="theRegistryTagGuardsConcurrentEditsAndProtectedTargetsCannotBeRemoved" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="0.43" />
+    <testcase name="theLastTargetCanBeRemovedWithoutStoppingAnythingImplicitly" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="0.298" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.execution.EnvironmentDriverTest" time="0.002" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="theDriverIsIndependentOfTheEnvironmentAndOnlyLocalProcessIsSupported" classname="dev.apphub.core.execution.EnvironmentDriverTest" time="0.001" />
+    <testcase name="environmentsMapToDisplayLabelsButOnlyTheApiValueTravelsTheWire" classname="dev.apphub.core.execution.EnvironmentDriverTest" time="0.001" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="13.906" tests="12" errors="0" skipped="0" failures="0">
+    <testcase name="aNonZeroExitIsRecordedAsFailedWithTheCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.618" />
+    <testcase name="anUnconfirmedCancelIsFrozenAsUnknownAndNeverMarkedCancelled" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.124" />
+    <testcase name="anUnconfirmedTimeoutIsFrozenAsUnknownAndNeverMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.107" />
+    <testcase name="aSplitHolderCannotOverwriteAnOutcomeFrozenAfterItsLeaseExpired" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="2.145" />
+    <testcase name="shellMetacharactersInsideAnArgumentAreNeverSplitOrInterpreted" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.152" />
+    <testcase name="aTimedOutProcessIsConfirmedKilledAndOnlyThenMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.202" />
+    <testcase name="aJobTypeThisRunnerCannotExecuteIsFrozenRatherThanLeftRunningOrDropped" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.113" />
+    <testcase name="aDatabaseOutageDuringExecutionNeverAbandonsTheRunningProcess" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="2.178" />
+    <testcase name="aScriptDisabledAfterEnqueueIsRefusedAtClaimTime" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.137" />
+    <testcase name="aRunningJobCancelledByTheOperatorIsConfirmedStoppedAndOnlyThenMarkedCancelled" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.369" />
+    <testcase name="aCommandJobRunsLogsAndReportsItsExitCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.096" />
+    <testcase name="reconcileFreezesWorkWhoseHolderDisappeared" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.441" />
+  </testsuite>
+</testsuites>

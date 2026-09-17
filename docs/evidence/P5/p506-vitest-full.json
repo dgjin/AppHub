@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-09-15T12:29:47+00:00",
+  "environment": "macOS 27.0 (aarch64) / Node v22.23.1 / vitest 3.2.7 / jsdom 26.1.0",
+  "note": "P5-06 收尾的全量前端回归，新增 src/components/ai-assistant.test.tsx（AiAssistantModal 真实端点：提交参数含/不含 jobId、成功渲染 text/traceId/截断提示、503/504/429 诚实文案、无项目守卫、关闭不渲染、describeAiError 回退）9 项，endpoints.test.ts 补 2 项共 32 项（ai.explain body 精确且无 Idempotency-Key/If-Match 与版本头、jobId 可选附加）。同时 tsc --noEmit 退出码 0。",
+  "selectedSuites": [
+    "src/api/client.test.ts",
+    "src/api/configDraft.test.ts",
+    "src/api/draftGuard.test.ts",
+    "src/api/endpoints.test.ts",
+    "src/api/legacy-api-guard.test.ts",
+    "src/api/session.test.ts",
+    "src/components/ai-assistant.test.tsx",
+    "src/components/draft-protection-wiring.test.ts",
+    "src/components/draft-protection.test.tsx",
+    "src/components/overlay-layers.test.ts",
+    "src/components/task-log-wiring.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "p506-vitest-full.xml",
+      "sha256": "46642d1ed790767fa3fcb211f3379546d030a0eeec3aa54c701976713296a830"
+    }
+  ],
+  "totals": {
+    "tests": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    { "file": "src/api/client.test.ts", "tests": 17 },
+    { "file": "src/api/configDraft.test.ts", "tests": 22 },
+    { "file": "src/api/draftGuard.test.ts", "tests": 8 },
+    { "file": "src/api/endpoints.test.ts", "tests": 32 },
+    { "file": "src/api/legacy-api-guard.test.ts", "tests": 8 },
+    { "file": "src/api/session.test.ts", "tests": 11 },
+    { "file": "src/components/ai-assistant.test.tsx", "tests": 9 },
+    { "file": "src/components/draft-protection-wiring.test.ts", "tests": 15 },
+    { "file": "src/components/draft-protection.test.tsx", "tests": 4 },
+    { "file": "src/components/overlay-layers.test.ts", "tests": 1 },
+    { "file": "src/components/task-log-wiring.test.ts", "tests": 3 }
+  ],
+  "status": "passed"
+}

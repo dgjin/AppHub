@@ -1,0 +1,905 @@
+{
+  "manifest": {
+    "exportedAt": "2026-09-17T03:24:45.126Z",
+    "baseUrl": "http://127.0.0.1:3000",
+    "tool": "tools/legacy-export.ts",
+    "readOnly": true,
+    "methodsUsed": [
+      "GET"
+    ],
+    "endpoints": [
+      {
+        "path": "/api/system/info",
+        "url": "http://127.0.0.1:3000/api/system/info",
+        "note": "runtime metadata for the legacy process",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 243,
+        "sha256": "e0049a5c0162e7578bf3899da0e55ec371354885d22d6d95c216e584291c9778",
+        "truncated": false,
+        "topLevelKeys": [
+          "activeProjects",
+          "allocatedPorts",
+          "cpuLoad",
+          "diskFreeGb",
+          "gitVersion",
+          "memUsagePercent",
+          "nodeVersion",
+          "pythonVersion",
+          "targetDirectory",
+          "totalProjects"
+        ],
+        "itemCount": null
+      },
+      {
+        "path": "/api/deployments",
+        "url": "http://127.0.0.1:3000/api/deployments",
+        "note": "in-memory deployment records",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8",
+        "bytes": 19911,
+        "sha256": "1a9ac3e9f1b2cbddbcaa99988c5c261af00832b12d3a99f110d05abe7edd2dbe",
+        "truncated": false,
+        "topLevelKeys": [],
+        "itemCount": 34
+      }
+    ],
+    "refusedPaths": [
+      {
+        "path": "/api/projects",
+        "reason": "rescans the filesystem and can seed sample directories; not a read"
+      },
+      {
+        "path": "/api/projects/activity",
+        "reason": "fabricates and stores baseline history when none exists"
+      },
+      {
+        "path": "/api/projects/file",
+        "reason": "returns arbitrary file contents, including .env secrets"
+      },
+      {
+        "path": "/api/portal/health-probe",
+        "reason": "performs outbound network probes"
+      },
+      {
+        "path": "/api/projects/seed",
+        "reason": "writes sample projects"
+      },
+      {
+        "path": "/api/projects/run",
+        "reason": "starts processes"
+      },
+      {
+        "path": "/api/projects/stop",
+        "reason": "stops processes"
+      },
+      {
+        "path": "/api/projects/clean",
+        "reason": "deletes directories"
+      },
+      {
+        "path": "/api/projects/favorite",
+        "reason": "writes favorites"
+      },
+      {
+        "path": "/api/projects/tags",
+        "reason": "writes tags"
+      },
+      {
+        "path": "/api/deployments/trigger",
+        "reason": "triggers a deployment"
+      },
+      {
+        "path": "/api/deployments/rollback",
+        "reason": "triggers a rollback"
+      },
+      {
+        "path": "/api/deployments/config",
+        "reason": "writes deployment configuration"
+      },
+      {
+        "path": "/api/portal/config",
+        "reason": "writes portal configuration"
+      },
+      {
+        "path": "/api/terminal/exec",
+        "reason": "executes a shell command"
+      },
+      {
+        "path": "/api/ai/explain",
+        "reason": "sends project content to a third party"
+      }
+    ],
+    "gaps": [
+      {
+        "area": "project inventory",
+        "reason": "only reachable through /api/projects, which rescans and may seed"
+      },
+      {
+        "area": "favorites and tags",
+        "reason": "stored in mutable maps with no side-effect-free read route"
+      },
+      {
+        "area": "portal configuration",
+        "reason": "only readable as part of the side-effecting project scan"
+      },
+      {
+        "area": "script definitions",
+        "reason": "derived during the side-effecting project scan"
+      },
+      {
+        "area": "file contents",
+        "reason": "the only route returns arbitrary paths including .env secrets"
+      }
+    ],
+    "sourceDigest": "09963409a3f68ed8adb35ba3fc228bb7a36b863effa6deb75ccc03681bbfed43"
+  },
+  "payloads": {
+    "/api/system/info": {
+      "targetDirectory": "/Users/dgjin/dgjinapp",
+      "nodeVersion": "v22.23.1",
+      "pythonVersion": "Python 3.12.0",
+      "gitVersion": "git version 2.53.0",
+      "totalProjects": 34,
+      "activeProjects": 0,
+      "allocatedPorts": [],
+      "cpuLoad": 13,
+      "memUsagePercent": 94,
+      "diskFreeGb": 128
+    },
+    "/api/deployments": [
+      {
+        "id": "dep-nw9hmz",
+        "projectId": "CalorieCoach-8b07964a",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "master#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-7rwbcu",
+        "projectId": "FoodCalorie-58e2dbc6",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-etw77a",
+        "projectId": "Investment Advisor Agent-fad88a14",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-hnhfj7",
+        "projectId": "Junior-High-Memory-Book-3f78ee82",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-c186wu",
+        "projectId": "PDF-81530a62",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-hhxf1s",
+        "projectId": "Semiconductor Full-Process Demo-bc5322aa",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-sciuwj",
+        "projectId": "Sequoia-X-46179bfe",
+        "environment": "development",
+        "version": "2.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "npm start",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "master#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-tmu53u",
+        "projectId": "WordFlip-2d237f20",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "phase1-local-core#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-b5kv2d",
+        "projectId": "apphub-fb8c8600",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-uw6ryz",
+        "projectId": "barberbook-pro-298bd35f",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-q1evog",
+        "projectId": "barberbook-pro-app-26dca394",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-adluqu",
+        "projectId": "chip-manufacturing-demo-136257c0",
+        "environment": "development",
+        "version": "0.1.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-ugys3j",
+        "projectId": "deepresearch-ai-investment-analyst-736ec9bc",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "master#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-dpuh9a",
+        "projectId": "enterprise-app-store-design-dd1d3a44",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-1y9f1l",
+        "projectId": "enterprise-app-store-new-33f0780f",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-pyfmgd",
+        "projectId": "fishing-weather-pro-2d7185fe",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-duxtol",
+        "projectId": "free-report-06179cc8",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-f8fy0m",
+        "projectId": "grammarzen-19fe6db3",
+        "environment": "development",
+        "version": "1.2.1",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-2rqwtr",
+        "projectId": "red-alert-web-ffde5d40",
+        "environment": "development",
+        "version": "0.1.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-z9tetx",
+        "projectId": "semiconductor-demo-2d5e6695",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-6gh3yw",
+        "projectId": "smart-office-2fa55658",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-k1q6n0",
+        "projectId": "smart-review-assistant-b6983553",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-gco7nb",
+        "projectId": "tangram-studio-73d0df3d",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-4amkef",
+        "projectId": "taro-app-02a2bf2c",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build:weapp",
+        "startCommand": "npm run dev:weapp",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build:weapp",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-4x1nul",
+        "projectId": "visit-pro-e840379e",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run start",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-16qawf",
+        "projectId": "visitpro-crm-562c364b",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "feature/mysql-backend-phone-login#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-pmhw5u",
+        "projectId": "worldcup-report-3d81c8ed",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "port": 5273,
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 5273...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "healthUrl": "http://localhost:5273",
+        "isActive": true
+      },
+      {
+        "id": "dep-m3g7cy",
+        "projectId": "不良资产商机发现助手-28fc7ed7",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-hzsqdd",
+        "projectId": "中考志愿分析-39f333e0",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-y2t2o7",
+        "projectId": "智能拓客与展业智能体系统-8019e984",
+        "environment": "development",
+        "version": "1.0.0-p0",
+        "status": "stopped",
+        "buildCommand": "npm run build:backend",
+        "startCommand": "npm run dev",
+        "port": 3008,
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build:backend",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3008...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "healthUrl": "http://localhost:3008",
+        "isActive": true
+      },
+      {
+        "id": "dep-qucis0",
+        "projectId": "智能问数据分析系统-db2ca76f",
+        "environment": "development",
+        "version": "0.9.62",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-3ltbf4",
+        "projectId": "智能问数据分析系统.worktrees-ea354865",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-fbyye1",
+        "projectId": "本地离线语音合成-studio-7223a844",
+        "environment": "development",
+        "version": "0.0.0",
+        "status": "stopped",
+        "buildCommand": "npm run build",
+        "startCommand": "npm run dev",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#c3a81f",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: npm run build",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      },
+      {
+        "id": "dep-qpd50f",
+        "projectId": "自然拼读-b1fd295c",
+        "environment": "development",
+        "version": "1.0.0",
+        "status": "stopped",
+        "buildCommand": "echo \"No build step\"",
+        "startCommand": "ls -la",
+        "deployedAt": "9/17/2026, 8:24:45 AM",
+        "durationMs": 4200,
+        "deployer": "dgjin (Local)",
+        "gitCommit": "main#8f2b10",
+        "logs": [
+          "[BUILD] Starting compilation pipeline...",
+          "[BUILD] Running command: echo \"No build step\"",
+          "[BUILD] Compiled assets successfully in 4.2s",
+          "[DEPLOY] Environment: development",
+          "[DEPLOY] Starting daemon on port 3000...",
+          "[HEALTH] Service ready and serving traffic."
+        ],
+        "isActive": true
+      }
+    ]
+  }
+}

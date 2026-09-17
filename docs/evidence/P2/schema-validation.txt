@@ -1,0 +1,16 @@
+P2-02 schema validation summary
+
+tables_created = 30
+jpa_entities_validated = 28
+V1__identity_and_audit.sql sha256=397ce3ec3606e6a08bdd22af3756b936d169a64ae7edc2a850aecd70cb57749e
+V2__jdbc_sessions.sql sha256=8c2e6041b7d2e58bef6e6f213b629c7bbc8055171d3214268da5bf438799f798
+V3__session_revocation.sql sha256=c118b3af6890176e5b829c1ee09365e0276bbdf1191ddee997163f829290abc0
+V4__project_execution_schema.sql sha256=281ed96bc4a021ba6fb3e88ed1cdd8c506f31601ffbaeab6d0a9190abf8356dd
+V5__immutable_version_guards.sql sha256=d560fae976583e80f6daa34ee6d42ab6436260836db2588d9224649222eedd25
+immutability_triggers = 14
+
+verified_by = dev.apphub.core.ProjectSchemaMySqlTest (14), dev.apphub.core.identity.IdentityAndAuditMySqlTest (10), dev.apphub.core.SchemaMigratorMySqlTest (3)
+evidence = docs/evidence/P2/flyway-mysql84-tests.xml (+ .json manifest with per-file sha256)
+runtime = isolated MySQL 8.4 Testcontainers via the dedicated apphub Docker host
+
+not_covered = production least-privilege grants (P6), retention reclamation, real legacy import (P2-04..07)

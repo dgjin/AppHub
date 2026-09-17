@@ -1,0 +1,32 @@
+# apphub metrics scrape and alert evaluation (P6-04). Install on the app host as
+# /etc/apphub/monitoring/prometheus.yml. Keep apphub-alerts.yml in the same directory:
+# rule_files are resolved relative to this file.
+#
+# The API binds 127.0.0.1:8081 only and nginx answers /actuator/ with 404 by design, so
+# the collector scrapes the API directly on loopback and never through the TLS front. The
+# metrics endpoint is peer-restricted (apphub.security.metrics-allow); a collector on this
+# host is the default allowed peer, a remote collector must be named explicitly.
+#
+# The apphub_* family shares one observation per refresh, so a scrape never measures
+# anything by itself. Readings older than apphub.operations.staleness-seconds are reported
+# as NaN, which no rule below can evaluate as healthy, and apphub_observation_fresh turns
+# to 0 so the staleness itself alerts. A failed database read keeps the last successful
+# reading and reports apphub_db_up 0 instead of inventing values.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+
+rule_files:
+  - apphub-alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["127.0.0.1:9093"]
+
+scrape_configs:
+  - job_name: apphub-api
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["127.0.0.1:8081"]

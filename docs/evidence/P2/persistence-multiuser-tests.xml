@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="14" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.MemberAndAuditHttpIntegrationTest" time="8.988" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAdminsGrantMembershipAndCapabilitiesMustFitTheRole" classname="dev.apphub.api.project.MemberAndAuditHttpIntegrationTest" time="1.473" />
+    <testcase name="grantedAuthorityTakesEffectImmediatelyAndIsRevokedImmediately" classname="dev.apphub.api.project.MemberAndAuditHttpIntegrationTest" time="0.617" />
+    <testcase name="auditReadsAreAdminOnlyFilterableAndNeverLeakSecrets" classname="dev.apphub.api.project.MemberAndAuditHttpIntegrationTest" time="0.584" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="11.508" tests="7" errors="0" skipped="0" failures="0">
+    <testcase name="listingIsScopedToCurrentMembershipIncludingFiltersAndTotals" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="1.524" />
+    <testcase name="unauthorizedProjectsAreConcealedAsNotFound" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.371" />
+    <testcase name="roleSeparatesReadingFromEditingAndStalePreconditionsAreRejected" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.681" />
+    <testcase name="favoritesArePrivateToTheCallingUserAndIdempotent" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.596" />
+    <testcase name="portalEntriesFollowCurrentAuthorizationAndRejectCredentialLinks" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.731" />
+    <testcase name="revocationEndsAccessOnTheNextRequestWithoutWaitingForExpiry" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.524" />
+    <testcase name="archivalRequiresAdminPreconditionsAndPreservesHistory" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.649" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.ScriptHttpIntegrationTest" time="9.629" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAdminsMayRegisterAndUnsafeDefinitionsAreRejected" classname="dev.apphub.api.project.ScriptHttpIntegrationTest" time="1.575" />
+    <testcase name="versionsAreAppendOnlyPinnedAndImmutable" classname="dev.apphub.api.project.ScriptHttpIntegrationTest" time="0.353" />
+    <testcase name="metadataRolesAndArchiveRulesAreEnforced" classname="dev.apphub.api.project.ScriptHttpIntegrationTest" time="1.01" />
+    <testcase name="scriptReadsAreScopedAndConcealed" classname="dev.apphub.api.project.ScriptHttpIntegrationTest" time="0.325" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,107 @@
+-- apphub least-privilege grants. Rendered by apphub-provision-db.sh (replaces
+-- __DB_CLIENT_HOST__ with the client host) and applied right after the three accounts are
+-- (re)created, so the resulting privileges are exactly this file - nothing older survives.
+--
+-- Model
+--   apphub_migrate : schema evolution; used only by dev.apphub.core.SchemaMigrator.
+--                    ALL PRIVILEGES on the apphub schema, no global privileges, no
+--                    GRANT OPTION. API and Runner never inherit these credentials.
+--   apphub_api     : web-facing DML only. No DDL. Append-only evidence tables
+--                    (trigger-immutable versions, cleanup plans, audit_events, portal_app_visits)
+--                    never get UPDATE/DELETE here; releases, service_instances and
+--                    runner_instances are read-only for the API because the Runner owns their
+--                    write paths.
+--   apphub_runner  : exactly the surfaces exercised by the job loop and switchover
+--                    (RunnerJobLoop, ServiceSwitchover, InstanceObservations, JobLeaseService,
+--                    JobRecoveryService, TargetLeaseService, RunnerHeartbeat). Its SELECT set
+--                    also covers the requester re-authorization reads (app_users,
+--                    project_members, project_member_capabilities) and the project root
+--                    lookup (projects, project_roots). No DELETE, no DDL, and no config/secret
+--                    table - a runner cannot read or write secrets at all.
+--
+-- Rules enforced by tools/check-deploy-config.py against the Flyway migrations: three
+-- accounts only, every table must exist in V1-V6, the six trigger-immutable tables,
+-- audit_events and portal_app_visits must stay INSERT/SELECT-only for the API, the runner
+-- write lists are fixed
+-- (INSERT: releases/service_instances; UPDATE: execution_jobs/deployment_targets/
+-- deployments/service_instances/runner_instances), no GRANT OPTION and no DDL grants for
+-- api/runner. Re-verify (and extend) this matrix whenever a new write path lands: it mirrors
+-- the write sites verified in the backend modules and is not generated automatically.
+
+-- Schema evolution, backfills and the operator bootstrap statements. Migrate only.
+GRANT ALL PRIVILEGES ON apphub.* TO 'apphub_migrate'@'__DB_CLIENT_HOST__';
+
+-- Identity, sessions, audit.
+GRANT SELECT, INSERT, UPDATE ON apphub.app_users TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.audit_events TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.SPRING_SESSION TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.SPRING_SESSION_ATTRIBUTES TO 'apphub_api'@'__DB_CLIENT_HOST__';
+
+-- Roots and projects. Roots are registered but never edited or deleted.
+GRANT SELECT, INSERT ON apphub.project_roots TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE ON apphub.projects TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.project_members TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.project_member_capabilities TO 'apphub_api'@'__DB_CLIENT_HOST__';
+
+-- Scripts, configs, secrets. Version rows are append-only (V5 triggers reject UPDATE/DELETE),
+-- so the API receives INSERT/SELECT on them; the editable heads carry INSERT/UPDATE.
+GRANT SELECT, INSERT, UPDATE ON apphub.project_scripts TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.script_versions TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE ON apphub.project_configs TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.config_versions TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE ON apphub.project_secrets TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.secret_versions TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.config_version_secret_refs TO 'apphub_api'@'__DB_CLIENT_HOST__';
+
+-- Tags, favorites, portal.
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.tags TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.project_tags TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.user_favorites TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE ON apphub.portal_configs TO 'apphub_api'@'__DB_CLIENT_HOST__';
+
+-- Manually curated portal apps and their interactions. Visits are append-only access
+-- records (no UPDATE/DELETE); likes are one row per user and target and can be withdrawn.
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.portal_custom_apps TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.portal_app_visits TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, DELETE ON apphub.portal_app_likes TO 'apphub_api'@'__DB_CLIENT_HOST__';
+
+-- Execution. Jobs are created by the API and advanced by the Runner; targets are created
+-- and removed by the API while the Runner only moves the active pointers; releases and
+-- service instances are written by the Runner and read back by the API.
+GRANT SELECT, INSERT, UPDATE ON apphub.execution_jobs TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.deployment_targets TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT ON apphub.releases TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.deployments TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT ON apphub.service_instances TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT ON apphub.runner_instances TO 'apphub_api'@'__DB_CLIENT_HOST__';
+
+-- Cleanup plans are frozen snapshots (V5 triggers): append-only for the API.
+GRANT SELECT, INSERT ON apphub.cleanup_plans TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.cleanup_plan_items TO 'apphub_api'@'__DB_CLIENT_HOST__';
+
+-- Legacy import staging.
+GRANT SELECT, INSERT, UPDATE ON apphub.legacy_imports TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.legacy_project_mappings TO 'apphub_api'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.legacy_records TO 'apphub_api'@'__DB_CLIENT_HOST__';
+
+-- Runner. Fixed write lists verified against the backend modules; the SELECT list is the
+-- job graph it must resolve before executing, plus the identity re-check of a job's requester
+-- and the project root resolution. No config/secret table appears here.
+GRANT SELECT, UPDATE ON apphub.execution_jobs TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT ON apphub.releases TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT, INSERT, UPDATE ON apphub.service_instances TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT, UPDATE ON apphub.deployment_targets TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT, UPDATE ON apphub.deployments TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT ON apphub.script_versions TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT ON apphub.project_scripts TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+-- Requester re-authorization (RunnerJobLoop.requesterStillAuthorized) re-reads the account,
+-- its project membership and capabilities at execution time; the columns are read-only here.
+GRANT SELECT ON apphub.app_users TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT ON apphub.project_members TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT ON apphub.project_member_capabilities TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+-- Project directory resolution (projectDirectoryOf) joins the project to its registered root.
+GRANT SELECT ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+GRANT SELECT ON apphub.project_roots TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+-- Read-only plus the heartbeat/status write this runner owns in runner_instances; the row
+-- itself is registered once by the operator (sql/runner-registration.sql.template).
+GRANT SELECT, UPDATE ON apphub.runner_instances TO 'apphub_runner'@'__DB_CLIENT_HOST__';

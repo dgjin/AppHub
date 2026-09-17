@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="3" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.execution.JobSubmissionHttpIntegrationTest" time="13.721" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="submissionPinsTheVersionAndBindsEachParameterToASingleArgvElement" classname="dev.apphub.api.execution.JobSubmissionHttpIntegrationTest" time="2.432" />
+    <testcase name="parametersAndDefinitionsAreValidatedBeforeAnythingIsQueued" classname="dev.apphub.api.execution.JobSubmissionHttpIntegrationTest" time="0.855" />
+    <testcase name="aPinnedVersionSurvivesLaterAppendsAndSecretBearingConfigsNeedSecretUse" classname="dev.apphub.api.execution.JobSubmissionHttpIntegrationTest" time="1.065" />
+  </testsuite>
+</testsuites>

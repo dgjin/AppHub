@@ -1,0 +1,48 @@
+# apphub API unit. Installed to /etc/systemd/system/apphub-api.service by apphub-install.sh.
+#
+# Hardening: dedicated unprivileged system account, empty capability set, no new privileges,
+# strict filesystem protection with an explicit read-write allowlist. Environment files are
+# read by systemd (root) and injected into the process; the service user never reads
+# /etc/apphub itself. Both EnvironmentFile lines are mandatory (no `-` prefix): a missing
+# secrets file must fail the start instead of running with empty credentials.
+#
+# Requires Java 21 at /usr/bin/java. production profile: Flyway off, session cookie secure.
+[Unit]
+Description=apphub API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=apphub-api
+Group=apphub
+WorkingDirectory=/opt/apphub/current
+EnvironmentFile=/etc/apphub/api.env
+EnvironmentFile=/etc/apphub/api.secrets.env
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=75 -jar /opt/apphub/current/apphub-api.jar --spring.profiles.active=production
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+UMask=0027
+LimitNOFILE=65536
+ReadWritePaths=/var/lib/apphub/configs /var/lib/apphub/secrets
+
+[Install]
+WantedBy=multi-user.target

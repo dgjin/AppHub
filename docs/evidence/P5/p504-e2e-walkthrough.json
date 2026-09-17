@@ -1,0 +1,88 @@
+{
+  "stage": "P5-04",
+  "status": "passed-automated",
+  "scope": "Real-stack browser walkthrough for draft protection: the 15s list poll must not overwrite a dirty tags draft; a cross-session server-side change under a dirty draft must surface an explicit conflict notice (never a silent overwrite); the explicit 采用服务端最新值 adoption path; saving clears the draft and updates the baseline only on acceptance; and a remote change with no draft held is allowed to apply silently",
+  "recordedAt": "2026-09-15T04:10:00+00:00",
+  "executor": "Qoder automated walkthrough (browser subagents; run 1 used controlled second-session PUTs because the helper script crashed, run 2 replayed the scenarios end-to-end with the fixed script as the real second session)",
+  "devStack": {
+    "spa": "http://localhost:5174 (Vite dev server, same-origin /api/v1 proxy to the API; a leftover IPv6-only listener occupies 5173 and was left untouched)",
+    "api": "http://127.0.0.1:8081 (Java 21 Spring Boot; runtime env .local/api-runtime.env, state .local/api-state/)",
+    "db": "MySQL 8.4 @ 127.0.0.1:33306 (isolated Colima profile apphub; shared 3306 and legacy 3000 untouched)",
+    "fixture": "Demo Portal (#1), tags [\"e2e\",\"门户\"] at version 2 before and after the walkthrough. The second session was the helper script .local/p504-e2e/change-tags.sh; credentials were read from .local/api.env only and are never recorded in evidence."
+  },
+  "automatedEvidence": {
+    "file": "docs/evidence/P5/draft-polling-regression.xml",
+    "sha256": "deffb221b4732545b6a381a0dbd402b0fec77443584db8f84ea20f9c7f170ab6",
+    "selectedSuites": [
+      "src/api/draftGuard.test.ts",
+      "src/components/draft-protection.test.tsx",
+      "src/components/draft-protection-wiring.test.ts"
+    ],
+    "totals": {"tests": 27, "failures": 0, "errors": 0, "skipped": 0},
+    "frontendCommands": ["npx tsc --noEmit", "npx vitest run (8 files / 110 passed)"]
+  },
+  "tagTimeline": [
+    "baseline: tags [\"e2e\",\"门户\"], version 2",
+    "run 1 (controlled PUTs through the real API, HTTP 200): a dirty draft was held while the server tags changed to include p504-draft-check and srv-change-1 -> conflict notice; the draft was adopted from the server, then a re-typed draft was saved as [\"draft-e2e-check\",\"e2e\"] (a real write); a further change added srv-change-2 with no draft -> silent refresh",
+    "restore to [\"e2e\",\"门户\"] via .local/p504-e2e/restore-tags.sh",
+    "run 2 (fixed change-tags.sh, real second session; change.log timestamps): 12:02:38 added p504-draft-check+replay-1 while a dirty draft was held (HTTP 200) -> conflict notice; 12:04:39 removed p504-draft-check, added replay-2 with no draft (HTTP 200) -> silent refresh",
+    "restore to [\"e2e\",\"门户\"], version 2 (final)"
+  ],
+  "draftProtectionSteps": [
+    "(a) dirty draft survives polling: draft 'draft-e2e-check, e2e' typed, still intact after >=2 polling rounds (shot p504-01)",
+    "(b) cross-session change under a dirty draft: amber notice 服务端标签已被其他会话修改（当前值已刷新为最新）。你的草稿仍然保留… appeared within one polling round, with the draft still in the input (run 2 script-driven shot p504-02r; run 1 shot p504-02)",
+    "(c) explicit adoption: 采用服务端最新值 dropped the draft, exited edit mode and showed the server value #e2e #p504-draft-check #replay-1 #门户 (run 2 shot p504-03r; run 1 shot p504-03)",
+    "(d) save clears the draft only on acceptance: 保存标签 reported 项目标签已更新。 and the chips became #draft-e2e-check #e2e (shot p504-04)",
+    "(e) remote change with no draft applies silently: the next second-session change arrived within one polling round with no notice at all (run 2 script-driven shot p504-05r; run 1 shot p504-05)"
+  ],
+  "otherTabs": [
+    "部署与发布 tab renders real targets only: target #1 DEVELOPMENT / LOCAL_PROCESS / :8090, health path /health, timeout 30s, configVersion dropdown #6 .env v6 … #1 .env v1, 活动 release 无, and the frozen-request copy (界面不能传递命令、端口或驱动); no submission was made (shot p504-06)",
+    "配置门户 opens the real PortalConfigModal (title 配置应用门户入口) with the server-backed portal record and the new 重新加载服务端版本 action next to 取消/保存门户设置; nothing was saved (shot p504-07)",
+    "成员与权限 tab renders the real roster (user #4, role OPERATOR, capability 使用秘密 checked, others disabled) with If-Match 项目版本 2 (shot p504-08)"
+  ],
+  "findingsFixed": [
+    {
+      "finding": "the walkthrough helper .local/p504-e2e/change-tags.sh crashed on its first change in run 1: zsh treats 'status' as a read-only variable (local status=...), and the CSRF token fetched before login is rejected afterwards because the session rotates on login (403 INVALID_CSRF). With set -e the script died before the first PUT and its second change never ran, so scenarios (b)(c)(e) had to be triggered by controlled PUTs in run 1",
+      "fix": "renamed the variable to 'code' and re-fetched /auth/csrf after login in both change-tags.sh and restore-tags.sh; validated with a controlled short-delay run (two PUTs, both HTTP 200) and then the full replay",
+      "verifiedBy": "change.log run 2: change 1 HTTP 200 at 12:02:38, change 2 HTTP 200 at 12:04:39; scenarios (b)(e) then reproduced end-to-end from the real second session (shots p504-02r/03r/05r)"
+    },
+    {
+      "finding": "in run 1 the screenshot for the portal-config modal (p504-07) showed the overview page without the modal - the capture happened before the modal rendered, so it did not support its caption",
+      "fix": "re-verified 配置门户 on the running stack: the modal opens (title 配置应用门户入口); p504-07 was re-captured with the modal visible; no UI defect existed",
+      "verifiedBy": "shots p504-07-portal-config-modal.png (final capture, checked by the operator)"
+    }
+  ],
+  "honestNotes": [
+    "run 1: scenarios (b)(c)(e) were triggered by controlled PUTs issued against the real API (HTTP 200, real server state, cross-user data path), because the helper script had crashed; the timeout capture p504-02b is kept as direct evidence of that crash state. Run 2 replayed (b)(e) end-to-end with the fixed script as a real second session, so the final evidence for (b)(e) is script-driven",
+    "tags writes validate If-Match but do not advance the project version, so the tags conflict is detected by comparing the server tag string (reconcileDraft) rather than by a version bump; the project ETag stayed \"2\" throughout",
+    "the 15s list poll is the only remote-refresh carrier observed here; the detail modal holds no poll of its own",
+    "run 1 also saved a draft (scenario d, a real write to the fixture); the fixture tags were restored to [\"e2e\",\"门户\"] after each run (final version 2)",
+    "no prohibited action was taken during either run: no deploy/rollback/cleanup submission, no portal save, no member changes; PortalConfigModal was closed via 取消"
+  ],
+  "screenshots": [
+    {"file": "docs/evidence/P5/shots/p504-01-draft-survives-poll.png", "sha256": "0d636c1ac6d2d7b0d91a3bbc3f1c562202ac5a24b95fb4e3eac5f6f247f89bb2", "shows": "run 1: dirty draft 'draft-e2e-check, e2e' still in the tags input after >=2 polling rounds"},
+    {"file": "docs/evidence/P5/shots/p504-02-conflict-draft-kept.png", "sha256": "cb8e9156712605539d86343612bab2cd2a68af84f376286cdc1efbe50815925c", "shows": "run 1 (controlled trigger): amber conflict notice with the draft kept in the input"},
+    {"file": "docs/evidence/P5/shots/p504-02b-timeout-no-conflict-11h48m.png", "sha256": "194c9117a666e09c45dc71e7b92c248ef5b1fd579b078b0d7cac381e2928cdd1", "shows": "run 1 honest capture: no conflict had appeared by the 7-minute mark because the helper script crashed before its first PUT"},
+    {"file": "docs/evidence/P5/shots/p504-02r-conflict-script-driven.png", "sha256": "fa5488f091918f578dd7c141b7819e46dec55b2e59afea3e76a5abbe92971b60", "shows": "run 2 (real second session): the conflict notice from the fixed script's first change, draft 'replay-draft, e2e' still in the input"},
+    {"file": "docs/evidence/P5/shots/p504-03-adopted-server-value.png", "sha256": "b1ad408a7599d61ff86b141e9cf4f36f2b2300c1303d3eab6a4bd4b4b8017a8b", "shows": "run 1: after 采用服务端最新值 the chips show the server value"},
+    {"file": "docs/evidence/P5/shots/p504-03r-adopted-script-driven.png", "sha256": "2b472405111fdf276bac78e08eec83f24b2a974fb7a9c756f0be666e8507123f", "shows": "run 2: after adoption the chips became #e2e #p504-draft-check #replay-1 #门户"},
+    {"file": "docs/evidence/P5/shots/p504-04-saved-baseline.png", "sha256": "d2a0f80e8402ab34e32260747e3eb0580cd41004c930348500e8cff44d704237", "shows": "run 1: accepted save exited edit mode and the chips became #draft-e2e-check #e2e"},
+    {"file": "docs/evidence/P5/shots/p504-05-silent-refresh-clean.png", "sha256": "d17b8bc09567f60b0cb82d533ae46429102c4fb64068cc4e22890ffff134c7b6", "shows": "run 1 (controlled trigger): with no draft the remote change applied silently"},
+    {"file": "docs/evidence/P5/shots/p504-05r-silent-refresh-script-driven.png", "sha256": "e887cfa8ea38fbde4f001ecce28fd8822eadd66ed13a24e650f5b03ea3baf95b", "shows": "run 2: the second script change applied with chips #e2e #replay-1 #replay-2 #门户 and no notice"},
+    {"file": "docs/evidence/P5/shots/p504-06-deploy-tab.png", "sha256": "6495d1c8ad695e6012daf004a2bf4fec35aa5ac04f4b4d60b49437eff272521e", "shows": "deploy tab with the real target #1 and the frozen-request contract, nothing submitted"},
+    {"file": "docs/evidence/P5/shots/p504-07-portal-config-modal.png", "sha256": "40eacfcc5c95dce68a4e0379da19c4b69e939784ff9e9943dd1121cf01256de8", "shows": "the real portal-config modal (配置应用门户入口) with the new 重新加载服务端版本 button, nothing saved"},
+    {"file": "docs/evidence/P5/shots/p504-08-members-tab.png", "sha256": "df72150294e8f1557de3f1409fc9767c16dd022e055572f3fa4a6f6dfe2fac79", "shows": "members tab with the real roster and capability flags"}
+  ],
+  "uiCodeChecksums": {
+    "src/api/draftGuard.ts": "dbeaae225ed34f7439d525f11c12dc2963ead38266ee97f65921594a913dc2fc",
+    "src/App.tsx": "8dae9277ca07893bdf106e32a187ba97efc9ad1f5ad0b6ddfe164ab7e22f6841",
+    "src/components/ProjectDetailModal.tsx": "cd57eddad15a2e217ca9070e7c5e2616a198f612c39550d55b7ed1778ff8fe4d",
+    "src/components/PortalConfigModal.tsx": "a034b78bba524fc3c892fcd62be303a6b2e4ed77e90233b5bad29f95f2364a25",
+    "src/components/DeploymentManagerView.tsx": "100d7a41a1f4cf341e56fdc963697e5cb8eabfcf1aad6f69a9755c483f28ae3e"
+  },
+  "notCovered": [
+    "stale-response ordering under real network reordering was exercised by component tests (deferred responses) rather than by network perturbation in the browser",
+    "only the automation browser was used; no cross-browser rendering pass",
+    "the deploy-history list endpoint still does not exist, so the deploy tab renders its honest empty state"
+  ]
+}

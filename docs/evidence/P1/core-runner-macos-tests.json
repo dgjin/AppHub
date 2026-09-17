@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-09-13T15:20:44.102709+00:00",
+  "environment": "macOS-arm64-Java21-MySQL8.4.11",
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.core.audit.AuditEventTest.xml",
+      "sha256": "aa550dd721f7a305ab9df59e606eed08cd55cefd8af9118d7bf3369172ae76b4"
+    },
+    {
+      "file": "TEST-dev.apphub.core.audit.AuditServiceTest.xml",
+      "sha256": "99b4d8975165b9349841a631258b0a47e7e4cdb3679ac8800b5dc23fb070d38e"
+    },
+    {
+      "file": "TEST-dev.apphub.core.authorization.ProjectPolicyTest.xml",
+      "sha256": "19df5637b2002298298c0db2f08c540f18e97664d0baa4aa23453bfd78e8f84c"
+    },
+    {
+      "file": "TEST-dev.apphub.core.error.DomainExceptionTest.xml",
+      "sha256": "c1a25259b75e4f4af1732498b73fa9d256089abd67fc1bb85e7171ddac04ab40"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.AppUserTest.xml",
+      "sha256": "b460416981508de8df5f68ef0d8e525c465492a9f2bb3ea4c624ac38a0afcdeb"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.IdentityAndAuditMySqlTest.xml",
+      "sha256": "be3219c2e64ef9be8f2dc690112cb8ce40d686e924d8533f4b07d46c3ba23941"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.RunnerFoundationTest.xml",
+      "sha256": "62ae1a3d90386db1d5d6541d5be36c574b48d4e6587fcbeca72b65a8f035c5d5"
+    }
+  ],
+  "totals": {
+    "tests": 12541,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

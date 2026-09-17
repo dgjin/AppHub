@@ -1,0 +1,195 @@
+# apphub alert rules (P6-04). Loaded by prometheus.yml (same directory). Every rule
+# evaluates the observation the /actuator/prometheus scrape carries: the database batch,
+# the runner heartbeats, instance-health staleness, disk usage and backup age. NaN (an
+# unknown or stale reading) can never satisfy a threshold, so unknown never reads healthy;
+# apphub_observation_fresh == 0 is the rule that turns "unknown" itself into a page.
+#
+# Each rule carries severity and a runbook anchor into docs/operations.md. The capacity
+# thresholds are the confirmed P6-07 numbers: disk 85% used and a backup older than 26 hours
+# (the 24-hour RPO plus a two-hour grace). The queue budget is a p95 of 60 seconds, and the
+# aged-queue rule fires far beyond it as the operator prompt. A deployment may adjust these
+# numbers, never silently disable: never delete a rule to make an alert stop; fix the signal
+# or record an approved exception.
+#
+# tools/check-monitoring-config.py validates this file (metric names against the API
+# sources, runbook anchors against docs/operations.md, coverage of every signal).
+
+groups:
+  - name: apphub-observation
+    rules:
+      - alert: ApphubMetricsMissing
+        expr: up{job="apphub-api"} == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "The API metrics endpoint has not been scraped successfully."
+          description: "apphub-api on 127.0.0.1:8081 is down or unreachable: the API process
+            crashed, the host is failing, or the scrape target moved without updating this config.
+            Every apphub_* gauge is stale while this fires."
+          runbook: "docs/operations.md#apphubmetricsmissing"
+      - alert: ApphubObservationStale
+        expr: apphub_observation_fresh == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Operational readings are no longer current; every value is unknown."
+          description: "The observation behind the apphub_* gauges is older than the staleness
+            window, so all of them report NaN instead of the last value that stopped being true.
+            The cause is the observation source itself: a database read or refresh that stopped
+            completing."
+          runbook: "docs/operations.md#apphubobservationstale"
+      - alert: ApphubDatabaseUnreachable
+        expr: apphub_db_up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "The API cannot reach its database."
+          description: "The latest observation attempt failed to reach MySQL. The gauges keep
+            their last successful reading until they go stale; every write through the API is
+            failing meanwhile."
+          runbook: "docs/operations.md#apphubdatabaseunreachable"
+
+  - name: apphub-work
+    rules:
+      - alert: ApphubQueuedBacklog
+        expr: apphub_jobs_queued > 20
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Execution queue backlog above the starting threshold."
+          description: "More than 20 jobs have been queued for over 15 minutes: no usable
+            Runner is claiming work, or work arrives faster than it drains."
+          runbook: "docs/operations.md#apphubqueuedbacklog"
+      - alert: ApphubQueuedJobAged
+        expr: apphub_jobs_oldest_queued_age_seconds > 1800
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "A queued job has waited more than 30 minutes."
+          description: "The oldest queued job is older than 30 minutes, far beyond the confirmed
+            P6-07 queue budget (a p95 of 60 seconds). Treat this as the operator prompt to
+            check Runner capacity and stuck leases."
+          runbook: "docs/operations.md#apphubqueuedjobaged"
+      - alert: ApphubExpiredLeases
+        expr: apphub_jobs_expired_leases > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Running jobs hold leases that already expired."
+          description: "At least one RUNNING job's lease is past its deadline: its Runner
+            stopped renewing, most likely a dead Runner instance. Normal recovery reclaims
+            these; this alert means the expiry persists long enough to be a real loss."
+          runbook: "docs/operations.md#apphubexpiredleases"
+      - alert: ApphubFrozenJobs
+        expr: apphub_jobs_frozen_unknown > 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Jobs are frozen in the UNKNOWN state."
+          description: "Work whose fate could not be established sits in UNKNOWN. It neither
+            retries nor finishes until an operator reconciles it, and it may hide a killed
+            process that left side effects."
+          runbook: "docs/operations.md#apphubfrozenjobs"
+
+  - name: apphub-runners
+    rules:
+      - alert: ApphubNoRunners
+        expr: apphub_runners_registered == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No Runner is registered."
+          description: "No runner instance is STARTING or RUNNING, so nothing can claim or
+            execute queued work. Check the apphub-runner service and its registration row."
+          runbook: "docs/operations.md#apphubnorunners"
+      - alert: ApphubRunnerHeartbeatStale
+        expr: apphub_runner_max_heartbeat_age_seconds > 300
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The oldest registered Runner has stopped heartbeating."
+          description: "A Runner is registered but its heartbeat is older than five minutes
+            (the interval itself is seconds). The process is hung, its host is failing, or it
+            cannot write its heartbeat row."
+          runbook: "docs/operations.md#apphubrunnerheartbeatstale"
+
+  - name: apphub-services
+    rules:
+      - alert: ApphubHealthEvidenceStale
+        expr: apphub_service_instances_health_unknown > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Service instances have no current health evidence."
+          description: "Non-stopped instances report UNKNOWN or carry health evidence older
+            than the staleness window, so nobody can say whether the managed services are up.
+            A stale probe is not a passing probe."
+          runbook: "docs/operations.md#apphubhealthevidencestale"
+
+  - name: apphub-capacity
+    rules:
+      - alert: ApphubDiskPressure
+        expr: apphub_disk_used_ratio > 0.85
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "A monitored filesystem is above 85% used."
+          description: "The filesystem holding a configured apphub path is above the confirmed
+            P6-07 budget (85% used): logs, artifacts, backups or the database itself will start
+            failing writes."
+          runbook: "docs/operations.md#apphubdiskpressure"
+      - alert: ApphubDiskUnknown
+        expr: apphub_disk_used_ratio != apphub_disk_used_ratio
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disk usage cannot be measured for a configured path."
+          description: "A configured disk path reports NaN: the path does not exist, is not
+            readable by the API account, or mounting changed. Unmeasurable is not healthy."
+          runbook: "docs/operations.md#apphubdiskunknown"
+
+  - name: apphub-backup
+    rules:
+      - alert: ApphubBackupMissing
+        expr: apphub_backup_present == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "No backup exists in the configured backup directory."
+          description: "The backup directory is configured but holds no backup file: the
+            backup job has never run or is deleting as fast as it writes. There is nothing
+            to restore from."
+          runbook: "docs/operations.md#apphubbackupmissing"
+      - alert: ApphubBackupStale
+        expr: apphub_backup_age_seconds > 93600
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "The newest backup is more than 26 hours old."
+          description: "The freshest backup exceeds the confirmed P6-07 budget (26 hours): the
+            backup job is failing or skipped, and the 24-hour RPO is no longer provable."
+          runbook: "docs/operations.md#apphubbackupstale"
+      - alert: ApphubBackupUnknown
+        expr: apphub_backup_present != apphub_backup_present
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Backup recency cannot be measured."
+          description: "apphub_backup_present reports NaN: the backup directory is unset or
+            unreadable. Backup monitoring itself is missing, not just the backup."
+          runbook: "docs/operations.md#apphubbackupunknown"

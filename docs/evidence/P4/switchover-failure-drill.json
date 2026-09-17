@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-09-14T15:19:43.114624+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.execution.ManagedProcessStopperTest",
+    "dev.apphub.runner.execution.SwitchoverMySqlTest",
+    "dev.apphub.runner.execution.DeploymentBuildMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.core.execution.ManagedProcessStopperTest.xml",
+      "sha256": "40551d29ad150a51a0617b5d885de9ee3cd58ef67673e0ce034896a8fd0d387c"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.DeploymentBuildMySqlTest.xml",
+      "sha256": "0f471418d1c2d6545ffcbc894f060e00a2815cd5c25ad26a11f6a32bf2f854cb"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.SwitchoverMySqlTest.xml",
+      "sha256": "d69fc93223e2c0f59e1506b8b1dee6c6219d02b3be91982d986e38d1ce1befdc"
+    }
+  ],
+  "totals": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

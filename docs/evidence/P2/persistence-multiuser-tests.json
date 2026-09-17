@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-09-14T01:02:11.920261+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest",
+    "dev.apphub.api.project.ScriptHttpIntegrationTest",
+    "dev.apphub.api.project.MemberAndAuditHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.project.MemberAndAuditHttpIntegrationTest.xml",
+      "sha256": "12dd656e8c0ed79ad054716a40f8965cf42f35d85d5976f767cdaf43d968ece2"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest.xml",
+      "sha256": "eb22167cfc1e7af0be6af07defe88ed370116a078a233ee9b1e26a4bfd64e4d7"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.ScriptHttpIntegrationTest.xml",
+      "sha256": "5f266dfa5387392ef86bb3c302aecf59af93af0a0a890a8d7b7b8b81609f0bc5"
+    }
+  ],
+  "totals": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

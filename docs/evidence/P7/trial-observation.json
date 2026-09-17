@@ -1,0 +1,705 @@
+{
+  "checks": [
+    {
+      "detail": "29.2.1; 127.0.0.1:33311 -> 3306 (apphub-p702-mysql); api 127.0.0.1:8088, web 127.0.0.1:5181, deploy target 127.0.0.1:8091",
+      "name": "isolated stack on the container engine (mysql:8.4, throwaway loopback ports)",
+      "passed": true
+    },
+    {
+      "detail": "migrate exit 0; two-phase from deploy/sql/grants.sql.template (bootstrap before the first migration, full after); Flyway in the API: disabled (APPHUB_FLYWAY_ENABLED=false); the schema arrives through SchemaMigrator",
+      "name": "schema migrated through the production SchemaMigrator entry point",
+      "passed": true
+    },
+    {
+      "detail": "admin admin; maintainers ['p702-maint-1', 'p702-maint-2'] with ['DEPLOY_NONPROD', 'SECRET_USE', 'CLEANUP']; viewer p702-viewer with no capabilities",
+      "name": "trial scope exactly as confirmed: four accounts in three roles",
+      "passed": true
+    },
+    {
+      "detail": "task 2 SUCCEEDED with 128 log bytes; deploy v1 3 -> v2 4 -> rollback 5",
+      "name": "key flows exercised live: login, command with logs, deploy v1 -> v2, rollback v1",
+      "passed": true
+    },
+    {
+      "detail": "5 positives; refusals: 403 POST /api/v1/projects/1/commands; 403 POST /api/v1/projects/1/deployments; 403 POST /api/v1/targets/1/rollbacks; 403 POST /api/v1/projects/1/cleanup-plans; 403 PUT /api/v1/projects/1/members",
+      "name": "authorization matrix: maintainer positives, five viewer refusals with zero side effects",
+      "passed": true
+    },
+    {
+      "detail": "plan 1 -> job 1; 1 frozen items; 1 cache files unchanged; ran before the first deployment with 0 unstopped managed instance(s) in the way",
+      "name": "cleanup drill freezes honestly: UNKNOWN / RUNNER_TYPE_UNSUPPORTED with zero deletions",
+      "passed": true
+    },
+    {
+      "detail": "HTTP 503 SERVICE_UNAVAILABLE in 26 ms (provider configured: False)",
+      "name": "AI fails closed without a provider key (503 SERVICE_UNAVAILABLE)",
+      "passed": true
+    },
+    {
+      "detail": "HTTP 200 in 104 ms; stub calls 0 -> 1; trace 23eeff8a-0159-4602-ade4-4fcc5d8075e9",
+      "name": "AI round trip against the confirmed local stub upstream (stub, not a real provider)",
+      "passed": true
+    },
+    {
+      "detail": "20260916T140309Z: 18007 dump bytes, files {'artifacts': 2, 'configs': 1, 'logs': 8, 'secrets': 1}, key separation clean, consistency point 2026-09-16T14:03:10Z",
+      "name": "verified backup set created mid-rehearsal (restore proof stays P6-06 / P7-04)",
+      "passed": true
+    },
+    {
+      "detail": "7 cases, 0 failures, 0 errors; screenshots under /Users/dgjin/dgjinapp/apphub/.local/p702-trial/shots",
+      "name": "browser tour over the vite surface: seven Playwright cases, zero failures",
+      "passed": true
+    },
+    {
+      "detail": "31 samples, 1804 s monotonic from 2026-09-16T14:06:57Z to 2026-09-16T14:36:57Z",
+      "name": "observation window ran the confirmed length: 30 minutes",
+      "passed": true
+    },
+    {
+      "detail": "5xx counters 0.0 -> 0.0 (delta 0); scrape reachable on every sample: True",
+      "name": "zero new 5xx responses inside the window (baseline sampled before the window)",
+      "passed": true
+    },
+    {
+      "detail": "LEASE_EXPIRED total 0 -> 0",
+      "name": "zero lost leases inside the window",
+      "passed": true
+    },
+    {
+      "detail": "UNKNOWN total 1 -> 1 (the cleanup freeze predates the window)",
+      "name": "zero newly frozen jobs inside the window",
+      "passed": true
+    },
+    {
+      "detail": "heartbeat age 7..9 s < 60 s on 31 samples",
+      "name": "runner heartbeat stayed fresh on every sample",
+      "passed": true
+    },
+    {
+      "detail": "0 failed samples of 31",
+      "name": "database reachable on every sample",
+      "passed": true
+    },
+    {
+      "detail": "31 rounds; every round submitted a command and read its logs; AI rounds: 7",
+      "name": "operation stream inside the window: one bounded command per round to its terminal state with its log read",
+      "passed": true
+    },
+    {
+      "detail": "deploy v3 job 10 release 3 observed in round 1",
+      "name": "release flow completed inside the window: deploy v3 published and target healthy",
+      "passed": true
+    },
+    {
+      "detail": "GET 127.0.0.1:8091/health -> [200]",
+      "name": "deployed target answered its health path on every sample",
+      "passed": true
+    },
+    {
+      "detail": "backup age 227..2027 s < 3600 s on 31 samples",
+      "name": "backup age stayed inside the confirmed bound on every sample",
+      "passed": true
+    },
+    {
+      "detail": "docs/evidence/P6/monitor-alert-drill.json sha256:688f6bdb6dcc8fc33f5613574a07127c0d45b514370e8947e41ddb2e81ea3224",
+      "name": "alerting surface reuses the proven P6-04 delivery and inhibition (production wiring stays G6)",
+      "passed": true
+    },
+    {
+      "detail": "no value from the throwaway creds.env appears in this record",
+      "name": "credential scan over this record",
+      "passed": true
+    }
+  ],
+  "confirmedBeforeExecution": {
+    "exitCriteria": "template baseline: zero new 5xx, zero lost leases, zero newly frozen jobs, continuous runner heartbeat, database reachable throughout, key flows (login / submit / publish / log read) exercised live inside the window, alerting surface reuses the P6-04 proven delivery and suppression",
+    "observationWindow": "30 minutes, one sample per minute (31 samples)",
+    "source": "user confirmation before execution (this session, three parameters)",
+    "trialScope": "4 accounts / 3 roles: admin x1, maintainer x2 (MAINTAINER + DEPLOY_NONPROD/SECRET_USE/CLEANUP), viewer x1 (VIEWER, no capabilities)"
+  },
+  "environment": {
+    "aiProvider": "local Gemini-protocol stub (not a real provider); the keyless mode was proven fail-closed before the controlled restart",
+    "aiStub": "127.0.0.1:9199",
+    "api": "127.0.0.1:8088",
+    "deployTarget": "127.0.0.1:8091",
+    "engine": "29.2.1",
+    "mysql": "127.0.0.1:33311 -> 3306 (apphub-p702-mysql)",
+    "stateDirectory": ".local/p702-trial",
+    "web": "127.0.0.1:5181"
+  },
+  "id": "P7-02",
+  "recordedAtUtc": "2026-09-16T14:38:55Z",
+  "references": {
+    "alerting": {
+      "path": "docs/evidence/P6/monitor-alert-drill.json",
+      "sha256": "688f6bdb6dcc8fc33f5613574a07127c0d45b514370e8947e41ddb2e81ea3224"
+    },
+    "playwrightJunit": ".local/p702-trial/playwright-junit.xml",
+    "restoreDrill": {
+      "path": "docs/evidence/P6/restore-drill.json"
+    },
+    "steps": [
+      "ai-fail-closed.json",
+      "ai-stub.json",
+      "backup.json",
+      "cleanup.json",
+      "flows.json",
+      "matrix.json",
+      "observe.json",
+      "seed.json",
+      "ui-tour.json",
+      "up.json"
+    ],
+    "uiTourScreenshots": "/Users/dgjin/dgjinapp/apphub/.local/p702-trial/shots"
+  },
+  "title": "isolated rehearsal and approved multi-user trial run",
+  "verdict": "pass",
+  "window": {
+    "deployV3": {
+      "jobId": "10",
+      "observedRound": 1,
+      "releaseId": "3",
+      "status": "SUCCEEDED"
+    },
+    "durationSeconds": 1804,
+    "endUtc": "2026-09-16T14:36:57Z",
+    "http5xx": {
+      "baseline": 0.0,
+      "delta": 0,
+      "final": 0.0
+    },
+    "leaseExpiredDelta": 0,
+    "sampleCount": 31,
+    "samples": [
+      {
+        "atUtc": "2026-09-16T14:06:57Z",
+        "backupAgeSeconds": 227,
+        "diskFreeBytes": 816961167360,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 86.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 8,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:07:57Z",
+        "backupAgeSeconds": 287,
+        "diskFreeBytes": 816963719168,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 98.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 10,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:08:57Z",
+        "backupAgeSeconds": 347,
+        "diskFreeBytes": 816962199552,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 109.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 11,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:09:57Z",
+        "backupAgeSeconds": 407,
+        "diskFreeBytes": 816964222976,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 116.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 12,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:10:57Z",
+        "backupAgeSeconds": 467,
+        "diskFreeBytes": 816970735616,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 123.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 13,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:11:57Z",
+        "backupAgeSeconds": 527,
+        "diskFreeBytes": 816968704000,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 130.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 14,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:12:57Z",
+        "backupAgeSeconds": 587,
+        "diskFreeBytes": 816963661824,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 139.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 15,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:13:57Z",
+        "backupAgeSeconds": 647,
+        "diskFreeBytes": 816965406720,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 146.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 16,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:14:57Z",
+        "backupAgeSeconds": 707,
+        "diskFreeBytes": 816965238784,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 153.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 17,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:15:57Z",
+        "backupAgeSeconds": 767,
+        "diskFreeBytes": 816966467584,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 160.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 18,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:16:57Z",
+        "backupAgeSeconds": 827,
+        "diskFreeBytes": 816965246976,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 167.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 19,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:17:57Z",
+        "backupAgeSeconds": 887,
+        "diskFreeBytes": 816963997696,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 176.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 20,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:18:57Z",
+        "backupAgeSeconds": 947,
+        "diskFreeBytes": 816958447616,
+        "heartbeatAgeSeconds": 9,
+        "httpCounters": {
+          "2xx": 183.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 21,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:19:57Z",
+        "backupAgeSeconds": 1007,
+        "diskFreeBytes": 816956137472,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 190.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 22,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:20:57Z",
+        "backupAgeSeconds": 1067,
+        "diskFreeBytes": 816954933248,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 197.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 23,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:21:57Z",
+        "backupAgeSeconds": 1127,
+        "diskFreeBytes": 816958357504,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 204.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 24,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:22:57Z",
+        "backupAgeSeconds": 1187,
+        "diskFreeBytes": 816957190144,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 213.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 25,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:23:57Z",
+        "backupAgeSeconds": 1247,
+        "diskFreeBytes": 816958099456,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 220.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 26,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:24:57Z",
+        "backupAgeSeconds": 1307,
+        "diskFreeBytes": 816956461056,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 227.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 27,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:25:57Z",
+        "backupAgeSeconds": 1367,
+        "diskFreeBytes": 816951107584,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 234.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 28,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:26:57Z",
+        "backupAgeSeconds": 1427,
+        "diskFreeBytes": 816947830784,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 241.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 29,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:27:57Z",
+        "backupAgeSeconds": 1487,
+        "diskFreeBytes": 816949161984,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 250.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 30,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:28:57Z",
+        "backupAgeSeconds": 1547,
+        "diskFreeBytes": 816950722560,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 257.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 31,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:29:57Z",
+        "backupAgeSeconds": 1607,
+        "diskFreeBytes": 816948060160,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 264.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 32,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:30:57Z",
+        "backupAgeSeconds": 1667,
+        "diskFreeBytes": 816945852416,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 271.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 33,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:31:57Z",
+        "backupAgeSeconds": 1727,
+        "diskFreeBytes": 816943611904,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 278.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 34,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:32:57Z",
+        "backupAgeSeconds": 1787,
+        "diskFreeBytes": 816948600832,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 287.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 35,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:33:57Z",
+        "backupAgeSeconds": 1847,
+        "diskFreeBytes": 816947589120,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 294.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 36,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:34:57Z",
+        "backupAgeSeconds": 1907,
+        "diskFreeBytes": 816948203520,
+        "heartbeatAgeSeconds": 8,
+        "httpCounters": {
+          "2xx": 301.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 37,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:35:57Z",
+        "backupAgeSeconds": 1967,
+        "diskFreeBytes": 816958373888,
+        "heartbeatAgeSeconds": 7,
+        "httpCounters": {
+          "2xx": 308.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 38,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      },
+      {
+        "atUtc": "2026-09-16T14:36:57Z",
+        "backupAgeSeconds": 2027,
+        "diskFreeBytes": 816959942656,
+        "heartbeatAgeSeconds": 7,
+        "httpCounters": {
+          "2xx": 315.0,
+          "4xx": 10.0
+        },
+        "jobsTotal": 39,
+        "leaseExpiredTotal": 0,
+        "oldestQueuedAgeSeconds": 0,
+        "queueDepth": 0,
+        "runningNow": 0,
+        "targetHealth": 200,
+        "unknownTotal": 1
+      }
+    ],
+    "startUtc": "2026-09-16T14:06:57Z",
+    "unknownDelta": 0
+  }
+}

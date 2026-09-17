@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-09-14T10:41:49.165879+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.execution.EnvironmentDriverTest",
+    "dev.apphub.api.project.TargetRegistryHttpIntegrationTest",
+    "dev.apphub.runner.execution.RunnerJobLoopMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.project.TargetRegistryHttpIntegrationTest.xml",
+      "sha256": "bb88745d41697d6f84ee2e4bebaa168901aa1d3ec7fb8531cf3afda49a2e4a16"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.EnvironmentDriverTest.xml",
+      "sha256": "a15f9b2b6a51c85d03e32c6ab7a285d3594b1f5ace964a6f124263a25d0ae49c"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerJobLoopMySqlTest.xml",
+      "sha256": "ad67060e9386858b702b9aa801e81f3e27c15361ee3e297286ff47a23127c43d"
+    }
+  ],
+  "totals": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

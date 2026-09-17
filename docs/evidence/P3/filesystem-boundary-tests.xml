@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="3" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.file.ControlledFileHttpIntegrationTest" time="12.731" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="secretAliasesAndInvalidPathsAreRefusedForEveryone" classname="dev.apphub.api.file.ControlledFileHttpIntegrationTest" time="1.826" />
+    <testcase name="linkEscapesAreRefused" classname="dev.apphub.api.file.ControlledFileHttpIntegrationTest" time="0.308" />
+    <testcase name="writesNeedAPreconditionAndReplaceAtomicallyWithoutLeakingSecrets" classname="dev.apphub.api.file.ControlledFileHttpIntegrationTest" time="1.09" />
+  </testsuite>
+</testsuites>

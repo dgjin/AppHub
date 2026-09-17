@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-09-15T02:02:53.568352+00:00",
+  "environment": "macOS 27.0 (aarch64) / Node v22.23.1 / vitest 3.2.7 / jsdom 26.1.0",
+  "selectedSuites": [
+    "src/api/client.test.ts",
+    "src/api/endpoints.test.ts",
+    "src/api/session.test.ts",
+    "src/api/legacy-api-guard.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "TEST-p502.xml",
+      "sha256": "60984f8c85e8fffa3f7fef32a0800684167e6c8e9f6d8ec0b1cb685568bc5b0d"
+    }
+  ],
+  "totals": {
+    "tests": 58,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

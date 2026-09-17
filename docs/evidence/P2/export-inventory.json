@@ -1,0 +1,111 @@
+{
+  "stage": "P2-04",
+  "tool": "tools/legacy-export.ts",
+  "toolsTest": "tools/test_legacy_export.py",
+  "readOnlyGuarantee": {
+    "methodsUsed": ["GET"],
+    "loopbackOnly": true,
+    "followsRedirects": false,
+    "restartsLegacyService": false,
+    "writesOutsideOutputDirectory": false
+  },
+  "legacyRouteClassification": {
+    "source": "server.ts",
+    "allowed": [
+      {"route": "GET /api/system/info", "line": 634, "reason": "returns runtime metadata only"},
+      {"route": "GET /api/deployments", "line": 818, "reason": "reads in-memory deployment records"},
+      {"route": "GET /api/projects/logs", "line": 1125, "reason": "reads in-memory logs for an operator-supplied project"},
+      {"route": "GET /api/projects/cache-info", "line": 1203, "reason": "sizes directories for an operator-supplied project"}
+    ],
+    "refused": [
+      {"route": "GET /api/projects", "line": 684, "reason": "rescanning can seed sample directories; not a read"},
+      {"route": "GET /api/projects/activity", "line": 1087, "reason": "fabricates and stores baseline history when empty"},
+      {"route": "GET /api/projects/file", "line": 1135, "reason": "returns arbitrary file contents including .env secrets"},
+      {"route": "GET /api/portal/health-probe", "line": 1063, "reason": "performs outbound network probes"},
+      {"route": "POST /api/projects/seed", "line": 690, "reason": "writes sample projects"},
+      {"route": "POST /api/projects/favorite", "line": 698, "reason": "writes favorites"},
+      {"route": "POST /api/projects/tags", "line": 710, "reason": "writes tags"},
+      {"route": "POST /api/projects/run", "line": 719, "reason": "starts processes"},
+      {"route": "POST /api/projects/stop", "line": 795, "reason": "stops processes"},
+      {"route": "POST /api/deployments/trigger", "line": 835, "reason": "triggers a deployment"},
+      {"route": "POST /api/deployments/rollback", "line": 967, "reason": "triggers a rollback"},
+      {"route": "POST /api/deployments/config", "line": 1044, "reason": "writes deployment configuration"},
+      {"route": "POST /api/portal/config", "line": 1054, "reason": "writes portal configuration"},
+      {"route": "POST /api/projects/file", "line": 1154, "reason": "writes files inside a project"},
+      {"route": "POST /api/projects/clean", "line": 1258, "reason": "deletes directories"},
+      {"route": "POST /api/terminal/exec", "line": 1347, "reason": "executes shell commands"},
+      {"route": "POST /api/ai/explain", "line": 1374, "reason": "sends project content to a third party"}
+    ]
+  },
+  "exportableReadOnly": [
+    "runtime metadata of the legacy process",
+    "in-memory deployment records",
+    "in-memory logs of an operator-supplied project",
+    "directory size summary of an operator-supplied project"
+  ],
+  "gaps": [
+    {"area": "project inventory", "reason": "only reachable through /api/projects, which rescans and may seed"},
+    {"area": "favorites and tags", "reason": "stored in mutable maps with no side-effect-free read route"},
+    {"area": "portal configuration", "reason": "only readable as part of the side-effecting project scan"},
+    {"area": "script definitions", "reason": "derived during the side-effecting project scan"},
+    {"area": "file contents", "reason": "the only route returns arbitrary paths including .env secrets"},
+    {"area": "activity history that was never read", "reason": "fabricated on demand; the original value is unrecoverable"}
+  ],
+  "toolValidation": {
+    "performed": true,
+    "method": "tools/test_legacy_export.py against a local mock legacy service that records every request",
+    "tests": 4,
+    "result": "passed",
+    "verified": [
+      "only allowlisted endpoints are requested, and only with GET",
+      "no request is made to /api/projects, /api/projects/activity or /api/projects/file",
+      "the manifest records per-endpoint status, sha256, field coverage and refusal reasons",
+      "non-loopback base URLs, off-allowlist endpoints and extra query parameters are refused without echoing credentials",
+      "nothing is written outside the requested output directory"
+    ]
+  },
+  "realExport": {
+    "performed": true,
+    "executedAt": "2026-09-17T03:24:45.126Z",
+    "approval": "the user (business owner, operator and approver in one) explicitly approved reading 127.0.0.1:3000 read-only and authorized starting the legacy service for the export on 2026-09-17",
+    "command": "node tools/legacy-export.ts --base-url http://127.0.0.1:3000 --out docs/evidence/P2/legacy-export",
+    "serviceRestarted": false,
+    "serviceReconfigured": false,
+    "writeRequestsAttempted": false,
+    "artifactLocations": {
+      "manifest": {
+        "path": "docs/evidence/P2/legacy-export/legacy-export-manifest.json",
+        "bytes": 3589,
+        "sha256": "5e809e2d8e98e930658cc8dfc636f0346931edb1fc8ecf6f3a483ded6fd4ffce"
+      },
+      "payloads": {
+        "path": "docs/evidence/P2/legacy-export/legacy-export.json",
+        "bytes": 31677,
+        "sha256": "e091feb2b89b37751231db4158afa9bd16af8f9ac1a8e3a7b3ccc5925e02b56e"
+      }
+    },
+    "sourceDigest": "09963409a3f68ed8adb35ba3fc228bb7a36b863effa6deb75ccc03681bbfed43",
+    "endpoints": [
+      {
+        "route": "GET /api/system/info",
+        "status": 200,
+        "bytes": 243,
+        "sha256": "e0049a5c0162e7578bf3899da0e55ec371354885d22d6d95c216e584291c9778",
+        "itemCount": null,
+        "truncated": false,
+        "fieldCoverage": ["activeProjects", "allocatedPorts", "cpuLoad", "diskFreeGb", "gitVersion", "memUsagePercent", "nodeVersion", "pythonVersion", "targetDirectory", "totalProjects"]
+      },
+      {
+        "route": "GET /api/deployments",
+        "status": 200,
+        "bytes": 19911,
+        "sha256": "1a9ac3e9f1b2cbddbcaa99988c5c261af00832b12d3a99f110d05abe7edd2dbe",
+        "itemCount": 34,
+        "truncated": false,
+        "fieldCoverage": ["buildCommand", "deployedAt", "deployer", "durationMs", "environment", "gitCommit", "healthUrl", "id", "isActive", "logs", "port", "projectId", "startCommand", "status", "version"]
+      }
+    ],
+    "observedSummary": "34 in-memory deployment records covering 34 distinct projects, all environment=development and status=stopped; runtime metadata reports totalProjects=34 with targetDirectory /Users/dgjin/dgjinapp; nothing was truncated; the six gap areas remain explicit in the manifest",
+    "notCovered": "import, reconciliation and the cutover remain unexecuted; the window-internal final export and the reconciliation record require an approved maintenance window"
+  }
+}

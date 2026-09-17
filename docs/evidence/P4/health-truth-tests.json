@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-09-14T14:33:45.870676+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.execution.HealthProbeTest",
+    "dev.apphub.core.execution.ManagedProcessVerifierTest",
+    "dev.apphub.runner.execution.HealthCheckMySqlTest",
+    "dev.apphub.api.execution.HealthCheckHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.execution.HealthCheckHttpIntegrationTest.xml",
+      "sha256": "bbf5316608cd1d8fb25092960baccbeee1784054ef086023074fb110fb692517"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.HealthProbeTest.xml",
+      "sha256": "364c52b5a19def043c1d19522b1d666f5533f4eb38f2aa58e1c1fb4b2e97b5ba"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.ManagedProcessVerifierTest.xml",
+      "sha256": "4bc734bb57971fd0afd7eb38b680b60de9ac423c9d1223d1253b7128c6a90fff"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.HealthCheckMySqlTest.xml",
+      "sha256": "f37a9be6ab88237460b10c43796eca4744b7709bba50247adc58c28d0a5a44e4"
+    }
+  ],
+  "totals": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

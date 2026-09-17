@@ -1,0 +1,64 @@
+acceptance_id,document_requirement,planned_evidence,coverage_result,implementation_verification
+P0-01,架构技术和组件基线,docs/evidence/P0/architecture-baseline.json,document-covered,design-review-only
+P0-02,安全权限及数据真源,docs/evidence/P0/security-data-review.json,document-covered,design-review-only
+P0-03,HTTP及数据契约覆盖,docs/evidence/P0/contract-coverage.csv,document-covered,design-review-only
+P0-04,ADR及状态恢复走查,docs/evidence/P0/adr-state-review.json,document-covered,design-review-only
+P0-05,旧源码风险与回归映射,docs/evidence/P0/legacy-risk-trace.csv,document-covered,source-review-only
+P0-06,只读环境事实与缺口,docs/evidence/P0/environment-readiness.json,document-covered,read-only-snapshot
+P0-07,P0-P7交付证据覆盖,docs/evidence/P0/deliverable-coverage.csv,document-covered,design-review-only
+P1-01,三模块POM及固定依赖/Maven Wrapper,docs/evidence/P1/maven-dependencies.txt,document-covered,pending
+P1-02,Linux Java21构建/单测/API与Runner启动,docs/evidence/P1/runtime-java21.txt;docs/evidence/P1/build-report.xml,document-covered,pending
+P1-03,隔离DB和API绑定/部署初稿,docs/evidence/P1/isolation-bindings.json,document-covered,pending
+P1-04,账户初始化/密码/会话超时及撤销,docs/evidence/P1/session-auth-tests.xml,document-covered,pending
+P1-05,JDBC Session/Flyway/CSRF/Cookie,docs/evidence/P1/csrf-cookie-tests.xml,document-covered,pending
+P1-06,授权策略框架单测和安全层直接调用,docs/evidence/P1/authorization-matrix.csv,document-covered,pending
+P1-07,OpenAPI及控制器契约测试,docs/evidence/P1/openapi-validation.txt;docs/evidence/P1/contract-tests.xml,document-covered,pending
+P1-08,CORE/API单元和ProblemDetails/审计事务,docs/evidence/P1/api-foundation-tests.xml,document-covered,pending
+P2-01,JPA/Flyway数据实体及版本计划关联,docs/evidence/P2/schema-entity-coverage.csv,document-covered,pending
+P2-02,真实MySQL迁移约束/immutable/FK/CAS,docs/evidence/P2/flyway-mysql84-tests.xml;docs/evidence/P2/schema-validation.txt,document-covered,pending
+P2-03,真实项目CRUD/脚本版本/授权集成回归,docs/evidence/P2/persistence-multiuser-tests.xml;docs/evidence/P2/project-authorization-integration.xml,document-covered,pending
+P2-04,旧存量只读导出及字段缺口,docs/evidence/P2/export-inventory.json,document-covered,pending
+P2-05,导入器dry-run/幂等/环境枚举映射,docs/evidence/P2/import-dry-run.json;docs/evidence/P2/import-idempotency-tests.xml,document-covered,pending
+P2-06,legacy来源及不可恢复数据登记,docs/evidence/P2/legacy-provenance-tests.xml;docs/evidence/P2/data-loss-register.json,document-covered,pending
+P2-07,导入只读对比及差异处置,docs/evidence/P2/read-only-reconciliation.json,document-covered,pending
+P3-01,受控文件及秘密路径完全拒绝,docs/evidence/P3/filesystem-boundary-tests.xml,document-covered,pending
+P3-02,配置秘密结构化版本与权限,docs/evidence/P3/secret-config-tests.xml,document-covered,pending
+P3-03,独立低权限Runner和受控命令,docs/evidence/P3/runner-privilege-tests.json,document-covered,pending
+P3-04,租约/SKIP LOCKED/双Runner竞争,docs/evidence/P3/lease-concurrency-tests.xml,document-covered,pending
+P3-05,未知结果/失租/断库故障对账,docs/evidence/P3/unknown-result-chaos.json,document-covered,pending
+P3-06,进程身份/超时取消/服务生命周期,docs/evidence/P3/process-lifecycle-tests.xml,document-covered,pending
+P3-07,日志分页鉴权/脱敏/配额保留,docs/evidence/P3/log-storage-tests.xml,document-covered,pending
+P3-08,不可变清理计划及真实结果,docs/evidence/P3/cleanup-truth-tests.xml,document-covered,pending
+P3-09,Linux Runner恢复手册演练,docs/evidence/P3/linux-runner-recovery.json,document-covered,pending
+P4-01,环境与driver/CONTAINER拒绝,docs/evidence/P4/environment-driver-tests.xml,document-covered,pending
+P4-02,真实不可变制品及先构建,docs/evidence/P4/artifact-build-tests.xml,document-covered,pending
+P4-03,active_release_id目标CAS/并发幂等,docs/evidence/P4/deployment-concurrency-tests.xml,document-covered,pending
+P4-04,真实健康探针及过期未知,docs/evidence/P4/health-truth-tests.xml,document-covered,pending
+P4-05,短停切换失败恢复演练,docs/evidence/P4/switchover-failure-drill.json,document-covered,pending
+P4-06,确切制品/配置/秘密版本回滚,docs/evidence/P4/immutable-rollback-tests.xml,document-covered,pending
+P4-07,发布权限/实时撤权/SSRF,docs/evidence/P4/deploy-authorization-ssrf-tests.xml,document-covered,pending
+P4-08,制品保留及孤儿对账手册,docs/evidence/P4/release-retention-recovery.json,document-covered,pending
+P5-01,类型化客户端及同源前端迁移,docs/evidence/P5/frontend-api-contract-tests.xml,document-covered,pending
+P5-02,既有UI功能覆盖与端到端,docs/evidence/P5/ui-feature-parity.csv;docs/evidence/P5/ui-e2e-report.html,document-covered,pending
+P5-03,秘密mask/keep-set-delete回归,docs/evidence/P5/env-mask-regression.xml,document-covered,pending
+P5-04,dirty草稿/轮询/乱序/冲突回归,docs/evidence/P5/draft-polling-regression.xml,document-covered,pending
+P5-05,真实任务服务日志部署清理UI,docs/evidence/P5/operations-ui-e2e.html,document-covered,pending
+P5-06,后端AI脱敏配额限流超时,docs/evidence/P5/ai-redaction-quota-tests.xml,document-covered,pending
+P5-07,AI仅建议及范围外入口禁用,docs/evidence/P5/ai-no-execution-tests.xml;docs/evidence/P5/scope-ui-review.json,document-covered,pending
+P6-01,单元/MySQL/契约/E2E/故障并发全集,docs/evidence/P6/test-summary.json;docs/evidence/P6/requirements-test-map.csv,document-covered,pending
+P6-02,Java21/MySQL/前端/契约CI门禁,docs/evidence/P6/ci-run-manifest.json,document-covered,pending
+P6-03,Linux部署账户/TLS/目录/升级配置,docs/evidence/P6/linux-install-upgrade.json,document-covered,pending
+P6-04,监控告警及运维步骤,docs/evidence/P6/monitor-alert-drill.json,document-covered,pending
+P6-05,DB文件密钥协调备份工具/手册,docs/evidence/P6/backup-manifest-redacted.json,document-covered,pending
+P6-06,Linux真实恢复及RPO/RTO,docs/evidence/P6/restore-drill.json,document-covered,pending
+P6-07,容量目标确认及压测/边界+1,docs/evidence/P6/nfr-budgets.json;docs/evidence/P6/load-results.json,document-covered,pending
+P6-08,依赖秘密权限注入等安全复测,docs/evidence/P6/security-review.json,document-covered,pending
+P6-09,源码/包/OpenAPI/迁移/手册与复建交付,docs/evidence/P6/delivery-manifest.json;docs/evidence/P6/rebuild-verification.txt,document-covered,pending
+P7-01,维护窗口审批与切换清单,docs/evidence/P7/cutover-checklist.json,document-covered,pending
+P7-02,隔离演练及多用户试运行观察,docs/evidence/P7/trial-observation.json,document-covered,pending
+P7-03,最终冻结导出导入和对比,docs/evidence/P7/final-import-reconciliation.json,document-covered,pending
+P7-04,入口撤回与写入后恢复区分,docs/evidence/P7/cutover-abort-and-recovery.json,document-covered,pending
+P7-05,单写入口及服务健康归属,docs/evidence/P7/single-writer-service-inventory.json,document-covered,pending
+P7-06,已知限制确认及OIDC边界,docs/evidence/P7/limitations-acknowledgement.json,document-covered,pending
+P7-07,一期排除能力/API文档UI一致,docs/evidence/P7/scope-consistency-review.json,document-covered,pending
+P7-08,完整交付和证据最终真实审核,docs/evidence/P7/final-acceptance.json;docs/evidence/index.json,document-covered,pending

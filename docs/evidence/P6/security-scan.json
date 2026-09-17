@@ -1,0 +1,57 @@
+{
+  "advisories": [],
+  "blocking": [],
+  "checks": [
+    "deps",
+    "secrets",
+    "privileges"
+  ],
+  "files": {
+    "backend/apphub-api/pom.xml": "4a2e3f6b1dc4389f1fa3550027d0467b70d97d2775351e73ae1228dcf3feb3ab",
+    "backend/apphub-api/target/security-deps.txt": "e09e080950ca86ca134b507d9424f46c785a871ceb1320b91752523a40b0cff1",
+    "backend/apphub-core/pom.xml": "82f971a56f5497c278285b13942c6e0e37421f5e85488cddcf1129bc05feee5f",
+    "backend/apphub-core/target/security-deps.txt": "2ab685133e2f66d725be69cd867fabc58e9dd3ab4f41e39a930ae5c6996af445",
+    "backend/apphub-runner/pom.xml": "7fd3f6bae4e0252cd51f8acc65c8c6dc4c18a52b7bcc2aa207ec3bb33d89110a",
+    "backend/apphub-runner/target/security-deps.txt": "f745ebfcb423f14d7a67a4e5d74cdfe6832cfe4db926acbcddb5a3a3172ae1a6",
+    "backend/pom.xml": "da8f1e70c6c0103e4fae6b38c91d958c9ee0c2ee1dca9873057410ad3adbfc86",
+    "deploy/env/api.env.template": "91a7aa6b0b00169b8c055a111e1ff51a1642509e85a4695b0819a30f3b7a4872",
+    "deploy/env/api.secrets.env.template": "6284eaf9341d50026a585174985a1e805e336c09874f96119d4ab3a804f69069",
+    "deploy/env/migrate.secrets.env.template": "ea5b7861b7dde288e329012435d31bd13d9fb6014e05f635094ce211088b57de",
+    "deploy/env/runner.env.template": "feccaf179d6b5e888b37ae4ebcc3cd94149c3747b1d5f47603bb0fa65e18a63b",
+    "deploy/env/runner.secrets.env.template": "faaa39b587eb8eab1bf7a190932cfe2b677b4dccb86915a92193c3cc4222369a",
+    "deploy/systemd/apphub-api.service": "e92315c7c93d416235eaa2c7de2cb31bc9641c8ae232d4bfe40be7bbca108bbd",
+    "deploy/systemd/apphub-runner.service": "07c06a26b3aa4075c816863f8c1cb239efbbf4cabd3d84ad7986242991cb1e9d",
+    "package-lock.json": "9c3fb13fa595e99d2c0fe754df9a77f2c5bfc8d560ef4bb1aafaf433a293647c"
+  },
+  "findings": {
+    "deps": [],
+    "privileges": [],
+    "secrets": []
+  },
+  "problems": [],
+  "recordedAt": "2026-09-16T10:19:58Z",
+  "root": "/Users/dgjin/dgjinapp/apphub",
+  "scanner": {
+    "path": "tools/security-scan.py",
+    "sha256": "75ba865149216a46843df5296cd99c66e55a007e9bd07b11a6bde2878123f73a"
+  },
+  "status": "passed",
+  "summaries": {
+    "deps": {
+      "advisories": 0,
+      "detailsFetched": 0,
+      "mavenCoordinates": 168,
+      "npmPackages": 308,
+      "osvMode": "live"
+    },
+    "privileges": {
+      "composeFiles": [],
+      "fragmentFiles": 193
+    },
+    "secrets": {
+      "filesScanned": 517,
+      "skipped": 84
+    }
+  },
+  "waived": []
+}

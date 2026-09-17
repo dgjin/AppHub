@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="20" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest" time="8.631" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="anInFlightDeployBlocksNewSubmissionsWhileReplaysAndOtherTargetsStillWork" classname="dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest" time="1.326" />
+    <testcase name="aTargetHeldByTheExecutionLeaseIsRefusedEvenWithoutAnActiveDeployment" classname="dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest" time="0.309" />
+    <testcase name="twoConcurrentSubmissionsOfOneTargetProduceExactlyOneAccepted" classname="dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest" time="0.546" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.release.TargetLeaseServiceMySqlTest" time="7.966" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="twoConcurrentClaimsOfOneTargetProduceExactlyOneHolder" classname="dev.apphub.core.release.TargetLeaseServiceMySqlTest" time="0.64" />
+    <testcase name="twoConcurrentSwitchesFromOneExpectationProduceExactlyOneWinner" classname="dev.apphub.core.release.TargetLeaseServiceMySqlTest" time="0.257" />
+    <testcase name="switchingTheActiveReleaseIsANullSafeCompareAndSet" classname="dev.apphub.core.release.TargetLeaseServiceMySqlTest" time="0.223" />
+    <testcase name="aLeaseIsExclusiveAndOnlyItsHolderReleasesOrReacquiresIt" classname="dev.apphub.core.release.TargetLeaseServiceMySqlTest" time="0.241" />
+    <testcase name="recoveryRecyclesOnlyLeasesWhoseJobRecordedAConfirmedTerminalOutcome" classname="dev.apphub.core.release.TargetLeaseServiceMySqlTest" time="1.083" />
+    <testcase name="leaseAndPointerWritesNeverAdvanceTheTargetOptimisticLockVersion" classname="dev.apphub.core.release.TargetLeaseServiceMySqlTest" time="0.189" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="11.032" tests="11" errors="0" skipped="0" failures="0">
+    <testcase name="aFailingBuildLeavesTheActiveReleaseUntouchedAndPublishesNothing" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.673" />
+    <testcase name="aDeployJobWithoutItsDeploymentRowIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.238" />
+    <testcase name="aMissingOrEmptyArtifactIsRefusedInsteadOfBeingRegisteredAsARelease" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.443" />
+    <testcase name="aBuildScriptWithdrawnAfterEnqueueIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.21" />
+    <testcase name="aPayloadWithoutItsFrozenLabelIsRefusedBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.199" />
+    <testcase name="aLabelAlreadyRegisteredForTheTargetIsRefusedAfterTheBuildButBeforeStoring" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.259" />
+    <testcase name="aCancelledBuildIsConfirmedStoppedAndNeverPublishes" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.534" />
+    <testcase name="anUnconfirmedStopKeepsTheTargetLeaseAndBlocksTheNextDeploy" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.341" />
+    <testcase name="twoConcurrentDeploysOfOneTargetProduceExactlyOneWinner" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="2.305" />
+    <testcase name="aSuccessfulBuildPublishesExactlyOneVerifiedReleaseAndLeavesTheDeploymentBuilding" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.293" />
+    <testcase name="aTargetHeldByAnotherDeployRefusesTheSecondOneBeforeSpawning" classname="dev.apphub.runner.execution.DeploymentBuildMySqlTest" time="0.243" />
+  </testsuite>
+</testsuites>

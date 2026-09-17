@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "showcase",
+  "width": 960,
+  "height": 1254,
+  "title": "apphub 系统功能调用关系图",
+  "subtitle": "8 段调用链按执行顺序串联 · 红色节点为当前实现空白（扫描执行器 out of scope）",
+  "containers": [
+    { "id": "b1", "x": 40, "y": 110, "width": 880, "height": 100, "label": "登录与会话" },
+    { "id": "b2", "x": 40, "y": 242, "width": 880, "height": 100, "label": "项目登记与扫描" },
+    { "id": "b3", "x": 40, "y": 374, "width": 880, "height": 100, "label": "扫描执行 · 当前空白" },
+    { "id": "b4", "x": 40, "y": 506, "width": 880, "height": 100, "label": "脚本与配置版本" },
+    { "id": "b5", "x": 40, "y": 638, "width": 880, "height": 100, "label": "目标与部署提交" },
+    { "id": "b6", "x": 40, "y": 770, "width": 880, "height": 100, "label": "部署执行 · Runner 流水线" },
+    { "id": "b7", "x": 40, "y": 902, "width": 880, "height": 100, "label": "激活、回滚与健康" },
+    { "id": "b8", "x": 40, "y": 1034, "width": 880, "height": 100, "label": "门户目录" }
+  ],
+  "nodes": [
+    { "id": "n1", "kind": "rect", "x": 60, "y": 136, "width": 150, "height": 48, "type_label": "FRONTEND", "label": "登录表单", "sublabel": "LoginView · 提交", "fill": "#eff6ff", "stroke": "#3b82f6", "flat": true },
+    { "id": "n2", "kind": "rect", "x": 290, "y": 136, "width": 150, "height": 48, "type_label": "API", "label": "POST /auth/login", "sublabel": "URL-encoded", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "n3", "kind": "rect", "x": 520, "y": 136, "width": 150, "height": 48, "type_label": "SERVICE", "label": "SessionService", "sublabel": "密码校验 · 会话", "fill": "#fff7ed", "stroke": "#f97316", "flat": true },
+    { "id": "n4", "kind": "rect", "x": 750, "y": 136, "width": 150, "height": 48, "type_label": "STORE", "label": "会话与 CSRF", "sublabel": "cookie · token 轮转", "fill": "#ecfdf5", "stroke": "#10b981", "flat": true },
+
+    { "id": "n5", "kind": "rect", "x": 750, "y": 268, "width": 150, "height": 48, "type_label": "API", "label": "POST /roots", "sublabel": "ADMIN · allowedBases", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "n6", "kind": "rect", "x": 520, "y": 268, "width": 150, "height": 48, "type_label": "SERVICE", "label": "RootService", "sublabel": "重叠 409 · 白名单 403", "fill": "#fff7ed", "stroke": "#f97316", "flat": true },
+    { "id": "n7", "kind": "cylinder", "x": 290, "y": 268, "width": 150, "height": 48, "type_label": "STORE", "label": "project_roots", "sublabel": "登记持久化", "fill": "#ecfdf5", "stroke": "#10b981" },
+    { "id": "n8", "kind": "rect", "x": 60, "y": 268, "width": 150, "height": 48, "type_label": "API", "label": "扫描入队请求", "sublabel": "POST …/scans · 202", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+
+    { "id": "n9", "kind": "rect", "x": 290, "y": 400, "width": 150, "height": 48, "type_label": "SERVICE", "label": "任务入队服务", "sublabel": "JobSubmissionService", "fill": "#fff7ed", "stroke": "#f97316", "flat": true },
+    { "id": "n10", "kind": "rect", "x": 520, "y": 400, "width": 150, "height": 48, "type_label": "STORE", "label": "SCAN 任务", "sublabel": "execution_jobs 表", "fill": "#ecfdf5", "stroke": "#10b981", "flat": true },
+    { "id": "n11", "kind": "rect", "x": 750, "y": 400, "width": 150, "height": 48, "type_label": "GAP", "label": "无执行者", "sublabel": "保持 QUEUED", "fill": "#fef2f2", "stroke": "#dc2626", "flat": true },
+
+    { "id": "n12", "kind": "rect", "x": 750, "y": 532, "width": 150, "height": 48, "type_label": "API", "label": "POST /scripts", "sublabel": "首版注册 · 版本追加", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "n13", "kind": "rect", "x": 520, "y": 532, "width": 150, "height": 48, "type_label": "SERVICE", "label": "脚本定义策略", "sublabel": "ScriptDefinitionPolicy", "fill": "#fff7ed", "stroke": "#f97316", "flat": true },
+    { "id": "n14", "kind": "cylinder", "x": 290, "y": 532, "width": 150, "height": 48, "type_label": "STORE", "label": "script_versions", "sublabel": "不可变 · 触发器拒改", "fill": "#ecfdf5", "stroke": "#10b981" },
+
+    { "id": "n15", "kind": "rect", "x": 750, "y": 664, "width": 150, "height": 48, "type_label": "API", "label": "PUT /targets", "sublabel": "≤3 · 环境唯一", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "n16", "kind": "rect", "x": 520, "y": 664, "width": 150, "height": 48, "type_label": "SERVICE", "label": "TargetService", "sublabel": "驱动 · 端口 · 健康", "fill": "#fff7ed", "stroke": "#f97316", "flat": true },
+    { "id": "n17", "kind": "rect", "x": 290, "y": 664, "width": 150, "height": 48, "type_label": "API", "label": "POST /deployments", "sublabel": "If-Match · 幂等键", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "n18", "kind": "rect", "x": 60, "y": 664, "width": 150, "height": 48, "type_label": "SERVICE", "label": "DeploymentService", "sublabel": "目标复检 · 入队", "fill": "#fff7ed", "stroke": "#f97316", "flat": true },
+
+    { "id": "n19", "kind": "rect", "x": 750, "y": 796, "width": 150, "height": 48, "type_label": "RUNNER", "label": "领取租约", "sublabel": "RunnerJobLoop · CAS", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "n20", "kind": "rect", "x": 520, "y": 796, "width": 150, "height": 48, "type_label": "RUNNER", "label": "构建与发布", "sublabel": "Build → ArtifactStore", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "n21", "kind": "rect", "x": 290, "y": 796, "width": 150, "height": 48, "type_label": "RUNNER", "label": "publishRelease", "sublabel": "releases · digest", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "n22", "kind": "rect", "x": 60, "y": 796, "width": 150, "height": 48, "type_label": "RUNNER", "label": "短停切换", "sublabel": "停旧 · 启新 · 探测", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+
+    { "id": "n23", "kind": "rect", "x": 750, "y": 928, "width": 150, "height": 48, "type_label": "RUNNER", "label": "健康探测", "sublabel": "HealthProbe 预算", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "n24", "kind": "rect", "x": 520, "y": 928, "width": 150, "height": 48, "type_label": "STORE", "label": "CAS 激活", "sublabel": "activeReleaseId", "fill": "#ecfdf5", "stroke": "#10b981", "flat": true },
+    { "id": "n25", "kind": "rect", "x": 290, "y": 928, "width": 150, "height": 48, "type_label": "API", "label": "POST /rollbacks", "sublabel": "releaseId · 幂等", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "n26", "kind": "rect", "x": 60, "y": 928, "width": 150, "height": 48, "type_label": "RUNNER", "label": "保留实例恢复", "sublabel": "不回滚业务库", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+
+    { "id": "n27", "kind": "rect", "x": 60, "y": 1060, "width": 150, "height": 48, "type_label": "API", "label": "PUT /portal", "sublabel": "member 可见性", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "n28", "kind": "rect", "x": 290, "y": 1060, "width": 150, "height": 48, "type_label": "SERVICE", "label": "PortalService", "sublabel": "成员 · 能力过滤", "fill": "#fff7ed", "stroke": "#f97316", "flat": true },
+    { "id": "n29", "kind": "cylinder", "x": 520, "y": 1060, "width": 150, "height": 48, "type_label": "STORE", "label": "portal_apps", "sublabel": "门户目录", "fill": "#ecfdf5", "stroke": "#10b981" },
+    { "id": "n30", "kind": "rect", "x": 750, "y": 1060, "width": 150, "height": 48, "type_label": "FRONTEND", "label": "PortalView", "sublabel": "欢迎导引 · 目录", "fill": "#eff6ff", "stroke": "#3b82f6", "flat": true }
+  ],
+  "arrows": [
+    { "id": "e1", "source": "n1", "target": "n2", "source_port": "right", "target_port": "left", "flow": "control", "label": "提交" },
+    { "id": "e2", "source": "n2", "target": "n3", "source_port": "right", "target_port": "left", "flow": "control", "label": "校验" },
+    { "id": "e3", "source": "n3", "target": "n4", "source_port": "right", "target_port": "left", "flow": "write", "label": "建会话" },
+    { "id": "w1", "source": "n4", "target": "n5", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "登记" },
+
+    { "id": "e4", "source": "n5", "target": "n6", "source_port": "left", "target_port": "right", "flow": "control", "label": "受理" },
+    { "id": "e5", "source": "n6", "target": "n7", "source_port": "left", "target_port": "right", "flow": "write", "label": "落库" },
+    { "id": "e6", "source": "n7", "target": "n8", "source_port": "left", "target_port": "right", "flow": "control", "label": "触发扫描" },
+    { "id": "w2", "source": "n8", "target": "n9", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "扫描", "corridor_y": [358] },
+
+    { "id": "e7", "source": "n9", "target": "n10", "source_port": "right", "target_port": "left", "flow": "write", "label": "入队" },
+    { "id": "e8", "source": "n10", "target": "n11", "source_port": "right", "target_port": "left", "flow": "neutral", "label": "无消费者" },
+    { "id": "w3", "source": "n11", "target": "n12", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "脚本" },
+
+    { "id": "e9", "source": "n12", "target": "n13", "source_port": "left", "target_port": "right", "flow": "control", "label": "校验" },
+    { "id": "e10", "source": "n13", "target": "n14", "source_port": "left", "target_port": "right", "flow": "write", "label": "冻结版本" },
+    { "id": "w4", "source": "n14", "target": "n15", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "目标", "corridor_y": [622] },
+
+    { "id": "e11", "source": "n15", "target": "n16", "source_port": "left", "target_port": "right", "flow": "control", "label": "注册" },
+    { "id": "e12", "source": "n16", "target": "n17", "source_port": "left", "target_port": "right", "flow": "control", "label": "目标就绪" },
+    { "id": "e13", "source": "n17", "target": "n18", "source_port": "left", "target_port": "right", "flow": "control", "label": "提交部署" },
+    { "id": "w5", "source": "n18", "target": "n19", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "执行", "corridor_y": [754] },
+
+    { "id": "e14", "source": "n19", "target": "n20", "source_port": "left", "target_port": "right", "flow": "control", "label": "BUILDING" },
+    { "id": "e15", "source": "n20", "target": "n21", "source_port": "left", "target_port": "right", "flow": "write", "label": "存制品" },
+    { "id": "e16", "source": "n21", "target": "n22", "source_port": "left", "target_port": "right", "flow": "control", "label": "切换" },
+    { "id": "w6", "source": "n22", "target": "n23", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "激活回滚", "corridor_y": [886] },
+
+    { "id": "e17", "source": "n23", "target": "n24", "source_port": "left", "target_port": "right", "flow": "write", "label": "激活写入" },
+    { "id": "e18", "source": "n24", "target": "n25", "source_port": "left", "target_port": "right", "flow": "feedback", "label": "失败回退" },
+    { "id": "e19", "source": "n25", "target": "n26", "source_port": "left", "target_port": "right", "flow": "control", "label": "保留版本" },
+    { "id": "w7", "source": "n26", "target": "n27", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "门户" },
+
+    { "id": "e20", "source": "n27", "target": "n28", "source_port": "right", "target_port": "left", "flow": "control", "label": "更新" },
+    { "id": "e21", "source": "n28", "target": "n29", "source_port": "right", "target_port": "left", "flow": "write", "label": "扇出写入" },
+    { "id": "e22", "source": "n29", "target": "n30", "source_port": "right", "target_port": "left", "flow": "read", "label": "读取渲染" }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 1174,
+  "legend_locked": true,
+  "legend": [
+    { "flow": "control", "label": "调用 / 请求" },
+    { "flow": "write", "label": "持久化写入" },
+    { "flow": "read", "label": "读取渲染" },
+    { "flow": "feedback", "label": "回退路径" },
+    { "flow": "neutral", "label": "无消费者" }
+  ],
+  "footer": "Style 1 · Flat Icon · 调用关系依据 apphub-api / apphub-runner 源码与 openapi.yaml",
+  "footer_x": 48,
+  "footer_y": 1224
+}

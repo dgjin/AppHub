@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-09-14T15:34:56.210613+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.release.ArtifactStoreTest",
+    "dev.apphub.api.project.RollbackHttpIntegrationTest",
+    "dev.apphub.runner.execution.RollbackMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.project.RollbackHttpIntegrationTest.xml",
+      "sha256": "4ae7e3c9f2c285857c56245df68b0fe7f1fd5da5c08a5f9b6e226fc6b7dd6179"
+    },
+    {
+      "file": "TEST-dev.apphub.core.release.ArtifactStoreTest.xml",
+      "sha256": "f02c1befa146a8b440f98250458dc212c636ddc04e1f5e0864adba5509b0dddc"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RollbackMySqlTest.xml",
+      "sha256": "751ab7e5abd88bb1d98de836223d513f335f64380c41f86e4b01e6c31c1c8839"
+    }
+  ],
+  "totals": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

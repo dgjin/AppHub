@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-09-14T02:21:53.143233+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.runner.execution.RunnerJobLoopMySqlTest",
+    "dev.apphub.runner.execution.ProcessRunnerTest",
+    "dev.apphub.runner.execution.JobExecutionPlanTest",
+    "dev.apphub.runner.RunnerFoundationTest",
+    "dev.apphub.api.execution.JobSubmissionHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.execution.JobSubmissionHttpIntegrationTest.xml",
+      "sha256": "f9ccde90a7970036fa0b7e1dcdc5fc8955d3f166d02a2e1ccbdc423d04435fac"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.RunnerFoundationTest.xml",
+      "sha256": "edb78f8cc9e5f5df4d37cad9b4c5a7bdc81a81bbb7904597c663fc1a4a9f7cd6"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.JobExecutionPlanTest.xml",
+      "sha256": "eab639eb8d26f1ea793fb0b21a8279b6090603acc5abe79b2bd142e526a56522"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.ProcessRunnerTest.xml",
+      "sha256": "4d275cfcc30c61b45906f2e5aedce5b05a88b6c3fff78b9face62aed044814f2"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerJobLoopMySqlTest.xml",
+      "sha256": "efd47d29b022770e8f358355ef2ae4926ff1ccb50ef92680e000180d1ac74055"
+    }
+  ],
+  "totals": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

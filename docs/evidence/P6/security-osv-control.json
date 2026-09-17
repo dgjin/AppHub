@@ -1,0 +1,31 @@
+{
+  "check": "osv-live-control",
+  "purpose": "Positive control for the dependency dimension of the P6-08 scan: the pre-fix tomcat-embed-core 11.0.24 must be flagged by the live advisory service while the shipped 11.0.25 must come back clean; the scanner queries the same endpoint through the same batch code path.",
+  "endpoint": "https://api.osv.dev/v1/querybatch",
+  "queriedAt": "2026-09-16T10:19:59Z",
+  "control": [
+    {
+      "ecosystem": "Maven",
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "11.0.24",
+      "vulnCount": 3,
+      "vulnIds": [
+        "GHSA-9xv2-5v5q-p794",
+        "GHSA-gcx9-497g-6cp6",
+        "GHSA-h3x4-894j-xpx5"
+      ]
+    },
+    {
+      "ecosystem": "Maven",
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "version": "11.0.25",
+      "vulnCount": 0,
+      "vulnIds": []
+    }
+  ],
+  "scanner": {
+    "path": "tools/security-scan.py",
+    "sha256": "75ba865149216a46843df5296cd99c66e55a007e9bd07b11a6bde2878123f73a"
+  },
+  "scanEvidence": "docs/evidence/P6/security-scan.json"
+}

@@ -1,0 +1,699 @@
+{
+  "canvas": {
+    "height": 900.0,
+    "width": 1200.0
+  },
+  "composition": {
+    "limits": {
+      "max_bends_per_edge": 2,
+      "max_bridged_crossings": 0,
+      "max_route_stretch": 1.35,
+      "max_total_bends": 8,
+      "min_container_gutter": 20.0,
+      "min_label_clearance": 4.0,
+      "min_node_gap": 40.0,
+      "min_segment_length": 16.0,
+      "profile": "showcase"
+    },
+    "metrics": {
+      "bridged_crossings": 0,
+      "max_route_stretch": 1.314,
+      "minimum_container_gutter": 20.0,
+      "minimum_node_gap": 66.0,
+      "shortest_segment": 20.4,
+      "total_bends": 4
+    },
+    "ok": true,
+    "profile": "showcase",
+    "score": 100,
+    "violations": []
+  },
+  "edges": [
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m01",
+      "length": 66.0,
+      "route": [
+        [
+          165.0,
+          214.0
+        ],
+        [
+          165.0,
+          280.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u01",
+      "source_port": [
+        165.0,
+        214.0
+      ],
+      "target": "u02",
+      "target_port": [
+        165.0,
+        280.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m02",
+      "length": 66.0,
+      "route": [
+        [
+          165.0,
+          344.0
+        ],
+        [
+          165.0,
+          410.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u02",
+      "source_port": [
+        165.0,
+        344.0
+      ],
+      "target": "u03",
+      "target_port": [
+        165.0,
+        410.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m03",
+      "length": 66.0,
+      "route": [
+        [
+          165.0,
+          474.0
+        ],
+        [
+          165.0,
+          540.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u03",
+      "source_port": [
+        165.0,
+        474.0
+      ],
+      "target": "u04",
+      "target_port": [
+        165.0,
+        540.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "b01",
+      "length": 170.8,
+      "route": [
+        [
+          270.0,
+          442.0
+        ],
+        [
+          290.4,
+          442.0
+        ],
+        [
+          290.4,
+          312.0
+        ],
+        [
+          270.0,
+          312.0
+        ]
+      ],
+      "route_stretch": 1.314,
+      "source": "u03",
+      "source_port": [
+        270.0,
+        442.0
+      ],
+      "target": "u02",
+      "target_port": [
+        270.0,
+        312.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m04",
+      "length": 66.0,
+      "route": [
+        [
+          165.0,
+          604.0
+        ],
+        [
+          165.0,
+          670.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u04",
+      "source_port": [
+        165.0,
+        604.0
+      ],
+      "target": "u05",
+      "target_port": [
+        165.0,
+        670.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m05",
+      "length": 80.0,
+      "route": [
+        [
+          270.0,
+          702.0
+        ],
+        [
+          350.0,
+          702.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u05",
+      "source_port": [
+        270.0,
+        702.0
+      ],
+      "target": "u06",
+      "target_port": [
+        350.0,
+        702.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m06",
+      "length": 66.0,
+      "route": [
+        [
+          455.0,
+          670.0
+        ],
+        [
+          455.0,
+          604.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u06",
+      "source_port": [
+        455.0,
+        670.0
+      ],
+      "target": "u07",
+      "target_port": [
+        455.0,
+        604.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m07",
+      "length": 66.0,
+      "route": [
+        [
+          455.0,
+          540.0
+        ],
+        [
+          455.0,
+          474.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u07",
+      "source_port": [
+        455.0,
+        540.0
+      ],
+      "target": "u08",
+      "target_port": [
+        455.0,
+        474.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m08",
+      "length": 66.0,
+      "route": [
+        [
+          455.0,
+          410.0
+        ],
+        [
+          455.0,
+          344.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u08",
+      "source_port": [
+        455.0,
+        410.0
+      ],
+      "target": "u09",
+      "target_port": [
+        455.0,
+        344.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m09",
+      "length": 66.0,
+      "route": [
+        [
+          455.0,
+          280.0
+        ],
+        [
+          455.0,
+          214.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u09",
+      "source_port": [
+        455.0,
+        280.0
+      ],
+      "target": "u10",
+      "target_port": [
+        455.0,
+        214.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m10",
+      "length": 80.0,
+      "route": [
+        [
+          560.0,
+          182.0
+        ],
+        [
+          640.0,
+          182.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u10",
+      "source_port": [
+        560.0,
+        182.0
+      ],
+      "target": "u11",
+      "target_port": [
+        640.0,
+        182.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m11",
+      "length": 66.0,
+      "route": [
+        [
+          745.0,
+          214.0
+        ],
+        [
+          745.0,
+          280.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u11",
+      "source_port": [
+        745.0,
+        214.0
+      ],
+      "target": "u12",
+      "target_port": [
+        745.0,
+        280.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m12",
+      "length": 66.0,
+      "route": [
+        [
+          745.0,
+          344.0
+        ],
+        [
+          745.0,
+          410.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u12",
+      "source_port": [
+        745.0,
+        344.0
+      ],
+      "target": "u13",
+      "target_port": [
+        745.0,
+        410.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m13",
+      "length": 66.0,
+      "route": [
+        [
+          745.0,
+          474.0
+        ],
+        [
+          745.0,
+          540.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u13",
+      "source_port": [
+        745.0,
+        474.0
+      ],
+      "target": "u14",
+      "target_port": [
+        745.0,
+        540.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m14",
+      "length": 66.0,
+      "route": [
+        [
+          745.0,
+          604.0
+        ],
+        [
+          745.0,
+          670.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u14",
+      "source_port": [
+        745.0,
+        604.0
+      ],
+      "target": "u15",
+      "target_port": [
+        745.0,
+        670.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m15",
+      "length": 80.0,
+      "route": [
+        [
+          850.0,
+          702.0
+        ],
+        [
+          930.0,
+          702.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u15",
+      "source_port": [
+        850.0,
+        702.0
+      ],
+      "target": "u16",
+      "target_port": [
+        930.0,
+        702.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m16",
+      "length": 66.0,
+      "route": [
+        [
+          1035.0,
+          670.0
+        ],
+        [
+          1035.0,
+          604.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u16",
+      "source_port": [
+        1035.0,
+        670.0
+      ],
+      "target": "u17",
+      "target_port": [
+        1035.0,
+        604.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 2,
+      "bridges": [],
+      "crossings": [],
+      "id": "b02",
+      "length": 308.0,
+      "route": [
+        [
+          1140.0,
+          702.0
+        ],
+        [
+          1164.0,
+          702.0
+        ],
+        [
+          1164.0,
+          442.0
+        ],
+        [
+          1140.0,
+          442.0
+        ]
+      ],
+      "route_stretch": 1.185,
+      "source": "u16",
+      "source_port": [
+        1140.0,
+        702.0
+      ],
+      "target": "u18",
+      "target_port": [
+        1140.0,
+        442.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m17",
+      "length": 66.0,
+      "route": [
+        [
+          1035.0,
+          540.0
+        ],
+        [
+          1035.0,
+          474.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u17",
+      "source_port": [
+        1035.0,
+        540.0
+      ],
+      "target": "u18",
+      "target_port": [
+        1035.0,
+        474.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m18",
+      "length": 66.0,
+      "route": [
+        [
+          1035.0,
+          410.0
+        ],
+        [
+          1035.0,
+          344.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u18",
+      "source_port": [
+        1035.0,
+        410.0
+      ],
+      "target": "u19",
+      "target_port": [
+        1035.0,
+        344.0
+      ],
+      "waypoints": []
+    },
+    {
+      "bends": 0,
+      "bridges": [],
+      "crossings": [],
+      "id": "m19",
+      "length": 66.0,
+      "route": [
+        [
+          1035.0,
+          280.0
+        ],
+        [
+          1035.0,
+          214.0
+        ]
+      ],
+      "route_stretch": 1.0,
+      "source": "u19",
+      "source_port": [
+        1035.0,
+        280.0
+      ],
+      "target": "u20",
+      "target_port": [
+        1035.0,
+        214.0
+      ],
+      "waypoints": []
+    }
+  ],
+  "input_schema": "v1",
+  "issues": [],
+  "mode": "flowchart",
+  "ok": true,
+  "placements": {
+    "legend": {
+      "actual": [
+        48.0,
+        806.0
+      ],
+      "bounds": [
+        38.0,
+        792.0,
+        359.6,
+        838.0
+      ],
+      "moved": false,
+      "requested": [
+        48.0,
+        806.0
+      ]
+    }
+  },
+  "schema_version": 1,
+  "semantics": {
+    "details": {},
+    "ok": true,
+    "profile": "generic",
+    "style": 1,
+    "visual_theme": "Flat Icon"
+  },
+  "style": {
+    "id": 1,
+    "name": "Flat Icon"
+  },
+  "summary": {
+    "bridged_crossings": 0,
+    "edges": 21,
+    "nodes": 20
+  },
+  "text_metrics": "heuristic-v1"
+}

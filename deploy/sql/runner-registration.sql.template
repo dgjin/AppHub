@@ -1,0 +1,18 @@
+-- Registers the runner instance row that leases reference: execution_jobs.lease_owner is a
+-- foreign key into runner_instances.identity_key, and production code never inserts this row,
+-- so first-time setup is an explicit operator step.
+--
+-- Replace __RUNNER_IDENTITY__ with exactly the value of APPHUB_RUNNER_IDENTITY in
+-- /etc/apphub/runner.env, then run this file with the migration account (apphub_migrate) or
+-- any administrator connection. Idempotent: re-running keeps the existing row.
+--
+-- status must be one of STARTING/RUNNING/STOPPING/STOPPED/FAILED/UNKNOWN (V4 CHECK);
+-- heartbeat_at >= started_at is also enforced by CHECK.
+-- Both stamps are written in UTC (data-model.md: DATETIME(6) columns are UTC). The runner's
+-- JDBC session runs with forceConnectionTimeZoneToSession=true, so its first heartbeat is UTC;
+-- CURRENT_TIMESTAMP here would write the mysql client's local wall clock instead and make a
+-- non-UTC host fail the CHECK on the very first beat (observed as a crash loop in P6-03).
+
+INSERT INTO runner_instances (identity_key, generation, started_at, heartbeat_at, status)
+SELECT '__RUNNER_IDENTITY__', 0, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6), 'RUNNING'
+WHERE NOT EXISTS (SELECT 1 FROM runner_instances WHERE identity_key = '__RUNNER_IDENTITY__');

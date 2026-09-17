@@ -1,0 +1,1531 @@
+{
+  "checks": [
+    {
+      "detail": "29.2.1; 127.0.0.1:33312 -> 3306 (apphub-p704-mysql); api 127.0.0.1:8089, entrance 127.0.0.1:8092 (stand-in proxy), legacy 127.0.0.1:9198 (stand-in stub, never the real service)",
+      "name": "isolated rehearsal stack on the container engine (mysql:8.4, throwaway loopback ports)",
+      "passed": true
+    },
+    {
+      "detail": "2026-09-17T00:12:01Z legacy -> new (scenario A cutover (zero-write abort rehearsal)); 2026-09-17T00:12:02Z new -> legacy (scenario A withdrawal (zero writes verified)); 2026-09-17T00:12:06Z legacy -> new (scenario B cutover (writes-present recovery rehearsal))",
+      "name": "the entrance rehearsed as one authorized switch per direction (stand-in proxy between two real loopback upstreams)",
+      "passed": true
+    },
+    {
+      "detail": "3 GETs, all 200 from upstream 'new'; identity probe http://127.0.0.1:8092/api/v1/auth/csrf -> 200 (new)",
+      "name": "scenario A: read-only traffic through the cutover entrance, served by the new system",
+      "passed": true
+    },
+    {
+      "detail": "26 business tables identical; liveness-only delta recorded separately: {'SPRING_SESSION': {'rows': 1, 'versionSum': 190}, 'SPRING_SESSION_ATTRIBUTES': {'rows': 1, 'versionSum': 0}}",
+      "name": "scenario A: zero business writes and zero side effects across the cutover window (business watermark identical on every entity table)",
+      "passed": true
+    },
+    {
+      "detail": "2026-09-17T00:12:02Z: apphub-api process stopped (simulated failure); entrance probe 502 from upstream 'new'",
+      "name": "scenario A: the simulated failure was observed on the entrance (new upstream answering 502)",
+      "passed": true
+    },
+    {
+      "detail": "2026-09-17T00:12:02Z: no new business writes and no side effects in the new system; probe http://127.0.0.1:8092/ -> 200 from 'legacy'",
+      "name": "scenario A: withdrawal executed under the zero-write precondition; the entrance serves the legacy stand-in again",
+      "passed": true
+    },
+    {
+      "detail": "post-withdrawal sample 2026-09-17T00:12:02Z equals the pre-cutover baseline on all 26 business tables",
+      "name": "scenario A: the withdrawn new system kept zero residue (watermark still identical)",
+      "passed": true
+    },
+    {
+      "detail": "tags [] -> ['p704-cutover'] (If-Match \"1\"); favorite -> True; command job 1 SUCCEEDED with 130 log bytes",
+      "name": "scenario B: three real writes through the entrance, visible in the new system before the fault",
+      "passed": true
+    },
+    {
+      "detail": "refused at 2026-09-17T00:12:12Z: the new system holds business writes from the cutover window; the boundary rule says the entrance must not be withdrawn once new writes exist - freeze, reconcile and recover through the new system instead (cutover.md B5); entrance upstream 'new' and the failure probe answered 502 as 'new' - a legacy answer would have meant a switch-back happened",
+      "name": "scenario B: the boundary refused the simple withdrawal once writes existed (entrance stayed on the new stack)",
+      "passed": true
+    },
+    {
+      "detail": "self-test 423 recorded (0 -> 1); write attempts unchanged through both scenarios",
+      "name": "scenario B: the legacy stand-in monitor stayed clean through both scenarios (detector proven live first)",
+      "passed": true
+    },
+    {
+      "detail": "freeze 2026-09-17T00:12:12Z, reconciliation 2026-09-17T00:12:12Z, recovery 2026-09-17T00:12:16Z: 26 business tables identical",
+      "name": "scenario B: freeze held - no business writes between freeze, reconciliation and recovery",
+      "passed": true
+    },
+    {
+      "detail": "tags in store: p704-cutover; favorite rows: 1; job 1 SUCCEEDED",
+      "name": "scenario B: reconciliation found every recorded write in the new system (tags, favorite, job)",
+      "passed": true
+    },
+    {
+      "detail": "health 200 after the controlled restart; read-back tags ['p704-cutover'] and favorite True through the entrance; job logs 130 bytes; heartbeat age 6 s",
+      "name": "scenario B: recovery through the new system restored service with every write intact",
+      "passed": true
+    },
+    {
+      "detail": "4 row writes exist only in the new system (0 version steps - none of the three writes rewrites a versioned aggregate, so the watermark's version sum stays flat; the row-count movement is the write evidence); cutover.md B5: 不满足「无写入」即不得撤销入口",
+      "name": "scenario B: the counterfactual is recorded - a simple switch back would have orphaned the writes",
+      "passed": true
+    },
+    {
+      "detail": "steps ['scenario-a.json', 'scenario-b.json', 'seed.json', 'up.json']",
+      "name": "the two branch records stay separate steps (reproducible one-command rehearsal)",
+      "passed": true
+    },
+    {
+      "detail": "no value from the throwaway creds.env appears in this record",
+      "name": "credential scan over this record",
+      "passed": true
+    }
+  ],
+  "confirmedBeforeExecution": {
+    "branchA": "B4-style: entrance cutover with a provably write-free new system; failure injected; withdrawal back to the legacy stand-in; zero residue verified",
+    "branchB": "B5-style: entrance cutover with real writes; failure injected; the simple withdrawal refused by the boundary; freeze, reconciliation and recovery through the new system",
+    "notAuthorization": "this rehearsal is not a production cutover, withdrawal or write-freeze approval; the approval matrix in cutover.md stays as it is",
+    "scope": "loopback stand-ins only: the entrance is a stand-in proxy and the old side a stand-in stub; the real legacy service (127.0.0.1:3000), the development stack and the shared MySQL (127.0.0.1:3306) are never contacted",
+    "source": "user authorization in this session (isolated rehearsal only)"
+  },
+  "environment": {
+    "api": "127.0.0.1:8089",
+    "boundary": "loopback only; 127.0.0.1:3000, the development stack (127.0.0.1:33306/:8081/:5174) and 127.0.0.1:3306 are never contacted",
+    "engine": "29.2.1",
+    "entrance": "127.0.0.1:8092 (stand-in proxy: legacy -> new switch rehearsed as one control call)",
+    "legacy": "127.0.0.1:9198 (stand-in stub, never the real service)",
+    "mysql": "127.0.0.1:33312 -> 3306 (apphub-p704-mysql)",
+    "stateDirectory": ".local/p704-cutover"
+  },
+  "id": "P7-04",
+  "recordedAtUtc": "2026-09-17T03:54:35Z",
+  "references": {
+    "cutoverChecklist": {
+      "path": "docs/cutover.md",
+      "sha256": "d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a"
+    },
+    "reproduce": "env JAVA_HOME=$PWD/.tools/java21 PATH=$PWD/.tools/java21/bin:$PATH python3 tools/cutover-abort-drill.py run (isolated loopback only; run 'down' afterwards)",
+    "steps": [
+      "scenario-a.json",
+      "scenario-b.json",
+      "seed.json",
+      "up.json"
+    ],
+    "trialObservation": {
+      "path": "docs/evidence/P7/trial-observation.json",
+      "sha256": "a48b6aa234b7638e8b99ad9a658468bd0edd44c61dbd136eced0ce0256ff0a55"
+    }
+  },
+  "scenarioA": {
+    "afterReads": {
+      "atUtc": "2026-09-17T00:12:01Z",
+      "business": {
+        "app_users": {
+          "rows": 2,
+          "versionSum": 0
+        },
+        "cleanup_plan_items": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "cleanup_plans": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_version_secret_refs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployment_targets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployments": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "execution_jobs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_imports": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_project_mappings": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_records": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "portal_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_member_capabilities": {
+          "rows": 3,
+          "versionSum": 0
+        },
+        "project_members": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_roots": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_scripts": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "project_secrets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "projects": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "releases": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "script_versions": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "secret_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "service_instances": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 0,
+          "versionSum": 0
+        }
+      },
+      "diagnostic": {
+        "SPRING_SESSION": {
+          "rows": 4,
+          "versionSum": 1789603921825
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 7,
+          "versionSum": 0
+        },
+        "audit_events": {
+          "rows": 7,
+          "versionSum": 7
+        },
+        "runner_instances": {
+          "rows": 1,
+          "versionSum": 1789603920176228
+        }
+      }
+    },
+    "baseline": {
+      "atUtc": "2026-09-17T00:12:01Z",
+      "business": {
+        "app_users": {
+          "rows": 2,
+          "versionSum": 0
+        },
+        "cleanup_plan_items": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "cleanup_plans": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_version_secret_refs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployment_targets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployments": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "execution_jobs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_imports": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_project_mappings": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_records": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "portal_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_member_capabilities": {
+          "rows": 3,
+          "versionSum": 0
+        },
+        "project_members": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_roots": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_scripts": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "project_secrets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "projects": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "releases": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "script_versions": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "secret_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "service_instances": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 0,
+          "versionSum": 0
+        }
+      },
+      "diagnostic": {
+        "SPRING_SESSION": {
+          "rows": 3,
+          "versionSum": 1789603921635
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 6,
+          "versionSum": 0
+        },
+        "audit_events": {
+          "rows": 7,
+          "versionSum": 7
+        },
+        "runner_instances": {
+          "rows": 1,
+          "versionSum": 1789603920176228
+        }
+      }
+    },
+    "branch": "B4-style withdrawal: cutover while the new system provably held zero new writes; failure injected; entrance withdrawn to the legacy stand-in; zero residue in the new system",
+    "cutover": {
+      "atUtc": "2026-09-17T00:12:01Z",
+      "entrance": {
+        "atUtc": "2026-09-17T00:12:01Z",
+        "from": "legacy",
+        "reason": "scenario A cutover (zero-write abort rehearsal)",
+        "to": "new"
+      },
+      "identityProbe": {
+        "body": {
+          "headerName": "X-CSRF-TOKEN",
+          "token": "[redacted]"
+        },
+        "redactedFields": [
+          "token"
+        ],
+        "status": 200,
+        "upstream": "new",
+        "url": "http://127.0.0.1:8092/api/v1/auth/csrf"
+      }
+    },
+    "entranceStateAtEnd": {
+      "requests": {
+        "legacy": 1,
+        "new": 5
+      },
+      "switches": [
+        {
+          "atUtc": "2026-09-17T00:12:01Z",
+          "from": "legacy",
+          "reason": "scenario A cutover (zero-write abort rehearsal)",
+          "to": "new"
+        },
+        {
+          "atUtc": "2026-09-17T00:12:02Z",
+          "from": "new",
+          "reason": "scenario A withdrawal (zero writes verified)",
+          "to": "legacy"
+        }
+      ],
+      "upstream": "legacy"
+    },
+    "fault": {
+      "action": "apphub-api process stopped (simulated failure)",
+      "atUtc": "2026-09-17T00:12:02Z",
+      "entranceProbe": {
+        "body": {
+          "code": "ENTRANCE_UPSTREAM_UNAVAILABLE",
+          "detail": "<urlopen error [Errno 61] Connection refused>",
+          "upstream": "new"
+        },
+        "redactedFields": [],
+        "status": 502,
+        "upstream": "new",
+        "url": "http://127.0.0.1:8092/api/v1/auth/csrf"
+      },
+      "label": "scenario A simulated failure after a zero-write cutover",
+      "pid": 29160,
+      "pidStateBefore": "alive"
+    },
+    "id": "scenario-a-withdrawal",
+    "legacyMonitorAtEnd": {
+      "getRequests": 1,
+      "startedAtUtc": "2026-09-17T00:12:01Z",
+      "writeAttempts": 1
+    },
+    "monitorSelfTest": {
+      "after": 1,
+      "before": 0,
+      "probeStatus": 423,
+      "works": true
+    },
+    "readTraffic": [
+      {
+        "label": "project list",
+        "method": "GET",
+        "path": "/api/v1/projects?size=50&sort=name&direction=asc",
+        "status": 200,
+        "upstream": "new"
+      },
+      {
+        "label": "project detail",
+        "method": "GET",
+        "path": "/api/v1/projects/1",
+        "status": 200,
+        "upstream": "new"
+      },
+      {
+        "label": "job list",
+        "method": "GET",
+        "path": "/api/v1/jobs?projectId=1&size=5",
+        "status": 200,
+        "upstream": "new"
+      }
+    ],
+    "residue": {
+      "businessEqual": true,
+      "changed": {},
+      "sample": {
+        "atUtc": "2026-09-17T00:12:02Z",
+        "business": {
+          "app_users": {
+            "rows": 2,
+            "versionSum": 0
+          },
+          "cleanup_plan_items": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "cleanup_plans": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "config_version_secret_refs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "config_versions": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "deployment_targets": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "deployments": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "execution_jobs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_imports": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_project_mappings": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_records": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "portal_configs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_configs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_member_capabilities": {
+            "rows": 3,
+            "versionSum": 0
+          },
+          "project_members": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "project_roots": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "project_scripts": {
+            "rows": 1,
+            "versionSum": 1
+          },
+          "project_secrets": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_tags": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "projects": {
+            "rows": 1,
+            "versionSum": 1
+          },
+          "releases": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "script_versions": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "secret_versions": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "service_instances": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "tags": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "user_favorites": {
+            "rows": 0,
+            "versionSum": 0
+          }
+        },
+        "diagnostic": {
+          "SPRING_SESSION": {
+            "rows": 4,
+            "versionSum": 1789603921825
+          },
+          "SPRING_SESSION_ATTRIBUTES": {
+            "rows": 7,
+            "versionSum": 0
+          },
+          "audit_events": {
+            "rows": 7,
+            "versionSum": 7
+          },
+          "runner_instances": {
+            "rows": 1,
+            "versionSum": 1789603920176228
+          }
+        }
+      }
+    },
+    "withdrawal": {
+      "atUtc": "2026-09-17T00:12:02Z",
+      "decision": {
+        "allowed": true,
+        "reason": "no new business writes and no side effects in the new system"
+      },
+      "entrance": {
+        "atUtc": "2026-09-17T00:12:02Z",
+        "from": "new",
+        "reason": "scenario A withdrawal (zero writes verified)",
+        "to": "legacy"
+      },
+      "probe": {
+        "body": {
+          "note": "loopback stand-in for the frozen old system; not the real legacy service",
+          "path": "/",
+          "system": "legacy-stand-in"
+        },
+        "redactedFields": [],
+        "status": 200,
+        "upstream": "legacy",
+        "url": "http://127.0.0.1:8092/"
+      }
+    },
+    "zeroWritesVerified": {
+      "businessEqual": true,
+      "changed": {},
+      "diagnosticDelta": {
+        "SPRING_SESSION": {
+          "rows": 1,
+          "versionSum": 190
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 1,
+          "versionSum": 0
+        }
+      }
+    }
+  },
+  "scenarioB": {
+    "baseline": {
+      "atUtc": "2026-09-17T00:12:06Z",
+      "business": {
+        "app_users": {
+          "rows": 2,
+          "versionSum": 0
+        },
+        "cleanup_plan_items": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "cleanup_plans": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_version_secret_refs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployment_targets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployments": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "execution_jobs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_imports": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_project_mappings": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_records": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "portal_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_member_capabilities": {
+          "rows": 3,
+          "versionSum": 0
+        },
+        "project_members": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_roots": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_scripts": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "project_secrets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "projects": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "releases": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "script_versions": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "secret_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "service_instances": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 0,
+          "versionSum": 0
+        }
+      },
+      "diagnostic": {
+        "SPRING_SESSION": {
+          "rows": 6,
+          "versionSum": 1789603926733
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 9,
+          "versionSum": 0
+        },
+        "audit_events": {
+          "rows": 7,
+          "versionSum": 7
+        },
+        "runner_instances": {
+          "rows": 1,
+          "versionSum": 1789603920176228
+        }
+      }
+    },
+    "beforeFault": {
+      "atUtc": "2026-09-17T00:12:11Z",
+      "business": {
+        "app_users": {
+          "rows": 2,
+          "versionSum": 0
+        },
+        "cleanup_plan_items": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "cleanup_plans": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_version_secret_refs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployment_targets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployments": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "execution_jobs": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "legacy_imports": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_project_mappings": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_records": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "portal_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_member_capabilities": {
+          "rows": 3,
+          "versionSum": 0
+        },
+        "project_members": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_roots": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_scripts": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "project_secrets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "projects": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "releases": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "script_versions": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "secret_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "service_instances": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 1,
+          "versionSum": 0
+        }
+      },
+      "diagnostic": {
+        "SPRING_SESSION": {
+          "rows": 6,
+          "versionSum": 1789603931461
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 10,
+          "versionSum": 0
+        },
+        "audit_events": {
+          "rows": 9,
+          "versionSum": 9
+        },
+        "runner_instances": {
+          "rows": 1,
+          "versionSum": 1789603930184225
+        }
+      }
+    },
+    "branch": "B5-style recovery: real writes through the cutover entrance; failure injected; the simple withdrawal refused by the boundary; freeze, reconciliation and recovery through the new system with every write intact",
+    "counterfactual": {
+      "boundary": "cutover.md B5: 不满足「无写入」即不得撤销入口",
+      "businessDelta": {
+        "execution_jobs": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 1,
+          "versionSum": 0
+        }
+      },
+      "legacyHoldsCopy": false,
+      "legacyWriteAttemptsInWindow": 1,
+      "rowDelta": 4,
+      "statement": "the writes recorded in this scenario exist only in the new system; a simple switch back to the legacy side would have routed users to a system without them, so the boundary refused the withdrawal",
+      "versionDelta": 0,
+      "versionNote": "none of the three writes rewrites a versioned aggregate, so the watermark's version sum stays flat; the row-count movement is the write evidence"
+    },
+    "cutover": {
+      "atUtc": "2026-09-17T00:12:06Z",
+      "entrance": {
+        "atUtc": "2026-09-17T00:12:06Z",
+        "from": "legacy",
+        "reason": "scenario B cutover (writes-present recovery rehearsal)",
+        "to": "new"
+      }
+    },
+    "entranceStateAtEnd": {
+      "requests": {
+        "legacy": 1,
+        "new": 17
+      },
+      "switches": [
+        {
+          "atUtc": "2026-09-17T00:12:01Z",
+          "from": "legacy",
+          "reason": "scenario A cutover (zero-write abort rehearsal)",
+          "to": "new"
+        },
+        {
+          "atUtc": "2026-09-17T00:12:02Z",
+          "from": "new",
+          "reason": "scenario A withdrawal (zero writes verified)",
+          "to": "legacy"
+        },
+        {
+          "atUtc": "2026-09-17T00:12:06Z",
+          "from": "legacy",
+          "reason": "scenario B cutover (writes-present recovery rehearsal)",
+          "to": "new"
+        }
+      ],
+      "upstream": "new"
+    },
+    "fault": {
+      "action": "apphub-api process stopped (simulated failure)",
+      "atUtc": "2026-09-17T00:12:12Z",
+      "entranceProbe": {
+        "body": {
+          "code": "ENTRANCE_UPSTREAM_UNAVAILABLE",
+          "detail": "<urlopen error [Errno 61] Connection refused>",
+          "upstream": "new"
+        },
+        "redactedFields": [],
+        "status": 502,
+        "upstream": "new",
+        "url": "http://127.0.0.1:8092/api/v1/auth/csrf"
+      },
+      "label": "scenario B simulated failure with new writes present",
+      "pid": 29187,
+      "pidStateBefore": "alive"
+    },
+    "freeze": {
+      "marker": {
+        "atUtc": "2026-09-17T00:12:12Z",
+        "note": "the drill's own write stream is the freeze boundary in this rehearsal; the production freeze (closing the old write face) stays an operational action in the window per cutover.md"
+      },
+      "sample": {
+        "atUtc": "2026-09-17T00:12:12Z",
+        "business": {
+          "app_users": {
+            "rows": 2,
+            "versionSum": 0
+          },
+          "cleanup_plan_items": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "cleanup_plans": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "config_version_secret_refs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "config_versions": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "deployment_targets": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "deployments": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "execution_jobs": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "legacy_imports": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_project_mappings": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_records": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "portal_configs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_configs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_member_capabilities": {
+            "rows": 3,
+            "versionSum": 0
+          },
+          "project_members": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "project_roots": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "project_scripts": {
+            "rows": 1,
+            "versionSum": 1
+          },
+          "project_secrets": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_tags": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "projects": {
+            "rows": 1,
+            "versionSum": 1
+          },
+          "releases": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "script_versions": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "secret_versions": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "service_instances": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "tags": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "user_favorites": {
+            "rows": 1,
+            "versionSum": 0
+          }
+        },
+        "diagnostic": {
+          "SPRING_SESSION": {
+            "rows": 6,
+            "versionSum": 1789603931461
+          },
+          "SPRING_SESSION_ATTRIBUTES": {
+            "rows": 10,
+            "versionSum": 0
+          },
+          "audit_events": {
+            "rows": 9,
+            "versionSum": 9
+          },
+          "runner_instances": {
+            "rows": 1,
+            "versionSum": 1789603930184225
+          }
+        }
+      }
+    },
+    "housekeeping": {
+      "action": "controlled apphub-api restart",
+      "atUtc": "2026-09-17T00:12:06Z",
+      "health": {
+        "status": 200,
+        "url": "http://127.0.0.1:8089/api/v1/auth/csrf"
+      },
+      "label": "restore the stack after scenario A's fault (between scenarios, not part of either conclusion)"
+    },
+    "id": "scenario-b-write-recovery",
+    "legacyMonitorAtEnd": {
+      "getRequests": 1,
+      "startedAtUtc": "2026-09-17T00:12:01Z",
+      "writeAttempts": 1
+    },
+    "readBackThroughEntrance": {
+      "isFavorite": true,
+      "tags": [
+        "p704-cutover"
+      ],
+      "upstream": "new"
+    },
+    "reconciliation": {
+      "equalToFreeze": true,
+      "favoriteRowsInDb": 1,
+      "jobInDb": {
+        "errorCode": "",
+        "id": "1",
+        "status": "SUCCEEDED",
+        "traceId": "8882c107-e596-46d4-9f84-f523ef233eb8"
+      },
+      "legacyWriteAttempts": 1,
+      "sample": {
+        "atUtc": "2026-09-17T00:12:12Z",
+        "business": {
+          "app_users": {
+            "rows": 2,
+            "versionSum": 0
+          },
+          "cleanup_plan_items": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "cleanup_plans": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "config_version_secret_refs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "config_versions": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "deployment_targets": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "deployments": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "execution_jobs": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "legacy_imports": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_project_mappings": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_records": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "portal_configs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_configs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_member_capabilities": {
+            "rows": 3,
+            "versionSum": 0
+          },
+          "project_members": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "project_roots": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "project_scripts": {
+            "rows": 1,
+            "versionSum": 1
+          },
+          "project_secrets": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_tags": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "projects": {
+            "rows": 1,
+            "versionSum": 1
+          },
+          "releases": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "script_versions": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "secret_versions": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "service_instances": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "tags": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "user_favorites": {
+            "rows": 1,
+            "versionSum": 0
+          }
+        },
+        "diagnostic": {
+          "SPRING_SESSION": {
+            "rows": 6,
+            "versionSum": 1789603931461
+          },
+          "SPRING_SESSION_ATTRIBUTES": {
+            "rows": 10,
+            "versionSum": 0
+          },
+          "audit_events": {
+            "rows": 9,
+            "versionSum": 9
+          },
+          "runner_instances": {
+            "rows": 1,
+            "versionSum": 1789603930184225
+          }
+        }
+      },
+      "tagsInDb": "p704-cutover"
+    },
+    "recovery": {
+      "equalToFreeze": true,
+      "heartbeatAgeSeconds": 6,
+      "jobLogs": {
+        "bytes": 130,
+        "chunks": 1,
+        "eof": true
+      },
+      "readBack": {
+        "isFavorite": true,
+        "tags": [
+          "p704-cutover"
+        ],
+        "upstream": "new"
+      },
+      "record": {
+        "action": "controlled apphub-api restart",
+        "atUtc": "2026-09-17T00:12:16Z",
+        "health": {
+          "status": 200,
+          "url": "http://127.0.0.1:8089/api/v1/auth/csrf"
+        },
+        "label": "scenario B recovery (controlled restart of the new system)"
+      },
+      "sample": {
+        "atUtc": "2026-09-17T00:12:16Z",
+        "business": {
+          "app_users": {
+            "rows": 2,
+            "versionSum": 0
+          },
+          "cleanup_plan_items": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "cleanup_plans": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "config_version_secret_refs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "config_versions": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "deployment_targets": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "deployments": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "execution_jobs": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "legacy_imports": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_project_mappings": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "legacy_records": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "portal_configs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_configs": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_member_capabilities": {
+            "rows": 3,
+            "versionSum": 0
+          },
+          "project_members": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "project_roots": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "project_scripts": {
+            "rows": 1,
+            "versionSum": 1
+          },
+          "project_secrets": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "project_tags": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "projects": {
+            "rows": 1,
+            "versionSum": 1
+          },
+          "releases": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "script_versions": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "secret_versions": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "service_instances": {
+            "rows": 0,
+            "versionSum": 0
+          },
+          "tags": {
+            "rows": 1,
+            "versionSum": 0
+          },
+          "user_favorites": {
+            "rows": 1,
+            "versionSum": 0
+          }
+        },
+        "diagnostic": {
+          "SPRING_SESSION": {
+            "rows": 8,
+            "versionSum": 1789603936740
+          },
+          "SPRING_SESSION_ATTRIBUTES": {
+            "rows": 12,
+            "versionSum": 0
+          },
+          "audit_events": {
+            "rows": 9,
+            "versionSum": 9
+          },
+          "runner_instances": {
+            "rows": 1,
+            "versionSum": 1789603930184225
+          }
+        }
+      }
+    },
+    "withdrawalAttempt": {
+      "allowed": false,
+      "atUtc": "2026-09-17T00:12:12Z",
+      "changed": {
+        "execution_jobs": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 1,
+          "versionSum": 0
+        }
+      },
+      "entranceProbe": {
+        "body": {
+          "code": "ENTRANCE_UPSTREAM_UNAVAILABLE",
+          "detail": "<urlopen error [Errno 61] Connection refused>",
+          "upstream": "new"
+        },
+        "redactedFields": [],
+        "status": 502,
+        "upstream": "new",
+        "url": "http://127.0.0.1:8092/api/v1/auth/csrf"
+      },
+      "entranceUpstream": "new",
+      "legacyWriteAttempts": 1,
+      "reason": "the new system holds business writes from the cutover window; the boundary rule says the entrance must not be withdrawn once new writes exist - freeze, reconcile and recover through the new system instead (cutover.md B5)"
+    },
+    "writes": [
+      {
+        "etagAfter": "\"1\"",
+        "ifMatch": "\"1\"",
+        "kind": "tags",
+        "method": "PUT",
+        "path": "/api/v1/projects/1/tags",
+        "projectVersionBefore": 1,
+        "request": {
+          "tags": [
+            "p704-cutover"
+          ]
+        },
+        "status": 200,
+        "tagsAfter": [
+          "p704-cutover"
+        ],
+        "tagsBefore": [],
+        "upstream": "new"
+      },
+      {
+        "favoriteAfter": true,
+        "kind": "favorite",
+        "method": "PUT",
+        "path": "/api/v1/projects/1/favorite",
+        "request": {
+          "favorite": true
+        },
+        "status": 200,
+        "upstream": "new"
+      },
+      {
+        "jobId": "1",
+        "jobStatus": "SUCCEEDED",
+        "kind": "command",
+        "logs": {
+          "bytes": 130,
+          "chunks": 1,
+          "eof": true
+        },
+        "method": "POST",
+        "path": "/api/v1/projects/1/commands",
+        "status": 202,
+        "traceId": "8882c107-e596-46d4-9f84-f523ef233eb8",
+        "upstream": "new"
+      }
+    ],
+    "writesAtRisk": {
+      "businessDelta": {
+        "execution_jobs": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 1,
+          "versionSum": 0
+        }
+      },
+      "rowDelta": 4,
+      "versionDelta": 0
+    }
+  },
+  "title": "cutover abort and writes-present recovery rehearsal (both branches, isolated)",
+  "verdict": "pass"
+}

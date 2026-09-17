@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="5" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.execution.JobQueryHttpIntegrationTest" time="9.708" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="theListScopesEveryRowToCurrentMembershipAndKeepsRootScansAdminOnly" classname="dev.apphub.api.execution.JobQueryHttpIntegrationTest" time="1.793" />
+    <testcase name="theDetailReportsStoredObservationsAndConcealsForeignWork" classname="dev.apphub.api.execution.JobQueryHttpIntegrationTest" time="0.852" />
+    <testcase name="invalidQueryParametersAreRefusedInsteadOfBeingCoerced" classname="dev.apphub.api.execution.JobQueryHttpIntegrationTest" time="0.318" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.DeploymentQueryHttpIntegrationTest" time="12.517" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="historyIsNewestFirstWithTheImmutableReleaseEmbedded" classname="dev.apphub.api.project.DeploymentQueryHttpIntegrationTest" time="2.171" />
+    <testcase name="foreignHistoryIsConcealedAndInvalidParametersAreRefused" classname="dev.apphub.api.project.DeploymentQueryHttpIntegrationTest" time="0.637" />
+  </testsuite>
+</testsuites>

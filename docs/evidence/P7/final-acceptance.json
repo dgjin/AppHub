@@ -1,0 +1,2418 @@
+{
+  "acceptanceId": "P7-08",
+  "acceptanceMatrix": {
+    "byStage": {
+      "P0": {
+        "implementation-reviewed": 7,
+        "total": 7
+      },
+      "P1": {
+        "passed-automated": 8,
+        "total": 8
+      },
+      "P2": {
+        "passed-automated": 7,
+        "total": 7
+      },
+      "P3": {
+        "passed-automated": 8,
+        "pending": 1,
+        "total": 9
+      },
+      "P4": {
+        "passed-automated": 8,
+        "total": 8
+      },
+      "P5": {
+        "passed-automated": 7,
+        "total": 7
+      },
+      "P6": {
+        "passed-automated": 9,
+        "total": 9
+      },
+      "P7": {
+        "passed-automated": 8,
+        "total": 8
+      }
+    },
+    "byStatus": {
+      "implementation-reviewed": 7,
+      "passed-automated": 55,
+      "pending": 1
+    },
+    "pendingRows": [
+      "P3-09"
+    ],
+    "rows": [
+      {
+        "id": "P0-01",
+        "promisedPaths": [
+          "E/P0/architecture-baseline.json"
+        ],
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "id": "P0-02",
+        "promisedPaths": [
+          "E/P0/security-data-review.json"
+        ],
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "id": "P0-03",
+        "promisedPaths": [
+          "E/P0/contract-coverage.csv"
+        ],
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "id": "P0-04",
+        "promisedPaths": [
+          "E/P0/adr-state-review.json"
+        ],
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "id": "P0-05",
+        "promisedPaths": [
+          "E/P0/legacy-risk-trace.csv"
+        ],
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "id": "P0-06",
+        "promisedPaths": [
+          "E/P0/environment-readiness.json"
+        ],
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "id": "P0-07",
+        "promisedPaths": [
+          "E/P0/deliverable-coverage.csv"
+        ],
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "id": "P1-01",
+        "promisedPaths": [
+          "E/P1/maven-dependencies.txt"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P1-02",
+        "promisedPaths": [
+          "E/P1/runtime-java21.txt",
+          "E/P1/build-report.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P1-03",
+        "promisedPaths": [
+          "E/P1/isolation-bindings.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P1-04",
+        "promisedPaths": [
+          "E/P1/session-auth-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P1-05",
+        "promisedPaths": [
+          "E/P1/csrf-cookie-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P1-06",
+        "promisedPaths": [
+          "E/P1/authorization-matrix.csv"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P1-07",
+        "promisedPaths": [
+          "E/P1/openapi-validation.txt",
+          "E/P1/contract-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P1-08",
+        "promisedPaths": [
+          "E/P1/api-foundation-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P2-01",
+        "promisedPaths": [
+          "E/P2/schema-entity-coverage.csv"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P2-02",
+        "promisedPaths": [
+          "E/P2/flyway-mysql84-tests.xml",
+          "E/P2/schema-validation.txt"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P2-03",
+        "promisedPaths": [
+          "E/P2/persistence-multiuser-tests.xml",
+          "E/P2/project-authorization-integration.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P2-04",
+        "promisedPaths": [
+          "E/P2/export-inventory.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P2-05",
+        "promisedPaths": [
+          "E/P2/import-dry-run.json",
+          "E/P2/import-idempotency-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P2-06",
+        "promisedPaths": [
+          "E/P2/legacy-provenance-tests.xml",
+          "E/P2/data-loss-register.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P2-07",
+        "promisedPaths": [
+          "E/P2/read-only-reconciliation.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-01",
+        "promisedPaths": [
+          "E/P3/filesystem-boundary-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-02",
+        "promisedPaths": [
+          "E/P3/secret-config-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-03",
+        "promisedPaths": [
+          "E/P3/runner-privilege-tests.json",
+          "E/P3/runner-privilege-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-04",
+        "promisedPaths": [
+          "E/P3/lease-concurrency-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-05",
+        "promisedPaths": [
+          "E/P3/unknown-result-chaos.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-06",
+        "promisedPaths": [
+          "E/P3/process-lifecycle-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-07",
+        "promisedPaths": [
+          "E/P3/log-storage-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-08",
+        "promisedPaths": [
+          "E/P3/cleanup-truth-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P3-09",
+        "promisedPaths": [
+          "E/P3/linux-runner-recovery.json"
+        ],
+        "statusWord": "pending"
+      },
+      {
+        "id": "P4-01",
+        "promisedPaths": [
+          "E/P4/environment-driver-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P4-02",
+        "promisedPaths": [
+          "E/P4/artifact-build-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P4-03",
+        "promisedPaths": [
+          "E/P4/deployment-concurrency-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P4-04",
+        "promisedPaths": [
+          "E/P4/health-truth-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P4-05",
+        "promisedPaths": [
+          "E/P4/switchover-failure-drill.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P4-06",
+        "promisedPaths": [
+          "E/P4/immutable-rollback-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P4-07",
+        "promisedPaths": [
+          "E/P4/deploy-authorization-ssrf-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P4-08",
+        "promisedPaths": [
+          "E/P4/release-retention-recovery.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P5-01",
+        "promisedPaths": [
+          "E/P5/frontend-api-contract-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P5-02",
+        "promisedPaths": [
+          "E/P5/ui-feature-parity.csv",
+          "E/P5/ui-e2e-report.html"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P5-03",
+        "promisedPaths": [
+          "E/P5/env-mask-regression.xml",
+          "E/P5/p503-e2e-walkthrough.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P5-04",
+        "promisedPaths": [
+          "E/P5/draft-polling-regression.xml",
+          "E/P5/p504-e2e-walkthrough.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P5-05",
+        "promisedPaths": [
+          "E/P5/operations-ui-e2e.html",
+          "E/P5/p505-e2e-walkthrough.json",
+          "E/P5/p505-vitest-full.xml",
+          "E/P5/operations-query-api-tests.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P5-06",
+        "promisedPaths": [
+          "E/P5/ai-redaction-quota-tests.xml",
+          "E/P5/p506-e2e-walkthrough.json",
+          "E/P5/p506-vitest-full.xml"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P5-07",
+        "promisedPaths": [
+          "E/P5/ai-no-execution-tests.xml",
+          "E/P5/scope-ui-review.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-01",
+        "promisedPaths": [
+          "E/P6/test-summary.json",
+          "E/P6/requirements-test-map.csv"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-02",
+        "promisedPaths": [
+          "E/P6/ci-run-manifest.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-03",
+        "promisedPaths": [
+          "E/P6/linux-install-upgrade.json",
+          "E/P6/linux-install-upgrade-drill.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-04",
+        "promisedPaths": [
+          "E/P6/monitor-alert-drill.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-05",
+        "promisedPaths": [
+          "E/P6/backup-manifest-redacted.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-06",
+        "promisedPaths": [
+          "E/P6/restore-drill.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-07",
+        "promisedPaths": [
+          "E/P6/nfr-budgets.json",
+          "E/P6/load-results.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-08",
+        "promisedPaths": [
+          "E/P6/security-review.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P6-09",
+        "promisedPaths": [
+          "E/P6/delivery-manifest.json",
+          "E/P6/rebuild-verification.txt"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P7-01",
+        "promisedPaths": [
+          "E/P7/cutover-checklist.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P7-02",
+        "promisedPaths": [
+          "E/P7/trial-observation.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P7-03",
+        "promisedPaths": [
+          "E/P7/final-import-reconciliation.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P7-04",
+        "promisedPaths": [
+          "E/P7/cutover-abort-and-recovery.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P7-05",
+        "promisedPaths": [
+          "E/P7/single-writer-service-inventory.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P7-06",
+        "promisedPaths": [
+          "E/P7/limitations-acknowledgement.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P7-07",
+        "promisedPaths": [
+          "E/P7/scope-consistency-review.json"
+        ],
+        "statusWord": "passed-automated"
+      },
+      {
+        "id": "P7-08",
+        "promisedPaths": [
+          "E/P7/final-acceptance.json",
+          "E/index.json"
+        ],
+        "statusWord": "passed-automated"
+      }
+    ],
+    "total": 63
+  },
+  "boundaries": {
+    "cutoverExecuted": false,
+    "humanFieldsPrefilled": false,
+    "legacyServiceTouched": false,
+    "note": "the audit reads the repository, runs the pinned suites in-process and the static checkers, and writes only this record, the index and its own state under .local/p708-audit",
+    "productionTouched": false,
+    "sharedDatabaseTouched": false
+  },
+  "checkerRuns": [
+    {
+      "command": "python3 -B tools/verify-ci-gates.py workflow --file .github/workflows/ci.yml",
+      "exitCode": 0,
+      "jobs": [
+        "backend",
+        "frontend",
+        "contracts",
+        "e2e",
+        "gate"
+      ],
+      "matchesManifest": true,
+      "name": "ci-workflow",
+      "sha256": "3c07e77ce3dbfdfbd646c3d738a3f1427ee7ea003446a8647bf5491db93a3b00",
+      "workflow": ".github/workflows/ci.yml"
+    },
+    {
+      "command": "python3 -B tools/check-openapi.py docs/contracts/openapi.yaml",
+      "exitCode": 0,
+      "name": "openapi-structure",
+      "operations": 72,
+      "paths": 56,
+      "schemas": 120,
+      "stdoutTail": "PASS structural checks: 72 operations, 56 paths, 120 schemas; stages={'P1': 7, 'P2': 36, 'P3': 21, 'P4': 6, 'P5': 2}\nNot official OpenAPI/JSON Schema validation, controller coverage, or runtime authorization. Run standard lint separately."
+    },
+    {
+      "command": "python3 -B tools/check-deploy-config.py --root . --json .local/p708-audit/checks/deploy-config.json",
+      "exitCode": 0,
+      "name": "deployConfigCheck",
+      "report": {
+        "files": {
+          "deploy/README.md": "adca6a00bf3c8edc7933fa154758d23929cfd66667ec085e5406e2287c57dd35",
+          "deploy/bin/apphub-install.sh": "f3df52a6b87b63e81887aa3412a5bcd9fab7d81d21f8fce66ee56d9e2bdb14b8",
+          "deploy/bin/apphub-lib.sh": "24784e0e7ad009a2b1377d86b082d682c171bad76f3caf32bc754ddb4e3fd8d2",
+          "deploy/bin/apphub-preflight.sh": "addc9860f51844c05961036ee8a140b22269ad10635e8cc3b39ffba2b5e6eef6",
+          "deploy/bin/apphub-provision-db.sh": "52000cf13a150018e9c4eb117650b6c38f981a98fbefd89eeac5c5fa7081e093",
+          "deploy/bin/apphub-upgrade.sh": "aca9fdd71b0b72127c23571ecd9a0f2546f7c0c26c07b946af3b988be8f35d72",
+          "deploy/env/api.env.template": "91a7aa6b0b00169b8c055a111e1ff51a1642509e85a4695b0819a30f3b7a4872",
+          "deploy/env/api.secrets.env.template": "6284eaf9341d50026a585174985a1e805e336c09874f96119d4ab3a804f69069",
+          "deploy/env/migrate.secrets.env.template": "ea5b7861b7dde288e329012435d31bd13d9fb6014e05f635094ce211088b57de",
+          "deploy/env/runner.env.template": "feccaf179d6b5e888b37ae4ebcc3cd94149c3747b1d5f47603bb0fa65e18a63b",
+          "deploy/env/runner.secrets.env.template": "faaa39b587eb8eab1bf7a190932cfe2b677b4dccb86915a92193c3cc4222369a",
+          "deploy/monitoring/alertmanager.yml": "b80dd8b9dbbb3ee3b0a42bfec45e8589110d3fe4573a3353a90ef05b2a9fefc1",
+          "deploy/monitoring/apphub-alerts.yml": "86ee5ce43362050d3cad11b8e11243485c2c3c450e3ba03efb4438c2d801849f",
+          "deploy/monitoring/prometheus.yml": "39832367769f9321006710d8884c8518f05cc0e5668f49ce8747930399def162",
+          "deploy/monitoring/tests/apphub-thresholds.test.yml": "84574e181434df31ca47158fd93192680710186926ccf341f27a5963dae2d0aa",
+          "deploy/nginx/apphub.conf": "9c83ff1fcb3738e05f734c943a93217f46d9f9b358722bffb1f3d259ac1430cb",
+          "deploy/sql/grants.sql.template": "a0782f4ce9983fe4bbb31bfc06e34009b94306c811ae8a4f97ee0533d99d28cd",
+          "deploy/sql/runner-registration.sql.template": "9a2d28fe49cbbb49061fd99665e0d21fed6cb332b674f225e14e54544d930a29",
+          "deploy/systemd/apphub-api.service": "e92315c7c93d416235eaa2c7de2cb31bc9641c8ae232d4bfe40be7bbca108bbd",
+          "deploy/systemd/apphub-runner.service": "07c06a26b3aa4075c816863f8c1cb239efbbf4cabd3d84ad7986242991cb1e9d"
+        },
+        "problems": [],
+        "status": "passed"
+      },
+      "reportProblems": [],
+      "reportSha256": "1dcd975c0d41028f8a9c95980627e54047060ac85bc24f6e29101675e1192379",
+      "reportStatus": "passed",
+      "stdoutTail": "  sha256 9a2d28fe49cbbb49  deploy/sql/runner-registration.sql.template\n  sha256 e92315c7c93d4162  deploy/systemd/apphub-api.service\n  sha256 07c06a26b3aa4075  deploy/systemd/apphub-runner.service"
+    },
+    {
+      "command": "python3 -B tools/check-monitoring-config.py --root . --json .local/p708-audit/checks/monitoring-config.json",
+      "exitCode": 0,
+      "name": "monitoringConfigCheck",
+      "report": {
+        "alerts": [
+          "ApphubBackupMissing",
+          "ApphubBackupStale",
+          "ApphubBackupUnknown",
+          "ApphubDatabaseUnreachable",
+          "ApphubDiskPressure",
+          "ApphubDiskUnknown",
+          "ApphubExpiredLeases",
+          "ApphubFrozenJobs",
+          "ApphubHealthEvidenceStale",
+          "ApphubMetricsMissing",
+          "ApphubNoRunners",
+          "ApphubObservationStale",
+          "ApphubQueuedBacklog",
+          "ApphubQueuedJobAged",
+          "ApphubRunnerHeartbeatStale"
+        ],
+        "files": {
+          "deploy/monitoring/alertmanager.yml": "b80dd8b9dbbb3ee3b0a42bfec45e8589110d3fe4573a3353a90ef05b2a9fefc1",
+          "deploy/monitoring/apphub-alerts.yml": "86ee5ce43362050d3cad11b8e11243485c2c3c450e3ba03efb4438c2d801849f",
+          "deploy/monitoring/prometheus.yml": "39832367769f9321006710d8884c8518f05cc0e5668f49ce8747930399def162",
+          "docs/operations.md": "cc99d710d520d472105601a40824c9ef04af5484e088c94accc8cbeb7f08bee0"
+        },
+        "problems": [],
+        "status": "passed"
+      },
+      "reportProblems": [],
+      "reportSha256": "93f9e7b545eea2ef5216d41ea91ecb714da8df33cf87595d7af8e74d1a6a9ac2",
+      "reportStatus": "passed",
+      "stdoutTail": "  sha256 86ee5ce43362050d  deploy/monitoring/apphub-alerts.yml\n  sha256 39832367769f9321  deploy/monitoring/prometheus.yml\n  sha256 cc99d710d520d472  docs/operations.md"
+    },
+    {
+      "command": "python3 -B tools/check-cutover-plan.py --root . --json .local/p708-audit/checks/cutover-plan.json",
+      "exitCode": 0,
+      "name": "cutoverPlanCheck",
+      "report": {
+        "failureBranches": [
+          {
+            "branch": "B1",
+            "evidence": "本文件门禁表",
+            "immediateAction": "不进入维护窗口，零动作",
+            "owner": "业务负责人与运维负责人",
+            "rollbackBoundary": "无",
+            "trigger": "任一前置门禁未满足"
+          },
+          {
+            "branch": "B2",
+            "evidence": "窗口记录",
+            "immediateAction": "旧系统照常服务；新系统无写入/副作用，无须回退",
+            "owner": "切入口操作人",
+            "rollbackBoundary": "直接停止窗口",
+            "trigger": "切入口前失败（冻结前）"
+          },
+          {
+            "branch": "B3",
+            "evidence": "`E/P7/cutover-abort-and-recovery.json`",
+            "immediateAction": "经批准恢复旧系统写入，或在确认新系统零写入后按 P7-04 撤回",
+            "owner": "运维负责人",
+            "rollbackBoundary": "新系统不得残留写入",
+            "trigger": "冻结后、切入口前失败"
+          },
+          {
+            "branch": "B4",
+            "evidence": "同上",
+            "immediateAction": "撤入口回旧系统（须批准）；核对新系统零写入/零副作用",
+            "owner": "回退决策人",
+            "rollbackBoundary": "简单撤回（P7-04 撤回分支）",
+            "trigger": "切入口后、新系统无新写入且故障"
+          },
+          {
+            "branch": "B5",
+            "evidence": "同上",
+            "immediateAction": "冻结写入 → 对账 → 以新系统恢复/审核回迁；不能简单切回 Express",
+            "owner": "回退决策人",
+            "rollbackBoundary": "不满足「无写入」即不得撤销入口",
+            "trigger": "切入口后新系统已有新写入"
+          },
+          {
+            "branch": "B6",
+            "evidence": "`E/P7/single-writer-service-inventory.json`",
+            "immediateAction": "不视为切换授权；按运维自身流程处置；旧无鉴权入口须经批准隔离写访问",
+            "owner": "运维负责人",
+            "rollbackBoundary": "不擅自停/启用户服务",
+            "trigger": "旧服务意外中断（非我方操作）"
+          }
+        ],
+        "gates": [
+          {
+            "evidence": "`E/P6/linux-install-upgrade-drill.json`（隔离演练）与 `E/P6/linux-install-upgrade.json`（Linux 实机部分，保留）",
+            "id": "G1",
+            "requirement": "目标环境已确认为本机 macOS 就地替换（用户自有单机；不经 Linux 生产主机），P6-03 的 systemd/nginx/TLS/OS 最小权限演练不适用于该目标、保留为未来生产化选项；窗口前在本机目标环境完成一次全流程彩排",
+            "status": "部分完成（目标环境决策已登记 2026-09-17；本机目标环境窗口前彩排待执行）"
+          },
+          {
+            "evidence": "`E/P7/trial-observation.json`",
+            "id": "G2",
+            "requirement": "P7-02 全流程隔离演练与获准范围多用户试运行；观察窗与退出标准在执行前确认",
+            "status": "已完成（2026-09-17 隔离演练 + 获准范围试运行 22/22 通过；30 分钟观察窗在三个参数经用户确认后执行）"
+          },
+          {
+            "evidence": "`E/P2/legacy-export/legacy-export-manifest.json`",
+            "id": "G3",
+            "requirement": "P2-04 获用户明确授权后对旧服务执行一次只读导出（工具 `tools/legacy-export.ts`），仅允许清单内 GET、不重启/不停服/不触写面",
+            "status": "已完成（2026-09-17 执行：2 端点 200、34 条部署记录、6 项 gaps 显式记录；`E/P2/export-inventory.json` 已登记 realExport）"
+          },
+          {
+            "evidence": "导入预览记录（ADMIN 提供映射）",
+            "id": "G4",
+            "requirement": "P2-05/P2-06 导入器 dry-run 通过；路径/归属映射/枚举逐项人工确认",
+            "status": "部分完成（导入器已实现；真实包未跑）"
+          },
+          {
+            "evidence": "`E/P6/backup-manifest-redacted.json`、`E/P6/restore-drill.json`",
+            "id": "G5",
+            "requirement": "备份新鲜（≤ RPO 24h）、verify 通过、恢复流程在隔离栈已实测",
+            "status": "部分完成（隔离栈已实测；生产备份与 escrow 待建立）"
+          },
+          {
+            "evidence": "`E/P6/monitor-alert-drill.json`、`docs/operations.md`",
+            "id": "G6",
+            "requirement": "生产 Prometheus/Alertmanager 接入并可送达；runbook 就位",
+            "status": "部分完成（物料与演练完成；生产接入 pending）"
+          },
+          {
+            "evidence": "`E/P6/security-review.json`",
+            "id": "G7",
+            "requirement": "阻断级风险全部处置且无未确认例外",
+            "status": "已完成（2026-09-16 时点）"
+          },
+          {
+            "evidence": "`E/P7/cutover-abort-and-recovery.json`",
+            "id": "G8",
+            "requirement": "P7-04 撤回与写入后恢复两分支演练完成且结论可复现",
+            "status": "已完成（2026-09-17 回环隔离栈两分支 16/16 通过；复现命令见证据 references.reproduce）"
+          },
+          {
+            "evidence": "`E/P7/single-writer-service-inventory.json`",
+            "id": "G9",
+            "requirement": "P7-05 逐项核验方案（进程归属/健康/活动目标/审计）已验证",
+            "status": "已完成（2026-09-17 隔离演练已验证方案；真实切换后按同一方案产出生产记录）"
+          },
+          {
+            "evidence": "本文件「负责人/审批」",
+            "id": "G10",
+            "requirement": "负责人/审批矩阵全部落位（承担人已登记为「用户」；批准与批准时间须逐项真实登记）",
+            "status": "部分完成（承担人已登记 2026-09-17；批准与批准时间保持待定）"
+          }
+        ],
+        "owners": [
+          {
+            "approval": "待定",
+            "approvedAt": "待定",
+            "assignee": "用户",
+            "recordedWhere": "本文件与 `E/P7/cutover-checklist.json`",
+            "responsibility": "业务负责人"
+          },
+          {
+            "approval": "待定",
+            "approvedAt": "待定",
+            "assignee": "用户",
+            "recordedWhere": "同上",
+            "responsibility": "运维负责人"
+          },
+          {
+            "approval": "待定",
+            "approvedAt": "待定",
+            "assignee": "用户",
+            "recordedWhere": "同上",
+            "responsibility": "切入口操作人"
+          },
+          {
+            "approval": "待定",
+            "approvedAt": "待定",
+            "assignee": "用户",
+            "recordedWhere": "同上",
+            "responsibility": "观察窗负责人"
+          },
+          {
+            "approval": "待定",
+            "approvedAt": "待定",
+            "assignee": "用户",
+            "recordedWhere": "同上",
+            "responsibility": "回退决策人"
+          }
+        ],
+        "plan": {
+          "path": "docs/cutover.md",
+          "sha256": "d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a"
+        },
+        "problems": [],
+        "sections": [
+          {
+            "name": "前置门禁",
+            "nonEmptyLines": 13
+          },
+          {
+            "name": "负责人/审批",
+            "nonEmptyLines": 13
+          },
+          {
+            "name": "旧存量导出",
+            "nonEmptyLines": 5
+          },
+          {
+            "name": "只读对比",
+            "nonEmptyLines": 5
+          },
+          {
+            "name": "冻结写入",
+            "nonEmptyLines": 5
+          },
+          {
+            "name": "最终差量对账",
+            "nonEmptyLines": 5
+          },
+          {
+            "name": "切入口",
+            "nonEmptyLines": 5
+          },
+          {
+            "name": "观察窗",
+            "nonEmptyLines": 4
+          },
+          {
+            "name": "失败分支",
+            "nonEmptyLines": 9
+          },
+          {
+            "name": "逐项服务接管",
+            "nonEmptyLines": 20
+          }
+        ],
+        "serviceTakeovers": [
+          {
+            "action": "切入口后生效",
+            "legacy": "Express 会话",
+            "newCarrier": "`POST /api/v1/auth/login` 等",
+            "notes": "会话撤销实时生效",
+            "service": "登录/会话",
+            "verification": "登录/登出/超时到期实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "Portal",
+            "newCarrier": "`GET /api/v1/projects` 门户派生",
+            "notes": "",
+            "service": "门户/导航",
+            "verification": "门户卡片与收藏实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "列表与内存统计",
+            "newCarrier": "`GET /api/v1/projects` 分页与统计",
+            "notes": "",
+            "service": "项目列表/统计",
+            "verification": "列表/筛选/统计实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "内存标签",
+            "newCarrier": "`PUT /projects/{id}/tags`、favorite",
+            "notes": "",
+            "service": "标签/收藏",
+            "verification": "If-Match 与冲突实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "任意文件读取",
+            "newCarrier": "`GET /projects/{id}` + 受控文件 API",
+            "notes": "秘密路径恒 403",
+            "service": "项目详情/README",
+            "verification": "README 与 .env 403 实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "自由命令/终端",
+            "newCarrier": "受控脚本 + Runner",
+            "notes": "不提供 PTY",
+            "service": "脚本与执行",
+            "verification": "提交已注册脚本实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "内存日志",
+            "newCarrier": "`GET /jobs/{id}/logs` 游标分块",
+            "notes": "",
+            "service": "任务日志",
+            "verification": "提交任务并追日志"
+          },
+          {
+            "action": "同上",
+            "legacy": "部署记录",
+            "newCarrier": "`POST /deployments` + Runner 探针",
+            "notes": "",
+            "service": "部署/发布",
+            "verification": "真实构建/发布/回滚实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "进程表",
+            "newCarrier": "`GET /projects/{id}/instances`",
+            "notes": "",
+            "service": "服务实例/健康",
+            "verification": "健康探针与过期降级实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "账号角色",
+            "newCarrier": "members API + `ProjectPolicy`",
+            "notes": "",
+            "service": "成员与权限",
+            "verification": "越权负例实测"
+          },
+          {
+            "action": "同上",
+            "legacy": "扫描目录",
+            "newCarrier": "`POST /roots/{id}/scans`",
+            "notes": "",
+            "service": "根目录扫描",
+            "verification": "扫描任务异步实测"
+          },
+          {
+            "action": "说明为本地记录",
+            "legacy": "内存活动",
+            "newCarrier": "浏览器本地记录",
+            "notes": "无服务端端点",
+            "service": "活动历史",
+            "verification": "界面声明核对"
+          },
+          {
+            "action": "说明冻结语义",
+            "legacy": "直接删除",
+            "newCarrier": "清理计划冻结（CLEANUP 未实现）",
+            "notes": "冻结 UNKNOWN，不删文件",
+            "service": "缓存清理",
+            "verification": "界面声明核对"
+          },
+          {
+            "action": "说明不可用",
+            "legacy": "PTY",
+            "newCarrier": "无端点",
+            "notes": "",
+            "service": "终端",
+            "verification": "界面声明核对"
+          },
+          {
+            "action": "说明条件",
+            "legacy": "旧 AI 面",
+            "newCarrier": "`POST /ai/explanations`（未配置上游 503）",
+            "notes": "",
+            "service": "AI 助手",
+            "verification": "端点行为与文案核对"
+          },
+          {
+            "action": "说明不可用",
+            "legacy": "系统信息",
+            "newCarrier": "预览/系统信息端点未实现",
+            "notes": "",
+            "service": "系统资源信息",
+            "verification": "界面声明核对"
+          }
+        ],
+        "status": "passed"
+      },
+      "reportProblems": [],
+      "reportSha256": "e57fc523ecf82d98ee6e3e1676117f2394b454d40473a26b6a4e57904aef8b9d",
+      "reportStatus": "passed",
+      "stdoutTail": "  service takeovers: 16\n  failure branches: 6\n  sha256 d14f0e04373a55a5  docs/cutover.md"
+    },
+    {
+      "command": "python3 -B tools/check-known-limitations.py --root . --json .local/p708-audit/checks/known-limitations.json",
+      "exitCode": 0,
+      "name": "limitationsStatementCheck",
+      "report": {
+        "limitations": [
+          {
+            "area": "受信同机非恶意沙箱",
+            "boundary": "受信脚本、依赖安装和 compose 仍可执行代码；同机低权限进程不是恶意租户沙箱",
+            "id": "L1",
+            "observable": "不得宣称隔离不可信项目或抵御宿主 root；Docker socket 不能默认授予 Runner",
+            "source": "`docs/architecture.md`、`docs/runner-recovery.md`、P6-05"
+          },
+          {
+            "area": "LOCAL_PROCESS/短停机",
+            "boundary": "一期仅实现 LOCAL_PROCESS 制品发布；CONTAINER 调用明确拒绝；切换先停旧后起新",
+            "id": "L2",
+            "observable": "切换期目标应用短暂不可用（演练实测 0<停机<15s）；不承诺蓝绿零停机",
+            "source": "`docs/architecture.md`（ADR-05）、`E/P4/switchover-failure-drill.json`、`E/P4/environment-driver-tests.json`"
+          },
+          {
+            "area": "旧历史不可恢复",
+            "boundary": "旧系统仅存在于内存的历史（未被读取过的活动与日志）不可恢复",
+            "id": "L3",
+            "observable": "缺失如实报告，不通过伪造补齐；导入记录恒为 legacy-unverified 档案",
+            "source": "`docs/migration.md`、`E/P2/data-loss-register.json`"
+          },
+          {
+            "area": "legacy 不可回滚",
+            "boundary": "切换后新系统已有写入时，不能简单切回 Express",
+            "id": "L4",
+            "observable": "冻结写入 → 对账 → 以新系统恢复/审核回迁；不满足「零写入」不得撤销切入口",
+            "source": "`docs/cutover.md`（失败分支 B5）、`E/P7/cutover-checklist.json`"
+          },
+          {
+            "area": "制品不回滚业务 DB",
+            "boundary": "回滚只恢复制品与固定引用；不恢复应用数据，也不恢复数据库 schema",
+            "id": "L5",
+            "observable": "回滚前由人确认旧版本兼容当前 schema 与数据；不提供 down migration",
+            "source": "`docs/deployment.md`、`E/P4/immutable-rollback-tests.json`、P4-06"
+          },
+          {
+            "area": "密钥缺失限制",
+            "boundary": "主密钥丢失使已存秘密版本不可读；被 pin 的密钥版本缺失时发布/回滚 fail closed",
+            "id": "L6",
+            "observable": "秘密明文永不回显/导出；主密钥须与数据库备份分离、受控保管",
+            "source": "`docs/backup-restore.md`、`E/P6/restore-drill.json`、`E/P6/backup-manifest-redacted.json`"
+          }
+        ],
+        "outOfScope": [
+          {
+            "boundary": "不监听代码仓库、不接 webhook、不自动触发发布",
+            "capability": "自动 git 推送部署",
+            "currentCarrier": "发布由人工提交 DEPLOY 任务触发，Runner 执行已登记脚本",
+            "status": "不做"
+          },
+          {
+            "boundary": "无租户实体与租户级配额；账户不跨组织复用",
+            "capability": "多租户",
+            "currentCarrier": "单组织部署；隔离维度仅为项目与成员/能力",
+            "status": "不做"
+          },
+          {
+            "boundary": "无调度、漂移收敛与滚动升级；多 Runner 场景未验证",
+            "capability": "多主机",
+            "currentCarrier": "单主机 LOCAL_PROCESS 发布、单 Runner 心跳注册",
+            "status": "不做"
+          },
+          {
+            "boundary": "无交互式终端与自由 shell；界面如实说明而非伪造",
+            "capability": "PTY",
+            "currentCarrier": "受控脚本执行 + 任务日志流（`GET /jobs/{id}/logs`）",
+            "status": "不做"
+          },
+          {
+            "boundary": "接受切换期短暂停机（见「LOCAL_PROCESS/短停机」）",
+            "capability": "蓝绿零停机",
+            "currentCarrier": "先构建后短停切换 + 健康门 + 失败恢复原制品",
+            "status": "不做"
+          },
+          {
+            "boundary": "受控脚本须评估 daemon 权限，不构成容器制品发布/镜像回滚能力",
+            "capability": "容器制品发布",
+            "currentCarrier": "CONTAINER 仅为扩展枚举，调用明确拒绝（400）；compose 仅作为受控脚本保留",
+            "status": "不做"
+          }
+        ],
+        "problems": [],
+        "sections": [
+          {
+            "name": "限制清单",
+            "nonEmptyLines": 10
+          },
+          {
+            "name": "受信同机非恶意沙箱",
+            "nonEmptyLines": 4
+          },
+          {
+            "name": "LOCAL_PROCESS/短停机",
+            "nonEmptyLines": 4
+          },
+          {
+            "name": "旧历史不可恢复",
+            "nonEmptyLines": 3
+          },
+          {
+            "name": "legacy 不可回滚",
+            "nonEmptyLines": 3
+          },
+          {
+            "name": "制品不回滚业务 DB",
+            "nonEmptyLines": 3
+          },
+          {
+            "name": "密钥缺失限制",
+            "nonEmptyLines": 4
+          },
+          {
+            "name": "OIDC 待企业 IdP",
+            "nonEmptyLines": 3
+          },
+          {
+            "name": "一期外能力",
+            "nonEmptyLines": 11
+          },
+          {
+            "name": "界面级限制索引与复核关系",
+            "nonEmptyLines": 4
+          }
+        ],
+        "status": "passed"
+      },
+      "reportProblems": [],
+      "reportSha256": "4d2cbbaaaf9f197a653bb186593895f77240f9747f351071704605a37139a039",
+      "reportStatus": "passed",
+      "stdoutTail": "  limitations: 6 (L1..L6)\n  out-of-scope capabilities: 6 (all 不做)\n  sha256 9ad0a85cf47d1d46  docs/known-limitations.md"
+    },
+    {
+      "command": "python3 -B tools/check-scope-consistency.py --root . --json .local/p708-audit/checks/scope-consistency.json",
+      "exitCode": 0,
+      "name": "scopeConsistencyCheck",
+      "report": {
+        "constraints": {
+          "apiRefusalContract": true,
+          "backendRefusalImplemented": true,
+          "composeBoundaryKept": true,
+          "cutoverSentenceComplete": true,
+          "evidenceChainPassed": true,
+          "excludedCapabilitiesDeclared": true,
+          "frontendDisclosuresPresent": true,
+          "frontendSourcesClean": true,
+          "httpApiStatementPresent": true,
+          "noOverclaimPhrases": true,
+          "traceabilityComplete": true,
+          "userGuideDisclosed": true
+        },
+        "problems": [],
+        "status": "passed"
+      },
+      "reportProblems": [],
+      "reportSha256": "4cf66b906f82d4410e366ca1bac313e07e3d22777c7fb4188bea03b293bccb11",
+      "reportStatus": "passed",
+      "stdoutTail": "  openapi paths: 56 (no excluded-capability path)\n  backend refusals: 4 driver-touching write surfaces\n  frontend product sources scanned: 32 (0 capability hits)"
+    }
+  ],
+  "checks": [
+    {
+      "name": "repositoryMarkers",
+      "passed": true
+    },
+    {
+      "name": "runtimeDependencies",
+      "passed": true
+    },
+    {
+      "name": "acceptanceMatrixParsed",
+      "passed": true
+    },
+    {
+      "name": "promisedEvidenceResolved",
+      "passed": true
+    },
+    {
+      "name": "stageInventoryCollected",
+      "passed": true
+    },
+    {
+      "name": "indexManifestAgreement",
+      "passed": true
+    },
+    {
+      "name": "documentSnapshotTaken",
+      "passed": true
+    },
+    {
+      "name": "deliveryPackageReverified",
+      "passed": true
+    },
+    {
+      "name": "ciGateUnsoftened",
+      "passed": true
+    },
+    {
+      "name": "openapiStructure",
+      "passed": true
+    },
+    {
+      "name": "migrationsDelivered",
+      "passed": true
+    },
+    {
+      "name": "importerDelivered",
+      "passed": true
+    },
+    {
+      "name": "testEvidencePresent",
+      "passed": true
+    },
+    {
+      "name": "deployConfigCheck",
+      "passed": true
+    },
+    {
+      "name": "monitoringConfigCheck",
+      "passed": true
+    },
+    {
+      "name": "cutoverPlanCheck",
+      "passed": true
+    },
+    {
+      "name": "limitationsStatementCheck",
+      "passed": true
+    },
+    {
+      "name": "scopeConsistencyCheck",
+      "passed": true
+    },
+    {
+      "name": "p7EvidenceChain",
+      "passed": true
+    },
+    {
+      "name": "securityRetest",
+      "passed": true
+    },
+    {
+      "name": "recoveryRetest",
+      "passed": true
+    },
+    {
+      "name": "writeFaceBoundaryRetest",
+      "passed": true
+    },
+    {
+      "name": "humanBoundariesKept",
+      "passed": true
+    }
+  ],
+  "checksPassed": 23,
+  "checksTotal": 23,
+  "deliveryPackage": {
+    "manifest": {
+      "checks": 6,
+      "path": "docs/evidence/P6/delivery-manifest.json",
+      "problems": [],
+      "sha256": "3696a2800f0d19c35cdb9a7e36d1366b4968d3a905f004905750f86f10a04084",
+      "status": "passed"
+    },
+    "rebuildVerification": {
+      "path": "docs/evidence/P6/rebuild-verification.txt",
+      "sha256": "22739c93130fca4b4ee0db18f8640df4281e89a6ace7a9ce509f1a7dc64f5f11",
+      "stepsComplete": true,
+      "verdictLine": "verdict: passed"
+    },
+    "release": {
+      "files": 7,
+      "root": ".local/delivery/release",
+      "sha256sumsVerified": true,
+      "verified": 7,
+      "version": "0.1.0-SNAPSHOT"
+    },
+    "share": {
+      "files": 17,
+      "groups": {
+        "contracts": 3,
+        "importer": 1,
+        "manuals": 8,
+        "migrations": 5
+      },
+      "root": ".local/delivery",
+      "verified": 17
+    },
+    "source": {
+      "bytes": 16677187,
+      "bytesMatch": true,
+      "file": ".local/delivery/source/apphub-0.1.0-SNAPSHOT-src.tar.gz",
+      "fileCount": 610,
+      "fileCountMatch": true,
+      "matches": true,
+      "sha256": "db6d5995ae934a041b5d5458a67730622d1f70f3e381047cf8ea2c681a1f24de"
+    }
+  },
+  "documentSnapshot": {
+    "docs/acceptance.md": "35aedbc07416bbab8bf18ec228ced1d82be4b6cbb0b541182cfaacb902d425be",
+    "docs/architecture.md": "e317f48eee121a0c6e985433c730eb03e3719caa707047b8b8688f9dd78ccf01",
+    "docs/backup-restore.md": "2c906833695f25e742b6c45c97b8e4f0556930d525bf091a9ca9ef68b17d6a51",
+    "docs/contracts/data-model.md": "8c4ee4f5e664af4601dfd98dd16097fc807a82ab7df77577ee645f2cd880b747",
+    "docs/contracts/http-api.md": "952c5d4b886caf4fbd9ab0c3c55d95ad327e7d7e595e5cb7d607a3be729f11ba",
+    "docs/contracts/openapi.yaml": "63548b75d2238a84c0c90fb829fa62df88f9fdb295941e38e69d7fed35d73d88",
+    "docs/cutover.md": "d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a",
+    "docs/deployment.md": "ccfecbf221ee38e87b291f9296b523dfef345569540fd458c69ddb52e66d5982",
+    "docs/known-limitations.md": "9ad0a85cf47d1d464bd546cd7267bd8983b56995c5e14f421bad43b9f823db56",
+    "docs/migration.md": "ce85900719c788e6e85117f07cab2313bab04ca1e929bed0ffc8fa7b635616e5",
+    "docs/operations.md": "cc99d710d520d472105601a40824c9ef04af5484e088c94accc8cbeb7f08bee0",
+    "docs/runner-recovery.md": "8c8ba3372257ebefa588316fc92df9280395d9d0237ca71d1662dcf0184d23a5"
+  },
+  "evidenceChecksums": {
+    "docs/evidence/P0/adr-state-review.json": "46d222ec352fb0e406ce4c30c33f5bd8b121cbf18665d81b6a38720fa7d9006c",
+    "docs/evidence/P0/architecture-baseline.json": "d92b620713313eeae02fe6a920844d8df9ac6511bd152384fffcc47806159a4c",
+    "docs/evidence/P0/contract-coverage.csv": "26d0edfdd6155c598c16140b84d2a861e8782bbc2484fb4428e4a1c3e1572b33",
+    "docs/evidence/P0/deliverable-coverage.csv": "1023596551195e9986c9ae31d585a3d1dbef38ea8303f9fb1842a7db9c025b22",
+    "docs/evidence/P0/environment-readiness.json": "e419a15e22f8ab8a39f217106b0656247ccdbc0f3ad38a03f38cc495ddd057ea",
+    "docs/evidence/P0/legacy-risk-trace.csv": "586ae05a5a263a4d473c7c7f81566f1381dba697560be1fa5e89df0f5c77c20f",
+    "docs/evidence/P0/security-data-review.json": "5b2637c2fce9f1f0d601ddb6c00dcd9da8694ebd39ea6dc4a4c8902ad5c3bf5d",
+    "docs/evidence/P1/api-foundation-tests.json": "921d4b16da209f1b7facb1b93ab75cf311db64acab02352ca6e30406c00b4665",
+    "docs/evidence/P1/api-foundation-tests.xml": "28de045c96b59d49cb2ee72ea7808d0f3b14611efb2c23d265a09a1e01b9ee01",
+    "docs/evidence/P1/authorization-matrix.csv": "147cfc5b7a11117faa200f86ca542ebcdf5a9d4f44577766b4d86c6cbe44ff0a",
+    "docs/evidence/P1/build-report.json": "42a0139a2f71e482ab6924accb6d021b738bdc63e31280139f6653d27ff07c69",
+    "docs/evidence/P1/build-report.xml": "7ea47d6f0a6e42abfc043afacb2e32095f306c0c19a36d41e002a7b528db57a4",
+    "docs/evidence/P1/build-validation.json": "c71984fd3eb9ead08786dd59da3f7d01519a2eec045c29d0184b3e5e89ccaabc",
+    "docs/evidence/P1/contract-tests.json": "ab342566baabdbfb7b0991b58a9c84bbb096dc2a6c0ec13099ce416f6ab342ae",
+    "docs/evidence/P1/contract-tests.xml": "25ac538ed72f459131daeea1d9082b84927a86eac83bbea8ce5297fded94e16e",
+    "docs/evidence/P1/core-runner-macos-tests.json": "4ed68c791e787c0bc04f67630d741f7afe87d73c3dd65fff8506cbd3ce093a46",
+    "docs/evidence/P1/core-runner-macos-tests.xml": "a18e34f298d371f13f0f2e4e329ddc932bf2ab51746349c31dce2d88c9ea5de1",
+    "docs/evidence/P1/csrf-cookie-tests.json": "fb256bfbd736e50137ac4c2873e262fd22f744add7037de5d4702118e390738f",
+    "docs/evidence/P1/csrf-cookie-tests.xml": "73fddf969692c6572b68a5bed44a1c2188018ae9ee887a9ff392e1cc672b2456",
+    "docs/evidence/P1/foundation-manifest.json": "028af07a4a794c2b3a1a5f30152867bc7a0e8135a8a9961897c8e7e4c9ba7f32",
+    "docs/evidence/P1/isolation-bindings.json": "e4c14ac84b21025fb764529406870fd0063c36586496615601ba3623971b7371",
+    "docs/evidence/P1/linux-full-tests.json": "be7e806ab495e55fb607029f0833add1c8dbe0ad4e3cf7c573208e66f304d985",
+    "docs/evidence/P1/linux-full-tests.xml": "7ea47d6f0a6e42abfc043afacb2e32095f306c0c19a36d41e002a7b528db57a4",
+    "docs/evidence/P1/linux-packaged-runtime.json": "d59d368a97dfbcbe5651d197907ccd69ec8bd6154581785384ccc166999372c1",
+    "docs/evidence/P1/macos-full-tests.json": "929d9ebadbd48c99ab4246f7a852e05e08050edfde8bda0b9ec1f1e8d89f70fc",
+    "docs/evidence/P1/macos-full-tests.xml": "de18eb032a54d0f8d9263dcb25b0533085c69d00699dd02f822c9a8a40c77514",
+    "docs/evidence/P1/macos-packaged-api-http.json": "98c7fa6798bb191d4b4f4a885b5cb4a608dfd9701868bc1554c180d95b973cd1",
+    "docs/evidence/P1/maven-dependencies.txt": "94bfcf6c9bd4335a9a5d746881e29a405f6f83a217a0bd417e5d8df6e492a3ba",
+    "docs/evidence/P1/openapi-validation.txt": "daf0014652083bc1447729f22e9a2328bc9e2beb035d25dc9b8557b30f0bad66",
+    "docs/evidence/P1/runtime-java21.txt": "4441fff3f54bec99f55eba6e85eff30e3477789b1fcdd8fa90251335d87f4081",
+    "docs/evidence/P1/session-auth-tests.json": "0424443e53c8e3553825feda956d3d5f566e98ee398cf999df807fb90ba3b199",
+    "docs/evidence/P1/session-auth-tests.xml": "cedab74308c498eb2b6810de87c6e008a2b1dfa1c6c10228ceffe549831200ff",
+    "docs/evidence/P2/data-loss-register.json": "ec5fd4ea857aa74dcd2c0f4740e15fe48bb26cd461c08ad6f0e106e470717ed6",
+    "docs/evidence/P2/export-inventory.json": "67b4b6d9facb631610962b7faaa3ba3141c9416f043f5258d71f37b4b9a1960d",
+    "docs/evidence/P2/flyway-mysql84-tests.json": "1141a96db81d38334ee67d13a8204a939c472c785e3572269a125984ae8b1862",
+    "docs/evidence/P2/flyway-mysql84-tests.xml": "10a66ca984e9d907191f3bc816c9e013ff8cd1cfb7e332d1e6037faab6eda8be",
+    "docs/evidence/P2/import-dry-run.json": "a19df705592cd12d2fbe3c95fa33473d361c58331254b51c5df3ae29dfae2d41",
+    "docs/evidence/P2/import-idempotency-tests.json": "74f37bb0f4f419c1dab0b72cd45a2830e05e2fce7b91bd99404ce6e29f587b8b",
+    "docs/evidence/P2/import-idempotency-tests.xml": "5767073180c8e4969c80f81cf0a0909e17784304bf23796c55ffdef4641a9b6a",
+    "docs/evidence/P2/legacy-provenance-tests.json": "b8eda249a7087e74dc115c514cb1d70ef9d4e4bb08c7476774ad16b28df62ab4",
+    "docs/evidence/P2/legacy-provenance-tests.xml": "5767073180c8e4969c80f81cf0a0909e17784304bf23796c55ffdef4641a9b6a",
+    "docs/evidence/P2/persistence-multiuser-tests.json": "5f905aa61a2a809000899458f7a8e3d27cb7360c3bd122f135386cf1e5b820b4",
+    "docs/evidence/P2/persistence-multiuser-tests.xml": "8e4f23397fde7909872f947c1a89812b1028d4272cda3329132318c1f549080f",
+    "docs/evidence/P2/project-authorization-integration.json": "ee510b0abf893d751cb1bd9d4514f8d95fa0c906c2593c572153b008508f2421",
+    "docs/evidence/P2/project-authorization-integration.xml": "20611efb7829602fa13324ebc16e1097a651bb67a7bfd8f6f18cde60cc6ad4ef",
+    "docs/evidence/P2/read-only-reconciliation.json": "54664342d60f64ce53aadf08ee2de94e72dbebc49a61951573f7b90a27155554",
+    "docs/evidence/P2/schema-entity-coverage.csv": "7759e0fb76d59e90e8eae0d890b9ad782ca13909835072718033d28a8fa77b44",
+    "docs/evidence/P2/schema-validation.txt": "c2c2d3a60a9730f5175eaa7f6542694e0d89576cbfe14e491ec913ec14a4de70",
+    "docs/evidence/P3/cleanup-truth-tests.json": "fadf36487822e67470f03e63671ccb678cb226ee8cb549659ad5b2d8302555da",
+    "docs/evidence/P3/cleanup-truth-tests.xml": "87b8eb1a2c3ed3554806630b10b477bf84194340ef59877cfa21b4b4fdcf80d7",
+    "docs/evidence/P3/filesystem-boundary-tests.json": "ddd3f10fa478fcd65a82c1a17121f0aad927efd1505945a5cd4eef338c07d5f8",
+    "docs/evidence/P3/filesystem-boundary-tests.xml": "40d2d51f4a1e8505ff849074d0af1d155960582446704eb3cd8a44a31ceacdbd",
+    "docs/evidence/P3/job-submission-tests.json": "74bce8cdc8efced493e7c68cd12f538bc217a0b9cd6c9074557748520c248b97",
+    "docs/evidence/P3/job-submission-tests.xml": "efe9f618bc0957c103cc50ba6eb365535e3e8f7590b2f5633ff10bf071144951",
+    "docs/evidence/P3/lease-concurrency-tests.json": "5fa8f7d3ded36750296a31b90c15c9da587986c3be66f744210e9555d29c0592",
+    "docs/evidence/P3/lease-concurrency-tests.xml": "4bf0c7064bbd5b8db234f22204a05bec865ac91df88a11ed4b09618412777d2a",
+    "docs/evidence/P3/log-storage-tests.json": "3d5a26bd1920b38e4e4dca30262aba4130e71bc4d683301fcfb1ea670cf33fc7",
+    "docs/evidence/P3/log-storage-tests.xml": "2575ceb4d6d3028e3c4a15413b58a7f92bb415a0d49fa4547dce03efd1106934",
+    "docs/evidence/P3/process-lifecycle-tests.json": "c2269f0bf6526a660a2c0cc03465dfc841ba893dbd2a96080cc6bfd3fe8e867f",
+    "docs/evidence/P3/process-lifecycle-tests.xml": "d96f3ef950b3d0cc0ba1ba7a381735321c13b022f7cb4835b7720466585a5d79",
+    "docs/evidence/P3/runner-privilege-tests.json": "6a3c7a9fe38e9c8521b8fc23d51a1f4e28c2eef095a4fcd03102cfe447479b07",
+    "docs/evidence/P3/runner-privilege-tests.xml": "75e15c8d8f459fb89196a5bcad49c4c0cdd6e5b2ea465f3a63464421af56e048",
+    "docs/evidence/P3/secret-config-tests.json": "c60d3cd093a1a3384ea652c95b18ba69e080147328d41b8f96d42c0d4ffe5def",
+    "docs/evidence/P3/secret-config-tests.xml": "020e90bcff8c5cc50fadcbb821d3effad88ca86576af6b650f4adbe6adb3de13",
+    "docs/evidence/P3/unknown-result-chaos.json": "713191d2bfc6572da1f3ac5a4727e1ed3ad3d38be528aaeaf55a5483a504fde3",
+    "docs/evidence/P3/unknown-result-tests.json": "fcf5cd6a8453b81471b4af2b8939264205b1b6b10823fdaa83d47e614f001e78",
+    "docs/evidence/P3/unknown-result-tests.xml": "d8a3b1f85c0dcd667d16427953ccef2febefe8d9eda8de2df8c5cac5c7b01ef1",
+    "docs/evidence/P4/artifact-build-tests.json": "7b5ed3ce56ab182096dcee4b752b97eecc14b7567b8d9f74791e76c2ea8b52db",
+    "docs/evidence/P4/artifact-build-tests.xml": "8f7e74c2a75d30bf55b198c7cdd93b1ec68e5611909f5d34475d221f3556d74b",
+    "docs/evidence/P4/deploy-authorization-ssrf-tests.json": "383753050785a38e9e84f816630c46269e26ae9f7d6132b5d5fc8e9bfe5b48e8",
+    "docs/evidence/P4/deploy-authorization-ssrf-tests.xml": "e5ecce9de3889b177c86aa9482e6e72d0e604cef0fe14c33bc3be26dce405048",
+    "docs/evidence/P4/deployment-concurrency-tests.json": "ea8e9ca9ab758055a568a7daece38bab2082b50383f6066a88194d20f2fcd9a7",
+    "docs/evidence/P4/deployment-concurrency-tests.xml": "2457a042c1d09222fca92a72b4d11a05a1c4ef10c135cb111777de9905816523",
+    "docs/evidence/P4/environment-driver-tests.json": "c94b45b2d5b699c63c77edca120d339908426cb9a4bee930e59488c6f2700c46",
+    "docs/evidence/P4/environment-driver-tests.xml": "37e989d9dea2d66e733601f28655599487a241c57fd16be7d687f90f472c4681",
+    "docs/evidence/P4/health-truth-tests.json": "881cf3f027b7167d08ca21ce3db554e3a71779d6a3f290a9c1156fcf268c9687",
+    "docs/evidence/P4/health-truth-tests.xml": "31d837e40b49368afec97c1908e5abeac3ddf0138df0308848c14d0b4f37f41f",
+    "docs/evidence/P4/immutable-rollback-tests.json": "c79ce506f9ad2ade19047b7ebafb81e0e1ac141519e1406e7e5a64033b9fc895",
+    "docs/evidence/P4/immutable-rollback-tests.xml": "c4d190cfac554a501c47fa3b04c94619858eb3737f323ec14589830938e6dd30",
+    "docs/evidence/P4/macos-full-tests.json": "2788c47c97fb1c7790f4d7626b41d32a35e44a7ba4ad2422facef3df6028ee9e",
+    "docs/evidence/P4/macos-full-tests.xml": "dce96e24791feaa7809a1eb0ba3768020e77d69da11d6f91afc345345a58d564",
+    "docs/evidence/P4/release-retention-recovery-tests.json": "134ba45eb93aea8764ebd48d36105f577cfd9a793457a0e4425e94876baacbd0",
+    "docs/evidence/P4/release-retention-recovery-tests.xml": "1618ac2ca209f397cf988e839b370753691e8e92d11a049456a2b7a4cdf7dcad",
+    "docs/evidence/P4/release-retention-recovery.json": "383876e6dad9734d9a69a9d4e15f52ea1850cdfdadd7030bedd0e79c9f16148b",
+    "docs/evidence/P4/switchover-failure-drill.json": "cad89afb749f66e595249f96640ff22dc3c9e136782d8d318684008d0e214f67",
+    "docs/evidence/P4/switchover-failure-drill.xml": "0bfce34b4ed2a71d857023ea8fea9bf2247b52cc86d13de26fe589b3d0ecdeab",
+    "docs/evidence/P5/ai-no-execution-tests.json": "1e11240d6c2afb7c5da7df505c350822ea7e897ec730f8d39528a80b5c1fe283",
+    "docs/evidence/P5/ai-no-execution-tests.xml": "b44cd274d436993eb05e686f290938fcefd588d84b82c42be3ea064016b0d73e",
+    "docs/evidence/P5/ai-redaction-quota-tests.json": "e59dfb257bd2fee17cc0f8c15c0fc5cc281f78cea077d9eead7710b0bc3cd2f7",
+    "docs/evidence/P5/ai-redaction-quota-tests.xml": "9aeb3cfdc1ca2a6c4b2bc3d4748c50a9cca7e0957339dc60edfe2037bce74e48",
+    "docs/evidence/P5/draft-polling-regression.json": "6c9fb0db2ce2d726b290cfd2b391dd943c756652f00bdd6c7ca29ee9c67bcc2e",
+    "docs/evidence/P5/draft-polling-regression.xml": "deffb221b4732545b6a381a0dbd402b0fec77443584db8f84ea20f9c7f170ab6",
+    "docs/evidence/P5/env-mask-regression.json": "57e31f7f398d6786aa2161c589b0f73485179918b0d1e4c1cfe63c02f24be678",
+    "docs/evidence/P5/env-mask-regression.xml": "85ed55f22767a810565a20038fddc32b35b24b2e2c1a6f11f6a97423dfad727d",
+    "docs/evidence/P5/frontend-api-contract-tests.json": "4e26928ad703d2b03b7b4af45432d8021a0be80a31b7874adb4050ab57aeb4bc",
+    "docs/evidence/P5/frontend-api-contract-tests.xml": "6600aa7986adca5d486803331c74aa474edbb4aa6c41747a2c2455cdb9f1c9a5",
+    "docs/evidence/P5/frontend-api-contract.json": "a59f407df2dbbd1260abe48d98ca97a023a38ce347e56286d3219ff524bb5710",
+    "docs/evidence/P5/macos-full-tests.json": "ee004068fc5007bc42ecbc40ae4415cecfe46314ff6b155eec3f54dc067ee716",
+    "docs/evidence/P5/macos-full-tests.xml": "6cd2b45b3f21eea2e6eda0dc5ace4fb75e38aef11efab0341045bbdfd9c2beb7",
+    "docs/evidence/P5/operations-query-api-tests.json": "920ae8eac75f69e6e478830f71182d232c47fc1bf3e9d7f2685ea4ecaaabd05f",
+    "docs/evidence/P5/operations-query-api-tests.xml": "8ebc1a1a7c8ddc460748ef90d3d5155c69728d2f3b5682be32c0ab135180926b",
+    "docs/evidence/P5/operations-query-ui-tests.json": "00c090257fff40d31100f3b17b6de463c3db1c19b09626196ebd0cfb1aca6b08",
+    "docs/evidence/P5/operations-query-ui-tests.xml": "8d9bbd01f924b40c7fcd1a30c541496be97477efb795ab871d97119b550365b5",
+    "docs/evidence/P5/operations-ui-e2e.html": "66f38b9ae4506152a21a3cd06ab3aec4604ff9426db0abc3999477ac45ba2977",
+    "docs/evidence/P5/p503-e2e-walkthrough.json": "73371d9f93d4ad2ecc098d3959538e6bf1ce76aa99bd60eed830c70d5522f72d",
+    "docs/evidence/P5/p504-e2e-walkthrough.json": "8fe8b5894c6089f521ccfe303974f499f9cb8ca20e9fc475fcb63da08621a001",
+    "docs/evidence/P5/p505-e2e-walkthrough.json": "8be0ec6da168809e8b3455281d4941978af2a6fc27d770784838643a4aaf0d4e",
+    "docs/evidence/P5/p505-vitest-full.json": "c24afbb82ce6bd6c33f9695639df361e7eb98ad4c3300b0ab1d9245071106a31",
+    "docs/evidence/P5/p505-vitest-full.xml": "f48881a932b617fea9501f6763844959e0cc7330a7b0cfc3f722b0cfb5806494",
+    "docs/evidence/P5/p506-e2e-walkthrough.json": "238a37de93610d9632aa9c03d5f936ac33be675de6b96d3c44c3833f2269ed87",
+    "docs/evidence/P5/p506-vitest-full.json": "f502d3da0e3b87bee3ac2233207b861588213580986a534c5f0163b72b3a61b8",
+    "docs/evidence/P5/p506-vitest-full.xml": "46642d1ed790767fa3fcb211f3379546d030a0eeec3aa54c701976713296a830",
+    "docs/evidence/P5/p507-vitest-full.json": "49a07c4e5b0d6b30253a4dfbea04c0b2e075734846b2deef682aa83c48632b82",
+    "docs/evidence/P5/p507-vitest-full.xml": "a927e2be85958717577bcfedb01287857cc759b0b6719b7a4ba0206a8128e9b5",
+    "docs/evidence/P5/portal-custom-apps-tests.json": "f2574665d96240fb584ed1bd4c71958be27da5f31e341f022899923039c6e485",
+    "docs/evidence/P5/portal-custom-apps-tests.xml": "6d1e52ce83fa5f2aa3c2ef9f1ec767a85d33542f5e1c0a672ebe609ff607571f",
+    "docs/evidence/P5/portal-etag-contract-tests.json": "57c17ae0e710dc6840d2a1193218d8e9a515a02205bc4948686ebfb963a17b61",
+    "docs/evidence/P5/portal-etag-contract-tests.xml": "d323327be2ef4ba081d3f0d8d07b662bfff6d63e7022c316b4e890e91f8b561b",
+    "docs/evidence/P5/portal-frontend-tests.json": "6c50ad8c11399af5318b1dc5bc733b351fca3cdff13af628207c4307ce22cad2",
+    "docs/evidence/P5/portal-frontend-tests.xml": "5537f74dbfad7eb52306c43424641636e204c7902aaff69e0e444878550c5978",
+    "docs/evidence/P5/scope-ui-review.json": "f42e11077fae7b4b389d085b385bad549b3bc7be0bc87cae168a57684c6fac99",
+    "docs/evidence/P5/ui-e2e-report.html": "aaa005944a3352857bdcba828cdd99dd862882f30e11cd9594ab6920ec8f3d39",
+    "docs/evidence/P5/ui-feature-parity.csv": "a7538e5fcbc750d340029becb32d56b9d091d9f77e1983e85833f4121e565b36",
+    "docs/evidence/P5/ui-parity-vitest.json": "010f62358f6ec7c73f28b69cc0e64418f7f7d749d0c3f96d917a1aef95fedbf2",
+    "docs/evidence/P5/ui-parity-vitest.xml": "1c6803796c4917075d0af8f6fb2f4603bdac3093ce435d5234e1d9140e0add20",
+    "docs/evidence/P6/actionlint-ci.txt": "6fa94df49313ad20438db18d341e498fe307091ef32304c7977967d5d6c6a841",
+    "docs/evidence/P6/ai-ollama-e2e.json": "6fbfb1174b5b4574481bc98a343d0f2ba71a4a50228565ea4caefda4c57c2336",
+    "docs/evidence/P6/backup-manifest-redacted.json": "b7c4bdd1de299afbc0aa394a2aba87307b3e2f99262707eb6f13b74cd67d0c68",
+    "docs/evidence/P6/ci-run-manifest.json": "04fb56706c7cd16574ed18fbce42f2ab403746de753780512ad54d8ee97e473f",
+    "docs/evidence/P6/delivery-manifest.json": "3696a2800f0d19c35cdb9a7e36d1366b4968d3a905f004905750f86f10a04084",
+    "docs/evidence/P6/deploy-config-check.json": "e6aac05756a48b6eb692dbe344c3dcc43b6f920b65a4486d3e5bcd35d0705d49",
+    "docs/evidence/P6/failclosed-mysqltest-no-docker.txt": "85c9a1b4f1ae2d6daf0a288833781aafd7b126868e0af2bcb48a199bfed747b6",
+    "docs/evidence/P6/failclosed-preflight-no-docker.txt": "7652e9d0c2b867fa3efa42575b876e4ca485d43eebab6fdf6821045278c263bf",
+    "docs/evidence/P6/failclosed-verify-refusals.txt": "bac5d8a37367c3710702861152f79b7d4ab3c0a195d10a54e830773864349583",
+    "docs/evidence/P6/failclosed-workflow-tamper.txt": "17665c7f48359a357ed73f95d798dfab28bbf33929601862169030f6b7982963",
+    "docs/evidence/P6/linux-install-upgrade-drill.json": "f3e46962c4775447b991ebd5bb8efc00a0288536b8b2455b531b32bcfddeafa1",
+    "docs/evidence/P6/linux-install-upgrade.json": "47fde33070e9c50c414be13f8f62b90fa2e6aaa010d59f8a8ccaa77f87e089d7",
+    "docs/evidence/P6/load-results.json": "e6c6f115fc6b8add380dd09077267c090b60917530275449b2a7c679db77aacb",
+    "docs/evidence/P6/macos-full-tests.json": "21cae359eb6a6d46f36e096cb137f7d728691344e95990435af36d8d3656f328",
+    "docs/evidence/P6/macos-full-tests.xml": "57d4173e100323803a08da5af691167aa64e9997429111ba90543ea49947751b",
+    "docs/evidence/P6/monitor-alert-drill.json": "688f6bdb6dcc8fc33f5613574a07127c0d45b514370e8947e41ddb2e81ea3224",
+    "docs/evidence/P6/nfr-budgets.json": "e0f7fd9c24301358975084be9a9760d3c3cad72313aebe86462cacef64d6a131",
+    "docs/evidence/P6/nfr-limit-tests.json": "a53ce8d60467d80cdedbff806cd39033c2964c9646f87753991af87d39020a16",
+    "docs/evidence/P6/nfr-limit-tests.xml": "4f7d05c225340785570191be44c5f041baa28e643f735e7732ce9d9b2c3387fb",
+    "docs/evidence/P6/rebuild-verification.txt": "22739c93130fca4b4ee0db18f8640df4281e89a6ace7a9ce509f1a7dc64f5f11",
+    "docs/evidence/P6/requirements-test-map.csv": "3a559dfcb94c1a722777e9f6067f95a1c6343ccbaceb3ed035db22c44fa80788",
+    "docs/evidence/P6/restore-drill.json": "718138efe3974cc1198642c66c14ac47a5312a484a883dd67f2af54e8b9ba7f4",
+    "docs/evidence/P6/security-osv-control.json": "6da23614e9513f6fcb2d440fb6d8060f82ca6b7dd526914299b7d2183c749bc8",
+    "docs/evidence/P6/security-retest-frontend.json": "22ce0f6674594c0bf7a6da6ca7c8096410da2b0927251b2ca227fceacf1386ec",
+    "docs/evidence/P6/security-retest-frontend.xml": "8191563305044a38591f3bb1a16745f044342b355862e2dbd639edd35eb67c13",
+    "docs/evidence/P6/security-retest.json": "5883313b8a361d2835f35c4610381d683ca0b6624fcd7893d9f54d7d6b59a26b",
+    "docs/evidence/P6/security-retest.xml": "a9edcab446361ced58ba6a3afa3fbe96295b8f4f537fe3981fa2be5dbbd2f874",
+    "docs/evidence/P6/security-review.json": "9bb111ae15125c1bdf87bdebd5715ee43021fad9275620d0e73a76676ae06d90",
+    "docs/evidence/P6/security-scan.json": "9c5ab25c39a38e4847471c2979caf0246e8c28f6e5c4d035e9b03919df1a600d",
+    "docs/evidence/P6/test-summary.json": "847c03ccb60e3e19099729c4537dab8fdead018c9e9109afebddab1c2821bcfe",
+    "docs/evidence/P7/cutover-abort-and-recovery.json": "c86ae96fbc1926e29b83885b187fe0ba186e33692ca24b1ae446cfbe1f4059f0",
+    "docs/evidence/P7/cutover-checklist.json": "16441286e76d8fbda1382d6830593196f25984aa362d1b414aca285f1e6ba722",
+    "docs/evidence/P7/final-import-reconciliation-drill.json": "a4246cc363dc1bdee524fab678e868f8d0db5194c4898af6cb7cc36cd8e82ad4",
+    "docs/evidence/P7/limitations-acknowledgement.json": "934c35f059aae92ad622988168490d541cdee1ea57c72b4735bb723a4c807b1d",
+    "docs/evidence/P7/scope-consistency-review.json": "72423fffc212bf0461964fb62385fcc498fc4dc1de916478e7f496c9f59765bc",
+    "docs/evidence/P7/single-writer-service-inventory-drill.json": "682ab19ebee46be8beb79254f385fceda2c633be5e4d047c8955f4f6fefab9be",
+    "docs/evidence/P7/trial-observation.json": "a48b6aa234b7638e8b99ad9a658468bd0edd44c61dbd136eced0ce0256ff0a55"
+  },
+  "evidenceChecksumsNote": "the two P7-08 record files are excluded from the manifest: index.json has no self-checksum, and final-acceptance.json is pinned by index.finalAudit.evidenceSha256 instead",
+  "evidenceResolution": {
+    "exact": 79,
+    "items": [
+      {
+        "acceptanceId": "P0-01",
+        "bytes": 6320,
+        "file": "docs/evidence/P0/architecture-baseline.json",
+        "promised": "E/P0/architecture-baseline.json",
+        "resolution": "exact",
+        "sha256": "d92b620713313eeae02fe6a920844d8df9ac6511bd152384fffcc47806159a4c",
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "acceptanceId": "P0-02",
+        "bytes": 3541,
+        "file": "docs/evidence/P0/security-data-review.json",
+        "promised": "E/P0/security-data-review.json",
+        "resolution": "exact",
+        "sha256": "5b2637c2fce9f1f0d601ddb6c00dcd9da8694ebd39ea6dc4a4c8902ad5c3bf5d",
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "acceptanceId": "P0-03",
+        "bytes": 5055,
+        "file": "docs/evidence/P0/contract-coverage.csv",
+        "promised": "E/P0/contract-coverage.csv",
+        "resolution": "exact",
+        "sha256": "26d0edfdd6155c598c16140b84d2a861e8782bbc2484fb4428e4a1c3e1572b33",
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "acceptanceId": "P0-04",
+        "bytes": 3250,
+        "file": "docs/evidence/P0/adr-state-review.json",
+        "promised": "E/P0/adr-state-review.json",
+        "resolution": "exact",
+        "sha256": "46d222ec352fb0e406ce4c30c33f5bd8b121cbf18665d81b6a38720fa7d9006c",
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "acceptanceId": "P0-05",
+        "bytes": 3671,
+        "file": "docs/evidence/P0/legacy-risk-trace.csv",
+        "promised": "E/P0/legacy-risk-trace.csv",
+        "resolution": "exact",
+        "sha256": "586ae05a5a263a4d473c7c7f81566f1381dba697560be1fa5e89df0f5c77c20f",
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "acceptanceId": "P0-06",
+        "bytes": 5702,
+        "file": "docs/evidence/P0/environment-readiness.json",
+        "promised": "E/P0/environment-readiness.json",
+        "resolution": "exact",
+        "sha256": "e419a15e22f8ab8a39f217106b0656247ccdbc0f3ad38a03f38cc495ddd057ea",
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "acceptanceId": "P0-07",
+        "bytes": 7598,
+        "file": "docs/evidence/P0/deliverable-coverage.csv",
+        "promised": "E/P0/deliverable-coverage.csv",
+        "resolution": "exact",
+        "sha256": "1023596551195e9986c9ae31d585a3d1dbef38ea8303f9fb1842a7db9c025b22",
+        "statusWord": "implementation-reviewed"
+      },
+      {
+        "acceptanceId": "P1-01",
+        "bytes": 26249,
+        "file": "docs/evidence/P1/maven-dependencies.txt",
+        "promised": "E/P1/maven-dependencies.txt",
+        "resolution": "exact",
+        "sha256": "94bfcf6c9bd4335a9a5d746881e29a405f6f83a217a0bd417e5d8df6e492a3ba",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-02",
+        "bytes": 332,
+        "file": "docs/evidence/P1/runtime-java21.txt",
+        "promised": "E/P1/runtime-java21.txt",
+        "resolution": "exact",
+        "sha256": "4441fff3f54bec99f55eba6e85eff30e3477789b1fcdd8fa90251335d87f4081",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-02",
+        "bytes": 2689903,
+        "file": "docs/evidence/P1/build-report.xml",
+        "promised": "E/P1/build-report.xml",
+        "resolution": "exact",
+        "sha256": "7ea47d6f0a6e42abfc043afacb2e32095f306c0c19a36d41e002a7b528db57a4",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-03",
+        "bytes": 2870,
+        "file": "docs/evidence/P1/isolation-bindings.json",
+        "promised": "E/P1/isolation-bindings.json",
+        "resolution": "exact",
+        "sha256": "e4c14ac84b21025fb764529406870fd0063c36586496615601ba3623971b7371",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-04",
+        "bytes": 3745,
+        "file": "docs/evidence/P1/session-auth-tests.xml",
+        "promised": "E/P1/session-auth-tests.xml",
+        "resolution": "exact",
+        "sha256": "cedab74308c498eb2b6810de87c6e008a2b1dfa1c6c10228ceffe549831200ff",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-05",
+        "bytes": 3980,
+        "file": "docs/evidence/P1/csrf-cookie-tests.xml",
+        "promised": "E/P1/csrf-cookie-tests.xml",
+        "resolution": "exact",
+        "sha256": "73fddf969692c6572b68a5bed44a1c2188018ae9ee887a9ff392e1cc672b2456",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-06",
+        "bytes": 3478072,
+        "file": "docs/evidence/P1/authorization-matrix.csv",
+        "promised": "E/P1/authorization-matrix.csv",
+        "resolution": "exact",
+        "sha256": "147cfc5b7a11117faa200f86ca542ebcdf5a9d4f44577766b4d86c6cbe44ff0a",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-07",
+        "bytes": 1784,
+        "file": "docs/evidence/P1/openapi-validation.txt",
+        "promised": "E/P1/openapi-validation.txt",
+        "resolution": "exact",
+        "sha256": "daf0014652083bc1447729f22e9a2328bc9e2beb035d25dc9b8557b30f0bad66",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-07",
+        "bytes": 1634,
+        "file": "docs/evidence/P1/contract-tests.xml",
+        "promised": "E/P1/contract-tests.xml",
+        "resolution": "exact",
+        "sha256": "25ac538ed72f459131daeea1d9082b84927a86eac83bbea8ce5297fded94e16e",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P1-08",
+        "bytes": 2689699,
+        "file": "docs/evidence/P1/api-foundation-tests.xml",
+        "promised": "E/P1/api-foundation-tests.xml",
+        "resolution": "exact",
+        "sha256": "28de045c96b59d49cb2ee72ea7808d0f3b14611efb2c23d265a09a1e01b9ee01",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-01",
+        "bytes": 2554,
+        "file": "docs/evidence/P2/schema-entity-coverage.csv",
+        "promised": "E/P2/schema-entity-coverage.csv",
+        "resolution": "exact",
+        "sha256": "7759e0fb76d59e90e8eae0d890b9ad782ca13909835072718033d28a8fa77b44",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-02",
+        "bytes": 5433,
+        "file": "docs/evidence/P2/flyway-mysql84-tests.xml",
+        "promised": "E/P2/flyway-mysql84-tests.xml",
+        "resolution": "exact",
+        "sha256": "10a66ca984e9d907191f3bc816c9e013ff8cd1cfb7e332d1e6037faab6eda8be",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-02",
+        "bytes": 1054,
+        "file": "docs/evidence/P2/schema-validation.txt",
+        "promised": "E/P2/schema-validation.txt",
+        "resolution": "exact",
+        "sha256": "c2c2d3a60a9730f5175eaa7f6542694e0d89576cbfe14e491ec913ec14a4de70",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-03",
+        "bytes": 2789,
+        "file": "docs/evidence/P2/persistence-multiuser-tests.xml",
+        "promised": "E/P2/persistence-multiuser-tests.xml",
+        "resolution": "exact",
+        "sha256": "8e4f23397fde7909872f947c1a89812b1028d4272cda3329132318c1f549080f",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-03",
+        "bytes": 2343,
+        "file": "docs/evidence/P2/project-authorization-integration.xml",
+        "promised": "E/P2/project-authorization-integration.xml",
+        "resolution": "exact",
+        "sha256": "20611efb7829602fa13324ebc16e1097a651bb67a7bfd8f6f18cde60cc6ad4ef",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-04",
+        "bytes": 6569,
+        "file": "docs/evidence/P2/export-inventory.json",
+        "promised": "E/P2/export-inventory.json",
+        "resolution": "exact",
+        "sha256": "67b4b6d9facb631610962b7faaa3ba3141c9416f043f5258d71f37b4b9a1960d",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-05",
+        "bytes": 2430,
+        "file": "docs/evidence/P2/import-dry-run.json",
+        "promised": "E/P2/import-dry-run.json",
+        "resolution": "exact",
+        "sha256": "a19df705592cd12d2fbe3c95fa33473d361c58331254b51c5df3ae29dfae2d41",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-05",
+        "bytes": 1035,
+        "file": "docs/evidence/P2/import-idempotency-tests.xml",
+        "promised": "E/P2/import-idempotency-tests.xml",
+        "resolution": "exact",
+        "sha256": "5767073180c8e4969c80f81cf0a0909e17784304bf23796c55ffdef4641a9b6a",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-06",
+        "bytes": 1035,
+        "file": "docs/evidence/P2/legacy-provenance-tests.xml",
+        "promised": "E/P2/legacy-provenance-tests.xml",
+        "resolution": "exact",
+        "sha256": "5767073180c8e4969c80f81cf0a0909e17784304bf23796c55ffdef4641a9b6a",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-06",
+        "bytes": 3449,
+        "file": "docs/evidence/P2/data-loss-register.json",
+        "promised": "E/P2/data-loss-register.json",
+        "resolution": "exact",
+        "sha256": "ec5fd4ea857aa74dcd2c0f4740e15fe48bb26cd461c08ad6f0e106e470717ed6",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P2-07",
+        "bytes": 2536,
+        "file": "docs/evidence/P2/read-only-reconciliation.json",
+        "promised": "E/P2/read-only-reconciliation.json",
+        "resolution": "exact",
+        "sha256": "54664342d60f64ce53aadf08ee2de94e72dbebc49a61951573f7b90a27155554",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-01",
+        "bytes": 706,
+        "file": "docs/evidence/P3/filesystem-boundary-tests.xml",
+        "promised": "E/P3/filesystem-boundary-tests.xml",
+        "resolution": "exact",
+        "sha256": "40d2d51f4a1e8505ff849074d0af1d155960582446704eb3cd8a44a31ceacdbd",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-02",
+        "bytes": 1858,
+        "file": "docs/evidence/P3/secret-config-tests.xml",
+        "promised": "E/P3/secret-config-tests.xml",
+        "resolution": "exact",
+        "sha256": "020e90bcff8c5cc50fadcbb821d3effad88ca86576af6b650f4adbe6adb3de13",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-03",
+        "bytes": 1448,
+        "file": "docs/evidence/P3/runner-privilege-tests.json",
+        "promised": "E/P3/runner-privilege-tests.json",
+        "resolution": "exact",
+        "sha256": "6a3c7a9fe38e9c8521b8fc23d51a1f4e28c2eef095a4fcd03102cfe447479b07",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-03",
+        "bytes": 3837,
+        "file": "docs/evidence/P3/runner-privilege-tests.xml",
+        "promised": "E/P3/runner-privilege-tests.xml",
+        "resolution": "exact",
+        "sha256": "75e15c8d8f459fb89196a5bcad49c4c0cdd6e5b2ea465f3a63464421af56e048",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-04",
+        "bytes": 1261,
+        "file": "docs/evidence/P3/lease-concurrency-tests.xml",
+        "promised": "E/P3/lease-concurrency-tests.xml",
+        "resolution": "exact",
+        "sha256": "4bf0c7064bbd5b8db234f22204a05bec865ac91df88a11ed4b09618412777d2a",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-05",
+        "bytes": 2260,
+        "file": "docs/evidence/P3/unknown-result-chaos.json",
+        "promised": "E/P3/unknown-result-chaos.json",
+        "resolution": "exact",
+        "sha256": "713191d2bfc6572da1f3ac5a4727e1ed3ad3d38be528aaeaf55a5483a504fde3",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-06",
+        "bytes": 3292,
+        "file": "docs/evidence/P3/process-lifecycle-tests.xml",
+        "promised": "E/P3/process-lifecycle-tests.xml",
+        "resolution": "exact",
+        "sha256": "d96f3ef950b3d0cc0ba1ba7a381735321c13b022f7cb4835b7720466585a5d79",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-07",
+        "bytes": 567,
+        "file": "docs/evidence/P3/log-storage-tests.xml",
+        "promised": "E/P3/log-storage-tests.xml",
+        "resolution": "exact",
+        "sha256": "2575ceb4d6d3028e3c4a15413b58a7f92bb415a0d49fa4547dce03efd1106934",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-08",
+        "bytes": 574,
+        "file": "docs/evidence/P3/cleanup-truth-tests.xml",
+        "promised": "E/P3/cleanup-truth-tests.xml",
+        "resolution": "exact",
+        "sha256": "87b8eb1a2c3ed3554806630b10b477bf84194340ef59877cfa21b4b4fdcf80d7",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P3-09",
+        "promised": "E/P3/linux-runner-recovery.json",
+        "reason": "the row is still pending; the audit records the absence instead of requiring the file",
+        "resolution": "pending-absent",
+        "statusWord": "pending"
+      },
+      {
+        "acceptanceId": "P4-01",
+        "bytes": 3282,
+        "file": "docs/evidence/P4/environment-driver-tests.xml",
+        "promised": "E/P4/environment-driver-tests.xml",
+        "resolution": "exact",
+        "sha256": "37e989d9dea2d66e733601f28655599487a241c57fd16be7d687f90f472c4681",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P4-02",
+        "bytes": 3115,
+        "file": "docs/evidence/P4/artifact-build-tests.xml",
+        "promised": "E/P4/artifact-build-tests.xml",
+        "resolution": "exact",
+        "sha256": "8f7e74c2a75d30bf55b198c7cdd93b1ec68e5611909f5d34475d221f3556d74b",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P4-03",
+        "bytes": 3869,
+        "file": "docs/evidence/P4/deployment-concurrency-tests.xml",
+        "promised": "E/P4/deployment-concurrency-tests.xml",
+        "resolution": "exact",
+        "sha256": "2457a042c1d09222fca92a72b4d11a05a1c4ef10c135cb111777de9905816523",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P4-04",
+        "bytes": 3836,
+        "file": "docs/evidence/P4/health-truth-tests.xml",
+        "promised": "E/P4/health-truth-tests.xml",
+        "resolution": "exact",
+        "sha256": "31d837e40b49368afec97c1908e5abeac3ddf0138df0308848c14d0b4f37f41f",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P4-05",
+        "bytes": 991,
+        "file": "docs/evidence/P4/switchover-failure-drill.json",
+        "promised": "E/P4/switchover-failure-drill.json",
+        "resolution": "exact",
+        "sha256": "cad89afb749f66e595249f96640ff22dc3c9e136782d8d318684008d0e214f67",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P4-06",
+        "bytes": 3196,
+        "file": "docs/evidence/P4/immutable-rollback-tests.xml",
+        "promised": "E/P4/immutable-rollback-tests.xml",
+        "resolution": "exact",
+        "sha256": "c4d190cfac554a501c47fa3b04c94619858eb3737f323ec14589830938e6dd30",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P4-07",
+        "bytes": 4087,
+        "file": "docs/evidence/P4/deploy-authorization-ssrf-tests.xml",
+        "promised": "E/P4/deploy-authorization-ssrf-tests.xml",
+        "resolution": "exact",
+        "sha256": "e5ecce9de3889b177c86aa9482e6e72d0e604cef0fe14c33bc3be26dce405048",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P4-08",
+        "bytes": 4851,
+        "file": "docs/evidence/P4/release-retention-recovery.json",
+        "promised": "E/P4/release-retention-recovery.json",
+        "resolution": "exact",
+        "sha256": "383876e6dad9734d9a69a9d4e15f52ea1850cdfdadd7030bedd0e79c9f16148b",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-01",
+        "bytes": 9269,
+        "file": "docs/evidence/P5/frontend-api-contract-tests.xml",
+        "promised": "E/P5/frontend-api-contract-tests.xml",
+        "resolution": "exact",
+        "sha256": "6600aa7986adca5d486803331c74aa474edbb4aa6c41747a2c2455cdb9f1c9a5",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-02",
+        "bytes": 8301,
+        "file": "docs/evidence/P5/ui-feature-parity.csv",
+        "promised": "E/P5/ui-feature-parity.csv",
+        "resolution": "exact",
+        "sha256": "a7538e5fcbc750d340029becb32d56b9d091d9f77e1983e85833f4121e565b36",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-02",
+        "bytes": 28737,
+        "file": "docs/evidence/P5/ui-e2e-report.html",
+        "promised": "E/P5/ui-e2e-report.html",
+        "resolution": "exact",
+        "sha256": "aaa005944a3352857bdcba828cdd99dd862882f30e11cd9594ab6920ec8f3d39",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-03",
+        "bytes": 8663,
+        "file": "docs/evidence/P5/env-mask-regression.xml",
+        "promised": "E/P5/env-mask-regression.xml",
+        "resolution": "exact",
+        "sha256": "85ed55f22767a810565a20038fddc32b35b24b2e2c1a6f11f6a97423dfad727d",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-03",
+        "bytes": 7649,
+        "file": "docs/evidence/P5/p503-e2e-walkthrough.json",
+        "promised": "E/P5/p503-e2e-walkthrough.json",
+        "resolution": "exact",
+        "sha256": "73371d9f93d4ad2ecc098d3959538e6bf1ce76aa99bd60eed830c70d5522f72d",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-04",
+        "bytes": 6070,
+        "file": "docs/evidence/P5/draft-polling-regression.xml",
+        "promised": "E/P5/draft-polling-regression.xml",
+        "resolution": "exact",
+        "sha256": "deffb221b4732545b6a381a0dbd402b0fec77443584db8f84ea20f9c7f170ab6",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-04",
+        "bytes": 11078,
+        "file": "docs/evidence/P5/p504-e2e-walkthrough.json",
+        "promised": "E/P5/p504-e2e-walkthrough.json",
+        "resolution": "exact",
+        "sha256": "8fe8b5894c6089f521ccfe303974f499f9cb8ca20e9fc475fcb63da08621a001",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-05",
+        "bytes": 21353,
+        "file": "docs/evidence/P5/operations-ui-e2e.html",
+        "promised": "E/P5/operations-ui-e2e.html",
+        "resolution": "exact",
+        "sha256": "66f38b9ae4506152a21a3cd06ab3aec4604ff9426db0abc3999477ac45ba2977",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-05",
+        "bytes": 21989,
+        "file": "docs/evidence/P5/p505-e2e-walkthrough.json",
+        "promised": "E/P5/p505-e2e-walkthrough.json",
+        "resolution": "exact",
+        "sha256": "8be0ec6da168809e8b3455281d4941978af2a6fc27d770784838643a4aaf0d4e",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-05",
+        "bytes": 25141,
+        "file": "docs/evidence/P5/p505-vitest-full.xml",
+        "promised": "E/P5/p505-vitest-full.xml",
+        "resolution": "exact",
+        "sha256": "f48881a932b617fea9501f6763844959e0cc7330a7b0cfc3f722b0cfb5806494",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-05",
+        "bytes": 1219,
+        "file": "docs/evidence/P5/operations-query-api-tests.xml",
+        "promised": "E/P5/operations-query-api-tests.xml",
+        "resolution": "exact",
+        "sha256": "8ebc1a1a7c8ddc460748ef90d3d5155c69728d2f3b5682be32c0ab135180926b",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-06",
+        "bytes": 10332,
+        "file": "docs/evidence/P5/ai-redaction-quota-tests.xml",
+        "promised": "E/P5/ai-redaction-quota-tests.xml",
+        "resolution": "exact",
+        "sha256": "9aeb3cfdc1ca2a6c4b2bc3d4748c50a9cca7e0957339dc60edfe2037bce74e48",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-06",
+        "bytes": 9045,
+        "file": "docs/evidence/P5/p506-e2e-walkthrough.json",
+        "promised": "E/P5/p506-e2e-walkthrough.json",
+        "resolution": "exact",
+        "sha256": "238a37de93610d9632aa9c03d5f936ac33be675de6b96d3c44c3833f2269ed87",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-06",
+        "bytes": 27771,
+        "file": "docs/evidence/P5/p506-vitest-full.xml",
+        "promised": "E/P5/p506-vitest-full.xml",
+        "resolution": "exact",
+        "sha256": "46642d1ed790767fa3fcb211f3379546d030a0eeec3aa54c701976713296a830",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-07",
+        "bytes": 4250,
+        "file": "docs/evidence/P5/ai-no-execution-tests.xml",
+        "promised": "E/P5/ai-no-execution-tests.xml",
+        "resolution": "exact",
+        "sha256": "b44cd274d436993eb05e686f290938fcefd588d84b82c42be3ea064016b0d73e",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P5-07",
+        "bytes": 19535,
+        "file": "docs/evidence/P5/scope-ui-review.json",
+        "promised": "E/P5/scope-ui-review.json",
+        "resolution": "exact",
+        "sha256": "f42e11077fae7b4b389d085b385bad549b3bc7be0bc87cae168a57684c6fac99",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-01",
+        "bytes": 27360,
+        "file": "docs/evidence/P6/test-summary.json",
+        "promised": "E/P6/test-summary.json",
+        "resolution": "exact",
+        "sha256": "847c03ccb60e3e19099729c4537dab8fdead018c9e9109afebddab1c2821bcfe",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-01",
+        "bytes": 16289,
+        "file": "docs/evidence/P6/requirements-test-map.csv",
+        "promised": "E/P6/requirements-test-map.csv",
+        "resolution": "exact",
+        "sha256": "3a559dfcb94c1a722777e9f6067f95a1c6343ccbaceb3ed035db22c44fa80788",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-02",
+        "bytes": 9261,
+        "file": "docs/evidence/P6/ci-run-manifest.json",
+        "promised": "E/P6/ci-run-manifest.json",
+        "resolution": "exact",
+        "sha256": "04fb56706c7cd16574ed18fbce42f2ab403746de753780512ad54d8ee97e473f",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-03",
+        "bytes": 10028,
+        "file": "docs/evidence/P6/linux-install-upgrade.json",
+        "promised": "E/P6/linux-install-upgrade.json",
+        "resolution": "exact",
+        "sha256": "47fde33070e9c50c414be13f8f62b90fa2e6aaa010d59f8a8ccaa77f87e089d7",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-03",
+        "bytes": 20502,
+        "file": "docs/evidence/P6/linux-install-upgrade-drill.json",
+        "promised": "E/P6/linux-install-upgrade-drill.json",
+        "resolution": "exact",
+        "sha256": "f3e46962c4775447b991ebd5bb8efc00a0288536b8b2455b531b32bcfddeafa1",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-04",
+        "bytes": 31575,
+        "file": "docs/evidence/P6/monitor-alert-drill.json",
+        "promised": "E/P6/monitor-alert-drill.json",
+        "resolution": "exact",
+        "sha256": "688f6bdb6dcc8fc33f5613574a07127c0d45b514370e8947e41ddb2e81ea3224",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-05",
+        "bytes": 11592,
+        "file": "docs/evidence/P6/backup-manifest-redacted.json",
+        "promised": "E/P6/backup-manifest-redacted.json",
+        "resolution": "exact",
+        "sha256": "b7c4bdd1de299afbc0aa394a2aba87307b3e2f99262707eb6f13b74cd67d0c68",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-06",
+        "bytes": 10857,
+        "file": "docs/evidence/P6/restore-drill.json",
+        "promised": "E/P6/restore-drill.json",
+        "resolution": "exact",
+        "sha256": "718138efe3974cc1198642c66c14ac47a5312a484a883dd67f2af54e8b9ba7f4",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-07",
+        "bytes": 7633,
+        "file": "docs/evidence/P6/nfr-budgets.json",
+        "promised": "E/P6/nfr-budgets.json",
+        "resolution": "exact",
+        "sha256": "e0f7fd9c24301358975084be9a9760d3c3cad72313aebe86462cacef64d6a131",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-07",
+        "bytes": 10422,
+        "file": "docs/evidence/P6/load-results.json",
+        "promised": "E/P6/load-results.json",
+        "resolution": "exact",
+        "sha256": "e6c6f115fc6b8add380dd09077267c090b60917530275449b2a7c679db77aacb",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-08",
+        "bytes": 12327,
+        "file": "docs/evidence/P6/security-review.json",
+        "promised": "E/P6/security-review.json",
+        "resolution": "exact",
+        "sha256": "9bb111ae15125c1bdf87bdebd5715ee43021fad9275620d0e73a76676ae06d90",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-09",
+        "bytes": 15930,
+        "file": "docs/evidence/P6/delivery-manifest.json",
+        "promised": "E/P6/delivery-manifest.json",
+        "resolution": "exact",
+        "sha256": "3696a2800f0d19c35cdb9a7e36d1366b4968d3a905f004905750f86f10a04084",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P6-09",
+        "bytes": 5731,
+        "file": "docs/evidence/P6/rebuild-verification.txt",
+        "promised": "E/P6/rebuild-verification.txt",
+        "resolution": "exact",
+        "sha256": "22739c93130fca4b4ee0db18f8640df4281e89a6ace7a9ce509f1a7dc64f5f11",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-01",
+        "bytes": 15896,
+        "file": "docs/evidence/P7/cutover-checklist.json",
+        "promised": "E/P7/cutover-checklist.json",
+        "resolution": "exact",
+        "sha256": "16441286e76d8fbda1382d6830593196f25984aa362d1b414aca285f1e6ba722",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-02",
+        "bytes": 21199,
+        "file": "docs/evidence/P7/trial-observation.json",
+        "promised": "E/P7/trial-observation.json",
+        "resolution": "exact",
+        "sha256": "a48b6aa234b7638e8b99ad9a658468bd0edd44c61dbd136eced0ce0256ff0a55",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-03",
+        "bytes": 31002,
+        "file": "docs/evidence/P7/final-import-reconciliation-drill.json",
+        "promised": "E/P7/final-import-reconciliation.json",
+        "reason": "the maintenance-window freeze/export/idempotent-import path requires the approved window that has not been executed; the isolated rehearsal record with the two exports, the idempotent import and the reconciliation stands in for this audit, and the production record remains to be produced under the promised name",
+        "resolution": "rehearsal-variant",
+        "sha256": "a4246cc363dc1bdee524fab678e868f8d0db5194c4898af6cb7cc36cd8e82ad4",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-04",
+        "bytes": 41333,
+        "file": "docs/evidence/P7/cutover-abort-and-recovery.json",
+        "promised": "E/P7/cutover-abort-and-recovery.json",
+        "resolution": "exact",
+        "sha256": "c86ae96fbc1926e29b83885b187fe0ba186e33692ca24b1ae446cfbe1f4059f0",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-05",
+        "bytes": 29792,
+        "file": "docs/evidence/P7/single-writer-service-inventory-drill.json",
+        "promised": "E/P7/single-writer-service-inventory.json",
+        "reason": "the post-cutover single-writer confirmation requires the real cutover; the loopback rehearsal with the four-dimension inspection and the fail-closed release matrix stands in for this audit",
+        "resolution": "rehearsal-variant",
+        "sha256": "682ab19ebee46be8beb79254f385fceda2c633be5e4d047c8955f4f6fefab9be",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-06",
+        "bytes": 7796,
+        "file": "docs/evidence/P7/limitations-acknowledgement.json",
+        "promised": "E/P7/limitations-acknowledgement.json",
+        "resolution": "exact",
+        "sha256": "934c35f059aae92ad622988168490d541cdee1ea57c72b4735bb723a4c807b1d",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-07",
+        "bytes": 10320,
+        "file": "docs/evidence/P7/scope-consistency-review.json",
+        "promised": "E/P7/scope-consistency-review.json",
+        "resolution": "exact",
+        "sha256": "72423fffc212bf0461964fb62385fcc498fc4dc1de916478e7f496c9f59765bc",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-08",
+        "note": "produced by this audit's evidence step",
+        "promised": "E/P7/final-acceptance.json",
+        "resolution": "self-produced",
+        "statusWord": "passed-automated"
+      },
+      {
+        "acceptanceId": "P7-08",
+        "note": "updated by this audit's index step (the index has no self-checksum)",
+        "promised": "E/index.json",
+        "resolution": "self-produced",
+        "statusWord": "passed-automated"
+      }
+    ],
+    "pending-absent": 1,
+    "rehearsal-variant": 2,
+    "self-produced": 2,
+    "total": 84
+  },
+  "executor": "Qoder automated final delivery audit",
+  "externalAcceptance": null,
+  "humanApproval": null,
+  "humanReview": {
+    "decision": null,
+    "note": "the machine audit records verifiable facts only; the real reviewer and the conclusion are recorded by the human review and are not filled in here (不预填通过)",
+    "recordedAt": null,
+    "reviewer": null
+  },
+  "id": "P7-08",
+  "indexRefresh": "docs/evidence/index.json is refreshed by the index step of this audit and pins this record by finalAudit.evidenceSha256",
+  "notCovered": [
+    "the production cutover itself: the audit re-reads the cutover plan, the checklist and the abort/recovery evidence but does not execute, schedule or authorize the switch",
+    "the P7-03 maintenance-window record: docs/evidence/P7/final-import-reconciliation.json still needs the approved real window; the registered rehearsal variant stands in for this audit and the production record remains to be produced under the promised name",
+    "the P7-05 post-cutover confirmation: docs/evidence/P7/single-writer-service-inventory.json requires the real cutover; the registered rehearsal variant stands in for this audit",
+    "the real reviewer and conclusion: humanReview.reviewer, humanReview.decision, humanApproval and externalAcceptance stay null and are recorded by the human review (不预填通过)",
+    "P2-04 (real legacy export) and P3-09 (Linux runner recovery) remain pending: they need the production legacy service and a real Linux host",
+    "any Linux-host execution: this audit ran on macOS/darwin only"
+  ],
+  "p7EvidenceChain": {
+    "cutoverPlan": {
+      "presentInAbortEvidence": true,
+      "sha256": "d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a"
+    },
+    "files": [
+      {
+        "expected": "passed",
+        "field": "status",
+        "file": "docs/evidence/P7/cutover-checklist.json",
+        "passed": true,
+        "value": "passed"
+      },
+      {
+        "expected": "pass",
+        "field": "verdict",
+        "file": "docs/evidence/P7/trial-observation.json",
+        "passed": true,
+        "value": "pass"
+      },
+      {
+        "expected": "pass",
+        "field": "verdict",
+        "file": "docs/evidence/P7/final-import-reconciliation-drill.json",
+        "passed": true,
+        "value": "pass"
+      },
+      {
+        "expected": "pass",
+        "field": "verdict",
+        "file": "docs/evidence/P7/cutover-abort-and-recovery.json",
+        "passed": true,
+        "value": "pass"
+      },
+      {
+        "expected": "pass",
+        "field": "verdict",
+        "file": "docs/evidence/P7/single-writer-service-inventory-drill.json",
+        "passed": true,
+        "value": "pass"
+      },
+      {
+        "expected": "passed",
+        "field": "status",
+        "file": "docs/evidence/P7/limitations-acknowledgement.json",
+        "passed": true,
+        "value": "passed"
+      },
+      {
+        "expected": "passed",
+        "field": "status",
+        "file": "docs/evidence/P7/scope-consistency-review.json",
+        "passed": true,
+        "value": "passed"
+      }
+    ]
+  },
+  "problems": [],
+  "recordedAtUtc": "2026-09-17T08:55:02Z",
+  "references": [
+    "docs/acceptance.md",
+    "docs/evidence/index.json",
+    "docs/evidence/P6/delivery-manifest.json",
+    "docs/evidence/P6/rebuild-verification.txt"
+  ],
+  "rehearsalVariants": {
+    "E/P7/final-import-reconciliation.json": {
+      "reason": "the maintenance-window freeze/export/idempotent-import path requires the approved window that has not been executed; the isolated rehearsal record with the two exports, the idempotent import and the reconciliation stands in for this audit, and the production record remains to be produced under the promised name",
+      "variant": "docs/evidence/P7/final-import-reconciliation-drill.json"
+    },
+    "E/P7/single-writer-service-inventory.json": {
+      "reason": "the post-cutover single-writer confirmation requires the real cutover; the loopback rehearsal with the four-dimension inspection and the fail-closed release matrix stands in for this audit",
+      "variant": "docs/evidence/P7/single-writer-service-inventory-drill.json"
+    }
+  },
+  "reproduce": {
+    "checkerReports": ".local/p708-audit/checks/",
+    "command": ".tools/contract-venv/bin/python -B tools/final-audit.py run",
+    "note": "re-running overwrites this record and the index; the checksum manifest excludes both record files so one run stays internally stable",
+    "verifyStep": ".local/p708-audit/steps/verify.json"
+  },
+  "retests": {
+    "recovery": [
+      {
+        "durationSeconds": 12.2,
+        "errors": 0,
+        "failures": 0,
+        "passed": true,
+        "skipped": 0,
+        "suite": "tools/test_apphub_backup.py",
+        "tests": 21
+      },
+      {
+        "durationSeconds": 0.04,
+        "errors": 0,
+        "failures": 0,
+        "passed": true,
+        "skipped": 0,
+        "suite": "tools/test_restore_drill.py",
+        "tests": 29
+      }
+    ],
+    "security": [
+      {
+        "durationSeconds": 3.6,
+        "errors": 0,
+        "failures": 0,
+        "passed": true,
+        "skipped": 0,
+        "suite": "tools/test_security_scan.py",
+        "tests": 26
+      }
+    ],
+    "writeFaceBoundary": [
+      {
+        "durationSeconds": 8.58,
+        "errors": 0,
+        "failures": 0,
+        "passed": true,
+        "skipped": 0,
+        "suite": "tools/test_cutover_abort_drill.py",
+        "tests": 39
+      },
+      {
+        "durationSeconds": 13.16,
+        "errors": 0,
+        "failures": 0,
+        "passed": true,
+        "skipped": 0,
+        "suite": "tools/test_single_writer_inventory.py",
+        "tests": 69
+      },
+      {
+        "durationSeconds": 2.57,
+        "errors": 0,
+        "failures": 0,
+        "passed": true,
+        "skipped": 0,
+        "suite": "tools/test_final_import_drill.py",
+        "tests": 30
+      }
+    ]
+  },
+  "runtime": {
+    "python": "3.12.0",
+    "pyyaml": "6.0.3"
+  },
+  "stageInventory": {
+    "excludedRecords": [
+      "docs/evidence/P7/final-acceptance.json",
+      "docs/evidence/index.json"
+    ],
+    "stages": {
+      "P0": {
+        "bytes": 35137,
+        "files": 7,
+        "sha256": "0810ea7d48b43828951c21bb1c7317a2317399f814c84fddd5e18d0af1dc6888"
+      },
+      "P1": {
+        "bytes": 17013090,
+        "files": 25,
+        "sha256": "f473b08f01fd388a774feee92351f5e81fa43707be0d7e8ae33b127008ac390e"
+      },
+      "P2": {
+        "bytes": 35373,
+        "files": 16,
+        "sha256": "6144498d2330df77dc0410dabc7f65398921eae352990b6bb23fa34db20e04ee"
+      },
+      "P3": {
+        "bytes": 25867,
+        "files": 19,
+        "sha256": "3cbd0aec4fd1a21cfe0f5e95cde73d969284dc649ba1a76b5339f1d8d827148e"
+      },
+      "P4": {
+        "bytes": 2782091,
+        "files": 19,
+        "sha256": "2128a11f4cc3e79433f7ed28353c14f6e85fcdb1a73240697fef34aa59f4e266"
+      },
+      "P5": {
+        "bytes": 3045741,
+        "files": 39,
+        "sha256": "921889d75348ae056350a1ff6a98892cb37fa4c8ab829a91e4ff17ff9dc2cff7"
+      },
+      "P6": {
+        "bytes": 2999470,
+        "files": 30,
+        "sha256": "78107f1b24c5c639a9244156984b5548464b96dd165e26b94ca90bfda0e0f3ac"
+      },
+      "P7": {
+        "bytes": 157338,
+        "files": 7,
+        "sha256": "3aabb9e71c472333860598e3db9303ee65b1a60ef0fce6dafc1bd0007dd56b7c"
+      }
+    },
+    "totals": {
+      "bytes": 26094107,
+      "files": 162
+    }
+  },
+  "title": "Final delivery audit: the P0-P7 acceptance evidence chain, the source/package digests and the key safety/recovery retests",
+  "verdict": "pass"
+}

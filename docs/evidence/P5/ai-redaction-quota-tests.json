@@ -1,0 +1,41 @@
+{
+  "recordedAt": "2026-09-15T12:30:11.838177+00:00",
+  "environment": "macOS arm64 / Zulu 21.0.12.1 / MySQL 8.4 Testcontainers / vitest 3.2.7 (jsdom 26.1.0)",
+  "selectedSuites": [
+    "dev.apphub.api.ai.AiExplanationHttpIntegrationTest",
+    "dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest",
+    "dev.apphub.api.ai.AiQuotaLimiterTest",
+    "dev.apphub.api.ai.AiUpstreamClientTest",
+    "src/components/ai-assistant.test.tsx",
+    "src/api/endpoints.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "TEST-p506-vitest-full.xml",
+      "sha256": "46642d1ed790767fa3fcb211f3379546d030a0eeec3aa54c701976713296a830"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiExplanationHttpIntegrationTest.xml",
+      "sha256": "d89134fa98965060fbbded24aee273e978d2fd5d603aa3bba986c5fd0e584637"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest.xml",
+      "sha256": "3cf39eab9ab9ecf030145aa6bf816d9bdea329b26a17b1aef3fba53227ff77e5"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiQuotaLimiterTest.xml",
+      "sha256": "f7a60b329764b4da267b6b85ce3690b6f19cb97fd43f466561fa83b0e69387a6"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiUpstreamClientTest.xml",
+      "sha256": "ffef2c4f4712245574f7f54fc568accbb4150bea519b80e6951eb2a07c5e0987"
+    }
+  ],
+  "totals": {
+    "tests": 59,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

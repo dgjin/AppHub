@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="12" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="11.508" tests="7" errors="0" skipped="0" failures="0">
+    <testcase name="listingIsScopedToCurrentMembershipIncludingFiltersAndTotals" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="1.524" />
+    <testcase name="unauthorizedProjectsAreConcealedAsNotFound" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.371" />
+    <testcase name="roleSeparatesReadingFromEditingAndStalePreconditionsAreRejected" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.681" />
+    <testcase name="favoritesArePrivateToTheCallingUserAndIdempotent" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.596" />
+    <testcase name="portalEntriesFollowCurrentAuthorizationAndRejectCredentialLinks" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.731" />
+    <testcase name="revocationEndsAccessOnTheNextRequestWithoutWaitingForExpiry" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.524" />
+    <testcase name="archivalRequiresAdminPreconditionsAndPreservesHistory" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.649" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.ProjectRootsHttpIntegrationTest" time="8.839" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="anonymousAndOrdinaryUsersCannotReachTheRootRegistry" classname="dev.apphub.api.project.ProjectRootsHttpIntegrationTest" time="0.799" />
+    <testcase name="writesRequireAValidCsrfToken" classname="dev.apphub.api.project.ProjectRootsHttpIntegrationTest" time="0.255" />
+    <testcase name="onlyApprovedNonOverlappingDirectoriesCanBeRegistered" classname="dev.apphub.api.project.ProjectRootsHttpIntegrationTest" time="0.322" />
+    <testcase name="scansAreIdempotentPerKeyAndOnlyQueueWork" classname="dev.apphub.api.project.ProjectRootsHttpIntegrationTest" time="0.337" />
+    <testcase name="registryAndQueuedScansSurviveAnApplicationRestart" classname="dev.apphub.api.project.ProjectRootsHttpIntegrationTest" time="0.27" />
+  </testsuite>
+</testsuites>

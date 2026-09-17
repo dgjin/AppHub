@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="22" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.BootstrapStartupIntegrationTest" time="7.223" tests="1" errors="0" skipped="0" failures="0">
+    <testcase name="missingPasswordFailsStartupAndProductionCookieIsSecureThenRestartKeepsPassword" classname="dev.apphub.api.BootstrapStartupIntegrationTest" time="1.895" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.SecurityHttpIntegrationTest" time="23.616" tests="21" errors="0" skipped="0" failures="0">
+    <testcase name="bootstrapCreatesOneHashedAdminAndNeverResetsAnExistingPassword" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.433" />
+    <testcase name="anonymousAndInvalidCsrfRequestsFailWithoutEnumeratingUsers" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.957" />
+    <testcase name="loginRotatesJdbcSessionClearsCsrfAndLogoutInvalidatesIt" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.305" />
+    <testcase name="lastEnabledAdministratorCannotBeDisabledOrDemoted" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.374" />
+    <testcase name="adminsCreateListAndUpdateUsersWithValidationAndUniqueNames" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.682" />
+    <testcase name="ordinaryUsersCannotAccessAdminActuatorOrDocumentation" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.925" />
+    <testcase name="disablingAccountRevokesAnExistingSessionAndHidesAccountStatusOnLogin" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.44" />
+    <testcase name="roleChecksUseDatabaseRatherThanTheRoleAtLogin" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.03" />
+    <testcase name="concurrentDemotionsCannotRemoveBothAdministrators" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.046" />
+    <testcase name="passwordPolicyUsesUtf8BytesAndNeverAcceptsBcryptTruncation" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.221" />
+    <testcase name="errorsAreProblemDetailsAndNeverReturnSqlStackOrRequestSecrets" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.278" />
+    <testcase name="cookieHeadersTraceAndCorsDefaultsAreSafeAndBasicIsDisabled" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.009" />
+    <testcase name="idleAndAbsoluteSessionExpiryRejectCookieReplay" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.468" />
+    <testcase name="failedReloginPermanentlyClearsPreviouslyAuthenticatedSession" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.883" />
+    <testcase name="lateSessionPersistenceAfterDisableAndReenableCannotReviveAuthentication" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.995" />
+    <testcase name="auditWriteFailuresNeverPreserveLoginOrLogoutAuthentication" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="1.651" />
+    <testcase name="accountUpdatesRequireAnExactVersionAndNeverOverwriteStaleState" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.575" />
+    <testcase name="generatedOpenApiDeclaresRequiredAccountVersionHeader" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.237" />
+    <testcase name="providerLookupFailureRevokesPreviousAuthenticationWithoutLeakingDetails" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.478" />
+    <testcase name="providerPasswordMatchFailureRevokesPreviousAuthenticationWithoutLeakingDetails" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.477" />
+    <testcase name="excessiveLoginAttemptsAreRejectedWith429AndRetryAfter" classname="dev.apphub.api.SecurityHttpIntegrationTest" time="0.401" />
+  </testsuite>
+</testsuites>

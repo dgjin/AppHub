@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "apphub 平台系统功能架构",
+    "locale": "zh-CN",
+    "output": "docs/diagrams/apphub-functional-architecture.html",
+    "quality_profile": "showcase",
+    "viewBox": [1380, 620]
+  },
+  "components": [
+    { "id": "users", "type": "external", "label": "平台使用者", "sublabel": "管理员 · 成员", "pos": [16, 310], "size": [160, 66] },
+    { "id": "portal", "type": "frontend", "label": "应用门户", "sublabel": "手工应用 · 访问 · 点赞", "pos": [226, 310], "size": [150, 66] },
+    { "id": "admin", "type": "frontend", "label": "Web 控制台", "sublabel": "应用管理 · 部署 · 会话", "pos": [226, 150], "size": [170, 62] },
+    { "id": "api", "type": "backend", "label": "apphub-api", "sublabel": ":8081 · REST · /portal/*", "pos": [452, 310], "size": [170, 66] },
+    { "id": "ai", "type": "external", "label": "AI 上游", "sublabel": "仅解释 · 脱敏 + 配额", "pos": [452, 150], "size": [170, 62] },
+    { "id": "core", "type": "backend", "label": "apphub-core", "sublabel": "领域库 · 迁移 V1–V6", "pos": [698, 310], "size": [170, 66] },
+    { "id": "monitor", "type": "external", "label": "Prometheus 监控", "sublabel": "仅回环 · 告警", "pos": [875, 150], "size": [160, 58] },
+    { "id": "db", "type": "database", "label": "MySQL 8.4", "sublabel": "隔离实例 :33306", "pos": [952, 310], "size": [170, 66] },
+    { "id": "artifacts", "type": "external", "label": "受控文件目录", "sublabel": "制品 · 日志 · 快照 · 秘密", "pos": [703, 480], "size": [160, 62] },
+    { "id": "runner", "type": "backend", "label": "apphub-runner", "sublabel": "任务循环 · 短停切换 · 健康探测", "pos": [952, 480], "size": [170, 62] },
+    { "id": "apps", "type": "external", "label": "受管应用进程", "sublabel": "LOCAL_PROCESS 实例", "pos": [1206, 480], "size": [160, 62] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "apphub-api 服务进程（含共享领域库 apphub-core）", "wraps": ["api", "core"], "pad": 18 },
+    { "kind": "region", "label": "apphub-runner · 独立低权限进程", "wraps": ["runner"], "pad": 14 },
+    { "kind": "region", "label": "隔离 MySQL（禁触共享 :3306）", "wraps": ["db"], "pad": 14 },
+    { "kind": "region", "label": "受控目录 · 保护区", "wraps": ["artifacts"], "pad": 14 }
+  ],
+  "connections": [
+    { "from": "users", "to": "portal", "label": "HTTPS", "variant": "emphasis" },
+    { "from": "users", "to": "admin", "fromSide": "top", "toSide": "left" },
+    { "from": "portal", "to": "api", "label": "REST / JSON", "variant": "emphasis", "labelDy": 30 },
+    { "from": "admin", "to": "api" },
+    { "from": "api", "to": "core", "label": "库依赖", "labelDy": 24 },
+    { "from": "core", "to": "db", "label": "JDBC · Flyway" },
+    { "from": "runner", "to": "db", "label": "领取 · 心跳 · 写回", "labelAt": [1037, 428] },
+    { "from": "core", "to": "artifacts", "label": "制品 · 快照 · 秘密", "labelAt": [783, 390] },
+    { "from": "runner", "to": "artifacts", "label": "日志 · 构建工作区" },
+    { "from": "runner", "to": "apps", "label": "启停 · 健康探测" },
+    { "from": "api", "to": "ai", "label": "脱敏 + 配额", "variant": "dashed", "labelAt": [537, 263] },
+    { "from": "monitor", "to": "api", "label": "仅回环抓取", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "平台职责（两个服务进程 + 共享领域库）", "items": [
+      "apphub-api 承担鉴权、REST、审计与受控文件访问；禁止在请求线程执行 shell",
+      "apphub-runner 为独立低权限进程：短事务领任务、执行、心跳与恢复对账",
+      "apphub-core 是被两者共享的领域库：租约、策略与存储原语，不含 Web 层"
+    ] },
+    { "dot": "emerald", "title": "门户与互动（新增）", "items": [
+      "手工添加已发布应用：录入名称、访问地址与说明；图标三态——自动 favicon / 链接 / 上传",
+      "打开应用即追加真实访问记录（APPEND_ONLY），卡片展示累计与我方访问数",
+      "点赞与取消点赞持久化于 portal_custom_apps / portal_app_visits / portal_app_likes（V6）"
+    ] },
+    { "dot": "rose", "title": "边界纪律", "items": [
+      "禁触旧 Express :3000 与共享 MySQL :3306——本图对两者零连接",
+      "所有执行经注册脚本 / 目标发布 / 回滚 / 清理计划受控提交，无任意命令通路",
+      "AI 上游仅参与解释（脱敏 + 配额），不自动执行任何操作"
+    ] }
+  ]
+}

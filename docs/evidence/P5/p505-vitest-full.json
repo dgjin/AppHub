@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-09-15T12:03:00+00:00",
+  "environment": "macOS 27.0 (aarch64) / Node v22.23.1 / vitest 3.2.7 / jsdom 26.1.0",
+  "note": "P5-05 收尾的全量前端回归，含两个 E2E 走查中发现并修复的缺陷守护用例：overlay-layers.test.ts（toast 必须高于弹窗遮罩 z 层，修复 src/App.tsx z-[60]）与 task-log-wiring.test.ts（日志 tab 必须渲染 JobStatusPanel 的 traceId/审计关联，修复 src/components/ProjectDetailModal.tsx）。同时 tsc --noEmit 退出码 0。",
+  "selectedSuites": [
+    "src/api/client.test.ts",
+    "src/api/configDraft.test.ts",
+    "src/api/draftGuard.test.ts",
+    "src/api/endpoints.test.ts",
+    "src/api/legacy-api-guard.test.ts",
+    "src/api/session.test.ts",
+    "src/components/draft-protection-wiring.test.ts",
+    "src/components/draft-protection.test.tsx",
+    "src/components/overlay-layers.test.ts",
+    "src/components/task-log-wiring.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "p505-vitest-full.xml",
+      "sha256": "f48881a932b617fea9501f6763844959e0cc7330a7b0cfc3f722b0cfb5806494"
+    }
+  ],
+  "totals": {
+    "tests": 119,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    { "file": "src/api/client.test.ts", "tests": 17 },
+    { "file": "src/api/configDraft.test.ts", "tests": 22 },
+    { "file": "src/api/draftGuard.test.ts", "tests": 8 },
+    { "file": "src/api/endpoints.test.ts", "tests": 30 },
+    { "file": "src/api/legacy-api-guard.test.ts", "tests": 8 },
+    { "file": "src/api/session.test.ts", "tests": 11 },
+    { "file": "src/components/draft-protection-wiring.test.ts", "tests": 15 },
+    { "file": "src/components/draft-protection.test.tsx", "tests": 4 },
+    { "file": "src/components/overlay-layers.test.ts", "tests": 1 },
+    { "file": "src/components/task-log-wiring.test.ts", "tests": 3 }
+  ],
+  "status": "passed"
+}

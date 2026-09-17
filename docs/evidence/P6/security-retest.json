@@ -1,0 +1,100 @@
+{
+  "recordedAt": "2026-09-16T10:18:56.248792+00:00",
+  "environment": "macOS 27.0 (aarch64) / Zulu 21.0.12.1 / MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.core.execution.HealthProbeTest",
+    "dev.apphub.core.secret.SecretStoreTest",
+    "dev.apphub.api.file.ControlledFileHttpIntegrationTest",
+    "dev.apphub.api.config.ConfigVersionHttpIntegrationTest",
+    "dev.apphub.api.SecurityPolicyTest",
+    "dev.apphub.api.SecurityHttpIntegrationTest",
+    "dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest",
+    "dev.apphub.api.project.ScriptHttpIntegrationTest",
+    "dev.apphub.api.project.TargetRegistryHttpIntegrationTest",
+    "dev.apphub.api.execution.JobLogHttpIntegrationTest",
+    "dev.apphub.api.ai.AiExplanationHttpIntegrationTest",
+    "dev.apphub.api.secret.SecretHttpIntegrationTest",
+    "dev.apphub.runner.RunnerFoundationTest",
+    "dev.apphub.runner.execution.RunnerJobLoopMySqlTest",
+    "dev.apphub.runner.execution.ProcessRunnerTest",
+    "dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest",
+    "dev.apphub.runner.execution.JobExecutionPlanTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.SecurityHttpIntegrationTest.xml",
+      "sha256": "6ba8dedb6cf3eb2cccaaaf847c86bb004aabf924578105d7625caaf6affcd872"
+    },
+    {
+      "file": "TEST-dev.apphub.api.SecurityPolicyTest.xml",
+      "sha256": "171c0c847b504fcdbe05866b8544a5d588988963dd70a731f2a3d3ee40a79e88"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiExplanationHttpIntegrationTest.xml",
+      "sha256": "afe34f36d6d82d18d15d1c09b502a07d070f7a2d88c2141270aebf528d351fba"
+    },
+    {
+      "file": "TEST-dev.apphub.api.config.ConfigVersionHttpIntegrationTest.xml",
+      "sha256": "8eb5de0bdeda26e56ee0b5f18ae24c10eddf8cfbefcac5d45d2b19ee3dbce9c0"
+    },
+    {
+      "file": "TEST-dev.apphub.api.execution.JobLogHttpIntegrationTest.xml",
+      "sha256": "6b70b0c3e6cfb92bd858697b87745dbb4f2860bb8bbdf6c54228f03f8def247a"
+    },
+    {
+      "file": "TEST-dev.apphub.api.file.ControlledFileHttpIntegrationTest.xml",
+      "sha256": "5e7667cdecbcf0bb8c2d965baa319e3dfebf434f00c467b2864946c9ef0c6e54"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest.xml",
+      "sha256": "ef1eb14cf079490d12d3b098c364dbd2e058287e416909d2165fa96316713286"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.ScriptHttpIntegrationTest.xml",
+      "sha256": "220ff2dee0b7ff9ad2ac072d28b3b531f2e4d0dcd1f80005f25683f71e62cc1e"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.TargetRegistryHttpIntegrationTest.xml",
+      "sha256": "1ab9dcc6f09c9265d97f4dc0eef375d3b672c81c2a0146360cc81571969f2f50"
+    },
+    {
+      "file": "TEST-dev.apphub.api.secret.SecretHttpIntegrationTest.xml",
+      "sha256": "ee85a120f600dd62d81e1feae2c9f9c4e40da72d80e87a491f8d011f7ffd91d7"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.HealthProbeTest.xml",
+      "sha256": "e8fcf1624f2f59242e99dee2c717a717d9d1817b3d9c9926054d5d029a4f6bbe"
+    },
+    {
+      "file": "TEST-dev.apphub.core.secret.SecretStoreTest.xml",
+      "sha256": "17cac25e53aed2eed2789d136dd8c707a501200711d872675522ba6a75c684dd"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.RunnerFoundationTest.xml",
+      "sha256": "ff09dc3fe656559dd7c424df10b22cb2c59247d483d347ddd8d9a37e0444965b"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.JobExecutionPlanTest.xml",
+      "sha256": "621c5bbbd63ccd7c36219fd571049c3de1e7107cc7d1abc6aa47f2dd3a20f635"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.ProcessRunnerTest.xml",
+      "sha256": "997d115083c643c11b2d8ddc5f946504d34458e43e58b05da0f365f14180fa7e"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest.xml",
+      "sha256": "c3f885ca0a1613c4171c8a8064a4b7dfd2d51e6abdbe11d360ed92ef3cf2c7fd"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerJobLoopMySqlTest.xml",
+      "sha256": "b6b615d968c84b6703365a500308ba4c976d357582f523bb5c98f99425abf9ab"
+    }
+  ],
+  "totals": {
+    "tests": 96,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="7" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.PortalCustomAppsHttpIntegrationTest" time="9.268" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="registrationIsAdminOnlyAndReplacementHonorsStrongPreconditions" classname="dev.apphub.api.project.PortalCustomAppsHttpIntegrationTest" time="1.446" />
+    <testcase name="iconUploadsAreMagicCheckedServedNoStoreAndClearedByExplicitSwitches" classname="dev.apphub.api.project.PortalCustomAppsHttpIntegrationTest" time="0.729" />
+    <testcase name="listingIsNewestFirstFilterableAndContractBounded" classname="dev.apphub.api.project.PortalCustomAppsHttpIntegrationTest" time="0.588" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.PortalInteractionsHttpIntegrationTest" time="10.984" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="visitsAppendRealRowsForCurrentlyVisibleTargetsOnly" classname="dev.apphub.api.project.PortalInteractionsHttpIntegrationTest" time="2.079" />
+    <testcase name="likesAreIdempotentAssignmentsWithRealSharedCounters" classname="dev.apphub.api.project.PortalInteractionsHttpIntegrationTest" time="0.936" />
+    <testcase name="interactionsAggregateVisibleTargetsWithCallerScopedState" classname="dev.apphub.api.project.PortalInteractionsHttpIntegrationTest" time="0.846" />
+    <testcase name="deletingACustomAppPhysicallyCascadesItsVisitsAndLikes" classname="dev.apphub.api.project.PortalInteractionsHttpIntegrationTest" time="0.559" />
+  </testsuite>
+</testsuites>

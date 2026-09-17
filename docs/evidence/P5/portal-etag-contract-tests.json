@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-09-15T02:01:23.136719+00:00",
+  "environment": "macOS arm64 / Zulu 21.0.12.1 / MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest.xml",
+      "sha256": "9f970be69f45bee2fce623711dccd9ac0c1ebc03c4cbb98afba1274a560f88b8"
+    }
+  ],
+  "totals": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

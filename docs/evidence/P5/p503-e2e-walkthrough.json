@@ -1,0 +1,82 @@
+{
+  "stage": "P5-03",
+  "status": "passed-automated",
+  "scope": "Two-role browser walkthrough on the real isolated dev stack for the .env structured config editor (ConfigVersionEditor): masked secret display, draft isolation, field/secret save flows, and the unauthorized (viewer) negative paths",
+  "recordedAt": "2026-09-15T03:12:00+00:00",
+  "executor": "Qoder automated walkthrough (browser subagent; admin positive run + viewer negative run)",
+  "devStack": {
+    "spa": "http://127.0.0.1:5173 (Vite dev server, same-origin /api/v1 proxy to the API)",
+    "api": "http://127.0.0.1:8081 (Java 21 Spring Boot; runtime env .local/api-runtime.env, state .local/api-state/)",
+    "db": "MySQL 8.4 @ 127.0.0.1:33306 (isolated Colima profile apphub; shared 3306 and legacy 3000 untouched)",
+    "fixture": "Demo Portal (#1); .env config head + DB_PASSWORD secret prepared by .local/apphub-p503-seed.py; accounts admin (ADMIN, MAINTAINER on the project) and e2e-viewer (USER + OPERATOR + SECRET_USE, VIEWER role on the project). Credentials were read from .local/api.env / .local/api-runtime.env only and are never recorded in evidence."
+  },
+  "automatedEvidence": {
+    "file": "docs/evidence/P5/env-mask-regression.xml",
+    "sha256": "85ed55f22767a810565a20038fddc32b35b24b2e2c1a6f11f6a97423dfad727d",
+    "selectedSuites": [
+      "dev.apphub.api.config.ConfigVersionHttpIntegrationTest",
+      "dev.apphub.api.secret.SecretHttpIntegrationTest",
+      "src/api/configDraft.test.ts",
+      "src/api/endpoints.test.ts"
+    ],
+    "totals": {"tests": 52, "failures": 0, "errors": 0, "skipped": 0},
+    "frontendCommands": ["npx tsc --noEmit", "npx vitest run (5 files / 83 passed)", "npm run build (succeeded)"]
+  },
+  "fixtureVersionEvolution": [
+    "start: config head v2 pinned secret version #1, DB_PASSWORD live head #2",
+    "admin positive run created v3 (field), v4 (secret reference replaced), v5 (secret reference deleted) — exactly 3 POST /config-versions, all 201",
+    "re-seed after the UI copy fixes: config head v6 pinned #2, DB_PASSWORD live head #3",
+    "viewer negative run created no version (head stayed v6, baseVersion 6)"
+  ],
+  "adminPositiveSteps": [
+    ".env editor opens in structured mode (head #2 v2, baseVersion 2): APP_PORT 8080 as an editable plain field, DB_PASSWORD shown as a fixed bullet mask with a 保持 (keep) selector; no secret value or /reveal call anywhere",
+    "unsaved edits are discarded by reload: the draft is rebuilt from the server head and no new version is created (draft isolation)",
+    "saving an edited plain field creates v3 (no mask written back; request carries only the changed field)",
+    "replacing the secret reference creates v4 (candidate = original pinned version + secret currentVersionId)",
+    "deleting the secret reference creates v5 (reference-only change, still requires SECRET_MANAGE server-side)",
+    "network log: exactly 3 POST /config-versions (all 201) and zero GET /reveal requests during the whole run"
+  ],
+  "viewerNegativeSteps": [
+    "the same editor loads against head #6 v6 (baseVersion 6) in masked mode: DB_PASSWORD shows the bullet mask plus 钉住 #2",
+    "editing APP_PORT and saving is refused 403 with the fixed copy: 保存配置版本需要项目 EDIT 权限（MAINTAINER），改动秘密引用还需要 SECRET_MANAGE 能力（server detail Project action is not permitted）",
+    "deleting the secret reference and saving is refused 403 the same way",
+    "after both refusals the head is still #6 v6, baseVersion 6, no new version row was created, and the secret reference is unchanged",
+    "no plaintext secret ever appeared in the DOM and zero GET /reveal requests were issued"
+  ],
+  "findingsFixed": [
+    {
+      "finding": "the 403 banner attributed every save failure to the missing SECRET_MANAGE capability, even for plain-field edits (the server check for EDIT fails first)",
+      "fix": "src/components/ConfigVersionEditor.tsx 403 copy now names both requirements: project EDIT (MAINTAINER) for any save and SECRET_MANAGE only for secret-reference changes, with the server detail appended",
+      "verifiedBy": "viewer negative run screenshot p503-07 (fixed copy rendered) after re-running tsc/vitest (83/83)"
+    },
+    {
+      "finding": "the pinned secret version was only discoverable indirectly by opening the replace candidates",
+      "fix": "each secret row now shows 钉住 #{secretVersionId} next to the mask",
+      "verifiedBy": "viewer negative run screenshots p503-06/07/08 (钉住 #2 visible) after the same re-run"
+    }
+  ],
+  "honestNotes": [
+    "screenshots p503-01…05 were captured before the two UI copy fixes; p503-06…08 were captured after them and show the final copy (钉住 #版本 text and the two-requirement 403 banner) in the same real stack",
+    "the two fixed items are presentation copy only; the save/refusal semantics they describe were unchanged and are asserted by the automated suites",
+    "the browser session showed a stale view once (an earlier page snapshot) in the previous run; a reload restored server truth — recorded as a client caching artifact, not a server behavior"
+  ],
+  "screenshots": [
+    {"file": "docs/evidence/P5/shots/p503-01-masked-editor.png", "sha256": "9f54406a95e1e430cbdfc586f1d124cd4deaecd1cc2924eb4a9601fe4ec8f0de", "shows": "admin: structured .env editor with DB_PASSWORD bullet mask, APP_PORT plain field, head #2 / baseVersion 2 (pre-fix copy)"},
+    {"file": "docs/evidence/P5/shots/p503-02-draft-discarded.png", "sha256": "64c31bb728cb976dadb1b79702ba9d47e9511bfae8ba8679f0631589d0fa74ae", "shows": "admin: reload after unsaved edits rebuilt the draft from the server head, no new version (draft isolation)"},
+    {"file": "docs/evidence/P5/shots/p503-03-field-saved.png", "sha256": "58b99e018fda3f31a3a26e698450d65158f7a7825f2eb4b44c00aa708ef5aac2", "shows": "admin: plain-field save produced v3 with no mask written back"},
+    {"file": "docs/evidence/P5/shots/p503-04-ref-replaced.png", "sha256": "5a1cf0c549739418aee815ea73b1a2736f814c00a76703f3bf104bbcd0c950b3", "shows": "admin: secret reference replaced with correct candidates -> v4"},
+    {"file": "docs/evidence/P5/shots/p503-05-ref-deleted.png", "sha256": "04814b63e025d97cd12572c05eb874f8709ab5df782da2804194448d5f8036ed", "shows": "admin: secret reference deleted -> v5"},
+    {"file": "docs/evidence/P5/shots/p503-06-viewer-masked.png", "sha256": "8ad90160bb49aa9bef38fd306ec0d2f534baee1a915f02163654f49550f2ebe7", "shows": "viewer: masked editor at head #6 v6 with 钉住 #2 visible (post-fix copy)"},
+    {"file": "docs/evidence/P5/shots/p503-07-viewer-field-403.png", "sha256": "5400ed0c43e4e0cb5915eda9fea4b8f63e4396c9b99cf4b82d05a67bcc671c7c", "shows": "viewer: plain-field save refused 403 with the two-requirement banner; head still #6 v6"},
+    {"file": "docs/evidence/P5/shots/p503-08-viewer-secret-403.png", "sha256": "c598b55eb1dc19b07c726cf415266b075eb4185c048fabefe724e6373c79fd52", "shows": "viewer: secret-reference delete refused 403; reference unchanged"}
+  ],
+  "uiCodeChecksums": {
+    "src/api/configDraft.ts": "00277d9dbdfd5f74f64299311a05daf7626f13e232110df0c3b9bb3c2df5abec",
+    "src/components/ConfigVersionEditor.tsx": "b3b3306f1d857406f9fd13f7a487b27c23389ec7208619acec188d670ec9a64b"
+  },
+  "notCovered": [
+    "list polling / stale-request ordering and cross-session concurrent-edit conflicts (P5-04)",
+    "no secret version history endpoint exists: replace candidates are limited to the current head and the originally pinned version",
+    "component-render-level unit tests and a scripted browser regression suite are not part of this stage"
+  ]
+}

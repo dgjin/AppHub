@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-09-14T01:02:11.877666+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.core.ProjectSchemaMySqlTest",
+    "dev.apphub.core.identity.IdentityAndAuditMySqlTest",
+    "dev.apphub.core.SchemaMigratorMySqlTest",
+    "dev.apphub.core.project.ProjectEntityMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.core.ProjectSchemaMySqlTest.xml",
+      "sha256": "18e9837592ca7f44d99443a8596347994708d686282805566c402c03b9a18621"
+    },
+    {
+      "file": "TEST-dev.apphub.core.SchemaMigratorMySqlTest.xml",
+      "sha256": "b69a583b74388219c9214634140963346d67870812ef31abd03addf1a0d9dabe"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.IdentityAndAuditMySqlTest.xml",
+      "sha256": "345f1d280d25ac8c472929089ecac39c441544669ab6c5b5c09c2bc8e30932a8"
+    },
+    {
+      "file": "TEST-dev.apphub.core.project.ProjectEntityMySqlTest.xml",
+      "sha256": "a1b470d162c556ccfb4ed887178888c145334847c3d709ebba1627571c007cec"
+    }
+  ],
+  "totals": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

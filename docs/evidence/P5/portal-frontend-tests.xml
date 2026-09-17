@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="83" failures="0" errors="0" skipped="0">
+  <testsuite name="src/api/client.test.ts" timestamp="2026-09-17T08:20:21.427Z" tests="18" failures="0" errors="0" skipped="0" time="0.034547">
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; fixes the browser to the same-origin /api/v1 prefix" time="0.008214875" />
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; GET goes to /api/v1 with credentials same-origin and no CSRF fetch" time="0.012098792" />
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; a write first reads /auth/csrf and attaches the returned header" time="0.000915125" />
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; caches the CSRF token across consecutive writes" time="0.001276208" />
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; propagates If-Match and Idempotency-Key as explicit preconditions" time="0.000770291" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; maps a ProblemDetail body to ApiError with code, status and traceId" time="0.002532125" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; retries a write exactly once when the CSRF token was rotated (403 INVALID_CSRF)" time="0.001092208" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; maps a transport failure to a network ApiError without touching the session" time="0.000881167" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; rejects an unparseable success body as a parse error" time="0.000562542" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; treats 204 / empty body as an empty success" time="0.000800958" />
+    <testcase classname="src/api/client.test.ts" name="401 session-expiry hook &gt; fires for a 401 outside /auth/**" time="0.000418792" />
+    <testcase classname="src/api/client.test.ts" name="401 session-expiry hook &gt; does not fire for a 401 on /auth/** (anonymous probing is normal)" time="0.000350583" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; skips undefined / null / empty query values but keeps zero" time="0.00026625" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; serializes provided query values in insertion order" time="0.000306" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; formats If-Match values exactly like the server EntityTags.format" time="0.000743167" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; generates distinct non-empty idempotency keys" time="0.000744875" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; describeError never invents success and names the real failure" time="0.0004165" />
+    <testcase classname="src/api/client.test.ts" name="raw bytes upload (portal icon) &gt; sends the exact blob with the declared media type, a CSRF token and If-Match - never a JSON envelope" time="0.000819292" />
+  </testsuite>
+  <testsuite name="src/api/endpoints.test.ts" timestamp="2026-09-17T08:20:21.430Z" tests="45" failures="0" errors="0" skipped="0" time="0.028069083">
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; submit sends exactly {targetId, version, configVersionId} with If-Match and an idempotency key" time="0.014185458" />
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list carries targetId and paging as a GET on the same history path" time="0.000510708" />
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list without a query reads the first page without inventing parameters" time="0.000455667" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; rollback sends {releaseId} with the target If-Match and an idempotency key" time="0.000643792" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; healthCheck is a bodyless POST with an idempotency key" time="0.00030025" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; createPlan posts the whitelist targets without a version" time="0.000356834" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; confirm posts the frozen planId + version with an idempotency key" time="0.000241333" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; read passes relativePath as a query parameter" time="0.001132583" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; write sends {relativePath, content} with the file If-Match" time="0.00085675" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runService posts to /runs with an idempotency key" time="0.000456083" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runCommand posts to /commands with an idempotency key" time="0.000421708" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs omits the cursor parameter on the first read" time="0.000277584" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs passes the cursor for continuation reads" time="0.000382334" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list passes only the declared query parameters" time="0.000275917" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list without a query stays a bare GET on /jobs" time="0.000176916" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; get reads one exact task by id" time="0.000140875" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; auth.me is a GET on /auth/me" time="0.000100333" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setFavorite sends {favorite: true}" time="0.000117917" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setTags sends {tags} with the project If-Match" time="0.000310417" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; savePortal sends the portal input with the portal If-Match" time="0.000239958" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; archive is a POST with If-Match and no body" time="0.000157" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; members is a GET on /projects/{id}/members" time="0.000114" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; setMember sends exactly {userId, projectRole, capabilities} with the project If-Match" time="0.000154417" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; list carries the required relativePath query parameter" time="0.000276792" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; get reads one exact immutable version by id" time="0.000287166" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; create posts exactly the CAS body and never a mask" time="0.000352416" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; secrets list is a paged GET that only returns metadata" time="0.000227458" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; list is a paged GET on /roots" time="0.000716417" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; create sends exactly {name, path}" time="0.000117333" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; scan is a bodyless POST with an idempotency key" time="0.000098041" />
+    <testcase classname="src/api/endpoints.test.ts" name="ai explanations &gt; explain sends exactly {projectId, prompt} - the frozen body has no jobId required and no version headers" time="0.000113042" />
+    <testcase classname="src/api/endpoints.test.ts" name="ai explanations &gt; explain attaches jobId only when one is provided" time="0.00006575" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; list pages the shared registry and omits an absent category" time="0.000097375" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; create posts exactly the registry body - no version, no icon endpoint fields" time="0.000082334" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; create never declares UPLOAD - the contract only produces it through the icon endpoint" time="0.000082291" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; update carries the read version in the body and as the strong If-Match header" time="0.000089083" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; update that keeps the current icon sends no icon fields at all (an omitted iconType preserves state)" time="0.000067541" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; remove is a physical DELETE whose only precondition is the read If-Match" time="0.000070584" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; uploadIcon sends raw bytes under the declared media type with the fresh If-Match" time="0.000265875" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; iconPath pins the version query so a replaced icon is re-read (responses are no-store)" time="0.000036084" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal visits, likes and interactions &gt; interactions is a plain GET on the caller-scoped aggregate path" time="0.000281" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal visits, likes and interactions &gt; visit rows are bodyless POSTs on the matching target-kind path, without an idempotency key" time="0.000226667" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal visits, likes and interactions &gt; likes are idempotent PUTs carrying exactly {liked} and no version precondition" time="0.000210542" />
+    <testcase classname="src/api/endpoints.test.ts" name="icon upload content types &gt; maps the five contract extensions and rejects everything else" time="0.000428667" />
+    <testcase classname="src/api/endpoints.test.ts" name="icon upload content types &gt; ICON_MAX_BYTES matches the contract 512 KiB bound" time="0.000056" />
+  </testsuite>
+  <testsuite name="src/components/custom-app-form.test.tsx" timestamp="2026-09-17T08:20:21.433Z" tests="10" failures="0" errors="0" skipped="0" time="0.13318025">
+    <testcase classname="src/components/custom-app-form.test.tsx" name="register mode &gt; defaults to AUTO, submits the trimmed draft and closes only on acceptance" time="0.030991375" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="register mode &gt; refuses an incomplete draft inline and never calls onSubmit" time="0.019406208" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="register mode &gt; URL icon mode requires the link and passes it as iconUrl" time="0.012710625" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="upload mode &gt; refuses a wrong file type and an oversized file inline" time="0.011291917" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="upload mode &gt; passes the picked File as a second value and drops it when the mode switches away" time="0.014708459" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="edit mode &gt; prefills the entry and keeps a stored upload when no new file is picked" time="0.007906583" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="edit mode &gt; an explicit switch to URL requires the link before it can be saved" time="0.009921791" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="edit mode &gt; a refused save keeps the draft and the failure inline; acceptance closes" time="0.009098791" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="delete &gt; takes a two-step confirmation and closes only after an accepted delete" time="0.007767917" />
+    <testcase classname="src/components/custom-app-form.test.tsx" name="delete &gt; a refused delete keeps the form open with the failure inline" time="0.008494458" />
+  </testsuite>
+  <testsuite name="src/components/portal-custom-apps.test.tsx" timestamp="2026-09-17T08:20:21.435Z" tests="10" failures="0" errors="0" skipped="0" time="0.119449791">
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="hand-registered app cards &gt; render the entry metadata and the real server-recorded counters" time="0.025604875" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="hand-registered app cards &gt; never invent counters for an entry with no interaction row" time="0.009161625" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="hand-registered app cards &gt; opening an entry records a visit and opens the published address in a new tab" time="0.009349125" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="hand-registered app cards &gt; the like button issues the idempotent assignment for the custom app" time="0.007433459" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="admin-only entries &gt; hides the register toolbar and the edit pencil from non-admin callers" time="0.007938625" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="admin-only entries &gt; shows the register toolbar and the edit pencil for ADMIN callers" time="0.007583625" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="project cards share the same interaction surface &gt; show the real visit count and record a visit when the app is entered" time="0.010600334" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="project cards share the same interaction surface &gt; the like button issues the idempotent assignment for the project" time="0.007979208" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="search and empty states &gt; narrows both lists with one query" time="0.022914458" />
+    <testcase classname="src/components/portal-custom-apps.test.tsx" name="search and empty states &gt; only claims an empty portal when there is nothing at all to show" time="0.009916916" />
+  </testsuite>
+</testsuites>

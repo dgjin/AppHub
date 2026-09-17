@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="5" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.legacy.LegacyImportHttpIntegrationTest" time="8.723" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="previewIsAdminOnlyDryRunThatReportsRatherThanInvents" classname="dev.apphub.api.legacy.LegacyImportHttpIntegrationTest" time="1.177" />
+    <testcase name="importArchivesUnverifiedHistoryOnlyAndReplaysIdempotently" classname="dev.apphub.api.legacy.LegacyImportHttpIntegrationTest" time="0.384" />
+    <testcase name="boundedBatchesResumeFromTheirOwnCheckpoint" classname="dev.apphub.api.legacy.LegacyImportHttpIntegrationTest" time="0.347" />
+    <testcase name="ambiguousLegacyDataBlocksTheBatchWithoutWritingAnything" classname="dev.apphub.api.legacy.LegacyImportHttpIntegrationTest" time="0.3" />
+    <testcase name="readOnlyReconciliationMatchesEveryImportedBatchFact" classname="dev.apphub.api.legacy.LegacyImportHttpIntegrationTest" time="0.004" />
+  </testsuite>
+</testsuites>

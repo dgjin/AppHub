@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="49" failures="0" errors="0" skipped="0">
+  <testsuite name="src/api/endpoints.test.ts" timestamp="2026-09-15T05:20:43.118Z" tests="30" failures="0" errors="0" skipped="0" time="0.0086965">
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; submit sends exactly {targetId, version, configVersionId} with If-Match and an idempotency key" time="0.002711875" />
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list carries targetId and paging as a GET on the same history path" time="0.000407417" />
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list without a query reads the first page without inventing parameters" time="0.000213334" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; rollback sends {releaseId} with the target If-Match and an idempotency key" time="0.000284125" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; healthCheck is a bodyless POST with an idempotency key" time="0.000206875" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; createPlan posts the whitelist targets without a version" time="0.000191333" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; confirm posts the frozen planId + version with an idempotency key" time="0.000173291" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; read passes relativePath as a query parameter" time="0.000601666" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; write sends {relativePath, content} with the file If-Match" time="0.000427209" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runService posts to /runs with an idempotency key" time="0.000220709" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runCommand posts to /commands with an idempotency key" time="0.000145666" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs omits the cursor parameter on the first read" time="0.000089083" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs passes the cursor for continuation reads" time="0.000101917" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list passes only the declared query parameters" time="0.000093667" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list without a query stays a bare GET on /jobs" time="0.000074" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; get reads one exact task by id" time="0.0000995" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; auth.me is a GET on /auth/me" time="0.000071375" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setFavorite sends {favorite: true}" time="0.000090166" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setTags sends {tags} with the project If-Match" time="0.000096709" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; savePortal sends the portal input with the portal If-Match" time="0.000095917" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; archive is a POST with If-Match and no body" time="0.00049125" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; members is a GET on /projects/{id}/members" time="0.000102458" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; setMember sends exactly {userId, projectRole, capabilities} with the project If-Match" time="0.000096792" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; list carries the required relativePath query parameter" time="0.000073375" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; get reads one exact immutable version by id" time="0.000065208" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; create posts exactly the CAS body and never a mask" time="0.000169792" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; secrets list is a paged GET that only returns metadata" time="0.000139625" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; list is a paged GET on /roots" time="0.00007425" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; create sends exactly {name, path}" time="0.000089667" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; scan is a bodyless POST with an idempotency key" time="0.000086917" />
+  </testsuite>
+  <testsuite name="src/components/draft-protection-wiring.test.ts" timestamp="2026-09-15T05:20:43.120Z" tests="15" failures="0" errors="0" skipped="0" time="0.002897583">
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="App poll: only the newest round may apply &gt; the list poll claims a token and drops superseded results" time="0.000665416" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="App poll: only the newest round may apply &gt; a concurrent-edit refusal of the tags save refreshes the baseline (draft kept)" time="0.000179583" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="App poll: only the newest round may apply &gt; deploy/rollback/portal handlers return the refusal text for inline display" time="0.000123208" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="App poll: only the newest round may apply &gt; the portal-config editor is reachable and reloadable (no dead UI)" time="0.000091042" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; every overlapping loader claims a token and applies only while current" time="0.000217458" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; the project switch drops every in-flight response" time="0.000066541" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; the tags editor reconciles server truth through reconcileDraft" time="0.000053958" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; the tags save closes the editor only after acceptance" time="0.000098375" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; deploy and rollback keep their drafts when refused" time="0.000240334" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; the ordinary-file editor can re-pull the server version explicitly" time="0.000061959" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="DeploymentManagerView: same draft contract &gt; target reloads are token-guarded (project switch, config path, refresh)" time="0.0000675" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="DeploymentManagerView: same draft contract &gt; submit keeps the version label when refused and clears it on acceptance" time="0.000087917" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="DeploymentManagerView: same draft contract &gt; a config-path reload alone no longer wipes the draft" time="0.000033875" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="PortalConfigModal: a refused save stays open &gt; closes only on acceptance and shows the failure inline" time="0.000070625" />
+    <testcase classname="src/components/draft-protection-wiring.test.ts" name="PortalConfigModal: a refused save stays open &gt; offers an explicit server reload after a stale write" time="0.000028375" />
+  </testsuite>
+  <testsuite name="src/components/draft-protection.test.tsx" timestamp="2026-09-15T05:20:43.120Z" tests="4" failures="0" errors="0" skipped="0" time="0.116843584">
+    <testcase classname="src/components/draft-protection.test.tsx" name="tags editor: a poll refresh never overwrites a dirty draft &gt; keeps the draft, surfaces the conflict and adopts server truth only on demand" time="0.038379916" />
+    <testcase classname="src/components/draft-protection.test.tsx" name="tags editor: only an accepted save closes the editor &gt; a refused save keeps the draft open with the failure inline" time="0.033898833" />
+    <testcase classname="src/components/draft-protection.test.tsx" name="file reads: an older response never lands over a newer one &gt; drops the slow package.json read after the user switched to requirements.txt" time="0.01475375" />
+    <testcase classname="src/components/draft-protection.test.tsx" name="deployment manager: the version draft survives a refusal &gt; keeps the label on 412 and clears it only after acceptance" time="0.029329583" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="2" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest" time="15.966" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAllowlistedTargetsAreMeasuredAndFailuresStayExplicit" classname="dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest" time="2.295" />
+    <testcase name="confirmationIsCreatorBoundSingleUseAndExpiryAware" classname="dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest" time="4.353" />
+  </testsuite>
+</testsuites>

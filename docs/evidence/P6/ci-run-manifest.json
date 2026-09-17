@@ -1,0 +1,108 @@
+{
+  "ticket": "P6-02",
+  "title": "CI required gates: workflow, fail-closed Docker preflight, exact JUnit totals, real browser E2E",
+  "date": "2026-09-15",
+  "workflow": {
+    "file": ".github/workflows/ci.yml",
+    "sha256": "1b1c3a4ebc12f54538429d55058a9c4dc903fa923ce514057c5e64dc4a0cbbbf",
+    "structure": "5 jobs: backend (docker preflight -> full mvnw test -> exact totals), frontend (npm ci -> tsc -> vitest junit -> verify counts -> build), contracts (requirements -> tools unittest -> openapi structure -> redocly 2.52.1), e2e (docker preflight -> npm ci -> playwright install chromium -> stack up -> seeded smoke -> verify 6 -> down), gate (needs results + workflow structure)",
+    "validator": "tools/verify-ci-gates.py workflow --file .github/workflows/ci.yml -> passed",
+    "actionlint": "v1.7.12, exit 0; installed via go install (GOPROXY=goproxy.cn) after brew and proxy.golang.org were unreachable; shellcheck absent locally so run-block shell lint was skipped",
+    "hostedRun": "not executed: the workspace is not a git repository, so GitHub-hosted run happens on the first push. This manifest records the local controlled run that replays the exact same commands."
+  },
+  "codeArtifacts": {
+    ".github/workflows/ci.yml": "1b1c3a4ebc12f54538429d55058a9c4dc903fa923ce514057c5e64dc4a0cbbbf",
+    "tools/verify-ci-gates.py": "7a6e55733b8e6b618b8b25c2fdcea921bc1aafa061fe24a201e91bef9734a93e",
+    "tools/test_ci_gates.py": "8bb00eb97e3c3495fce14405cd9f5b17c09f1cd8b90e8125f2bd08de72cfcfc6",
+    "tools/ci-e2e-stack.py": "714023b447e8aa9ef74a19e5ee6a05bfde709279e951080ddd9dfc020a87c899",
+    "tools/ci-e2e-seed.py": "3a079d1b5b412602f35934cf2d058c0d208b70177bf59053ec614771e6ee9e60",
+    "playwright.config.ts": "2ae4859eb3eaf4a798c0a93ca7b4169073eab99b73a89ba4f3c4fa4e47a875bf",
+    "e2e/apphub-smoke.spec.ts": "a3bbad2813e4a8362a65176adf1a6e9d965748a160ab0779a51870e0d1f5c3b9",
+    "vite.config.ts": "6646e8a5095e0aff16adeecca8920e2884b039cc151384fe49ba1649d10e87f4",
+    "tools/requirements-verification.txt": "7773b19ab25e38ea34ab9ae75b65cd42926c4ea7cbb3fb800ab74024756aeae2",
+    "package.json": "a0f2dec2f0502492e5578f2df83e56649e1a57a3ee174d1679414509a5951a67",
+    "package-lock.json": "f117dffd028d258ec93bd8088595b8be47a80fed078c489fe0086403e7ad6046"
+  },
+  "dependencies": {
+    "@playwright/test": "1.60.0 (pinned exact, no caret; its chromium revision 1223 matches the browser already cached on this machine; CI downloads the same revision from the official CDN)",
+    "pyyaml": "6.0.3 in tools/requirements-verification.txt (verify-ci-gates workflow mode parses the YAML)"
+  },
+  "controlledRun": {
+    "note": "Local mirror on isolated ports (mysql 33307 / api 8082 / vite 5180) so the development stack (33306 / 8081 / 5174) stayed untouched. CI uses the defaults (33306 / 8081 / 5174). Commands are the exact ones in ci.yml.",
+    "jobs": {
+      "backend": {
+        "command": "./backend/mvnw -B -ntp -f backend/pom.xml test",
+        "result": "BUILD SUCCESS in 08:20 min",
+        "gate": "python3 tools/verify-ci-gates.py backend -> passed",
+        "reports": 55,
+        "tests": 12787,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "requiredSuites": "9/9 present (SchemaMigratorMySqlTest, ProjectSchemaMySqlTest, JobLeaseServiceMySqlTest, JobRecoveryServiceMySqlTest, TargetLeaseServiceMySqlTest, RunnerJobLoopMySqlTest, SecurityHttpIntegrationTest, AiNoExecutionHttpIntegrationTest, DeploymentConcurrencyHttpIntegrationTest)",
+        "artifact": ".local/ci-e2e/backend-regression.log, .local/ci-gates/backend-verify.log"
+      },
+      "frontend": {
+        "commands": "npm ci (lockfile consistency verified via --dry-run; CI performs the real npm ci) -> npx tsc --noEmit -> vitest junit -> verify -> npm run build -> test -f dist/index.html",
+        "result": "tsc exit 0; vitest 12 files / 137 tests passed; build ok; dist/index.html present",
+        "gate": "python3 tools/verify-ci-gates.py frontend -> passed (12 suites, 137 tests, 0 skipped)",
+        "artifact": ".local/ci-gates/frontend-gates.log, .local/ci-gates/vitest-junit.xml"
+      },
+      "contracts": {
+        "commands": "pip install -r tools/requirements-verification.txt -> python3 -B -m unittest discover -s tools -> python3 -B tools/check-openapi.py -> npx --yes @redocly/cli@2.52.1 lint docs/contracts/openapi.yaml",
+        "result": "tools unittest: Ran 132 tests, OK; openapi structure: PASS (60 operations, 48 paths, 111 schemas); redocly: valid, 3 pre-existing warnings",
+        "artifact": ".local/ci-gates/tools-unittest.txt, .local/ci-gates/openapi-structure.txt, .local/ci-gates/redocly-lint.txt"
+      },
+      "e2e": {
+        "commands": "python3 tools/ci-e2e-stack.py up -> source .local/ci-e2e/creds.env -> APPHUB_E2E_BASE_URL=http://127.0.0.1:5180 npx playwright test -> verify e2e -> python3 tools/ci-e2e-stack.py down",
+        "stack": "mysql:8.4 container (--log-bin-trust-function-creators=1) + apphub-api jar (Flyway migrated the empty schema, fixtures seeded through the real /api/v1) + vite dev server on 127.0.0.1:5180 proxying /api/v1 to the API",
+        "result": "6/6 tests passed in a real chromium run (4.1s)",
+        "gate": "python3 tools/verify-ci-gates.py e2e -> passed (6 tests, 0 skipped, 0 failures)",
+        "tests": [
+          "anonymous visitor only gets the login gate (real 401)",
+          "admin login reaches the real project list",
+          "project detail shows persisted tags and the non-PTY terminal notice",
+          "task console states the controlled-submission boundary (no PTY)",
+          "viewer sees only the authorized project",
+          "browser request surface is /api/v1 only, never the legacy entry"
+        ],
+        "artifact": ".local/ci-e2e/playwright-junit.xml, .local/ci-e2e/playwright-stdout.log, .local/ci-e2e/playwright-report/, .local/ci-e2e/shots/01-06*.png, .local/ci-e2e/api.log, .local/ci-e2e/web.log, .local/ci-e2e/seed.log, .local/ci-e2e/stack-up.log"
+      },
+      "gate": {
+        "workflowStructure": "python3 tools/verify-ci-gates.py workflow -> passed",
+        "needsPositive": "python3 tools/verify-ci-gates.py needs (all four success) -> passed",
+        "needsNegative": "frontend=failure, e2e=skipped -> REFUSING CI PASS (see failclosed-verify-refusals.txt)"
+      }
+    },
+    "selfTests": "tools/test_ci_gates.py: 13 tests, all green; full tools suite: 132 tests OK (was 119 before this ticket)",
+    "failClosedEvidence": [
+      "failclosed-preflight-no-docker.txt - ci-e2e-stack.py preflight with unreachable DOCKER_HOST: exit 1, explicit message, integration tests can never turn into silent skips",
+      "failclosed-mysqltest-no-docker.txt - single ProjectSchemaMySqlTest run without a Docker engine: 14 errors / 0 skipped, BUILD FAILURE",
+      "failclosed-verify-refusals.txt - truncated surefire dir (1 vs 55 reports) refused; needs JSON with frontend=failure refused",
+      "failclosed-workflow-tamper.txt - ci.yml copy with e2e continue-on-error:true refused",
+      "actionlint-ci.txt - actionlint v1.7.12 exit 0 on the checked-in workflow"
+    ]
+  },
+  "bugsFoundAndFixedDuringTheControlledRun": [
+    {
+      "symptom": "apphub-api failed to start: Flyway V5__immutable_version_guards.sql could not create triggers",
+      "error": "java.sql.SQLException: You do not have the SUPER privilege and binary logging is enabled",
+      "rootCause": "mysql:8.4 enables binary logging by default; creating triggers as the non-root migration user (apphub_api) requires log_bin_trust_function_creators=1. The backend integration tests never hit this because they run Flyway as root (Flyway.configure().dataSource(url, \"root\", ...)).",
+      "fix": "tools/ci-e2e-stack.py mysql_up: mysql:8.4 container now starts with --log-bin-trust-function-creators=1",
+      "verifiedBy": "stack up completed and all 6 E2E tests passed afterwards"
+    },
+    {
+      "symptom": "vite dev server readiness probe timed out although vite reported 'ready'",
+      "rootCause": "vite's default host 'localhost' bound only ::1 on this machine; the probe and playwright baseURL use 127.0.0.1",
+      "fix": "tools/ci-e2e-stack.py web_up: npm run dev -- --port <p> --strictPort --host 127.0.0.1",
+      "verifiedBy": "vite ready on 127.0.0.1:5180, E2E green"
+    }
+  ],
+  "testFixesDuringTheControlledRun": [
+    "getByRole('button', {name}) is substring-based: navigation buttons (应用管理/终端/概览与文档/终端说明) are now matched with exact: true after the portal page's 前往应用管理中心 / 前往应用管理模块发布应用 buttons caused strict-mode violations",
+    "the task-console script assertion now matches the user-facing names the UI renders (构建 demo-portal) instead of the raw script name deploy-build",
+    "the request-surface test excludes vite's /src/api/*.ts module serving from the off-/api/v1 check",
+    "tag assertions are scoped to the detail panel because the cards behind the modal also render tags"
+  ],
+  "runtimeArtifactPolicy": "Runtime artifacts stay under .local/ (git-ignored). In the hosted CI run they are uploaded as the artifacts declared in ci.yml; generated credentials (.local/ci-e2e/creds.env, mode 600) are never an artifact input in either mode."
+}

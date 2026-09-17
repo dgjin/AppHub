@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-09-17T08:20:14.453631+00:00",
+  "environment": "macOS arm64 / Zulu 21.0.12.1 / MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.api.project.PortalCustomAppsHttpIntegrationTest",
+    "dev.apphub.api.project.PortalInteractionsHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.project.PortalCustomAppsHttpIntegrationTest.xml",
+      "sha256": "cd6ded04e4cd1ad8b5313a03dd976cdebd05c29b5f5f77eec5cae5722aea4924"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.PortalInteractionsHttpIntegrationTest.xml",
+      "sha256": "d2b0dd2aac9609a5d0ba69df98dd7ecf591444b12e8e590d9bfc8f41ef407541"
+    }
+  ],
+  "totals": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

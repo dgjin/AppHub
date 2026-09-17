@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="49" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest" time="13.227" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAllowlistedTargetsAreMeasuredAndFailuresStayExplicit" classname="dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest" time="2.304" />
+    <testcase name="confirmationIsCreatorBoundSingleUseAndExpiryAware" classname="dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest" time="4.385" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.RollbackHttpIntegrationTest" time="21.317" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAMaintainerWithAClosedBodyAndAValidTagReachesTheRollbackQueue" classname="dev.apphub.api.project.RollbackHttpIntegrationTest" time="5.816" />
+    <testcase name="theEnvironmentCapabilityAndThePinnedSecretAreRecheckedAtSubmission" classname="dev.apphub.api.project.RollbackHttpIntegrationTest" time="0.838" />
+    <testcase name="anAcceptedRollbackFreezesTheReleaseAndReplaysIdempotently" classname="dev.apphub.api.project.RollbackHttpIntegrationTest" time="0.524" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="12.672" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="freeFormCommandsUnsupportedDriversAndUnapprovedReferencesAreRefused" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="4.443" />
+    <testcase name="theRegistryTagGuardsConcurrentEditsAndProtectedTargetsCannotBeRemoved" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="0.701" />
+    <testcase name="theLastTargetCanBeRemovedWithoutStoppingAnythingImplicitly" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="0.44" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.ProjectSchemaMySqlTest" time="88.642" tests="14" errors="0" skipped="0" failures="0">
+    <testcase name="idempotencyDistinguishesRequesterScopeTypeAndKeyWithoutNullScanLoophole" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="8.058" />
+    <testcase name="allThreeVersionFamiliesEnforceOwnershipAndHeadsAndSecretRefsPinExactVersions" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.765" />
+    <testcase name="headCreationAndVersionAppendRollBackAtomicallyAndStaleCasLeavesNoVersion" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.177" />
+    <testcase name="concurrentHeadCasHasOneWinnerAndRechecksTheStalePredicateAfterTheLockWait" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.518" />
+    <testcase name="emptyV1ThroughV5HasExactInventoryStorageTriggersAndStandardCompositeParentKeys" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.82" />
+    <testcase name="immutableRowsRejectChangedAndUnchangedUpdatesAndDeletesAndReleasesFinalizeOnlyOnce" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.174" />
+    <testcase name="cleanupPlansAreConsumedOnceAndItemsMustBelongToTheSameProject" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.052" />
+    <testcase name="legacyRecordsStayUnverifiedAndHistoricalParentsUseRestrictNotCascade" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="5.607" />
+    <testcase name="upgradingV3PreservesUsersAuditAndSessionBytesAndIsIdempotent" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="5.519" />
+    <testcase name="jobsAcceptEveryValidTypeAndRejectNullAndUnrelatedReferenceCombinations" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.381" />
+    <testcase name="jobForeignKeysRejectWrongProjectRootIdentityAndFrozenInputs" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.75" />
+    <testcase name="leasesRequireOwnerDeadlineAndNonnegativeGenerations" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="5.838" />
+    <testcase name="deploymentGraphRejectsCrossProjectReferencesIncludingServicesWithoutTargets" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="5.868" />
+    <testcase name="deploymentGraphRejectsSameProjectWrongTargetReleaseConfigAndServiceJob" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.025" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.release.ArtifactStoreTest" time="0.038" tests="9" errors="0" skipped="0" failures="0">
+    <testcase name="anOccupiedVersionKeyIsRefusedAndTheStoredBytesStayUntouched" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.017" />
+    <testcase name="aRetainedArtifactVerifiesAgainstItsRecordedDigest" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.003" />
+    <testcase name="aVanishedOrEscapingRetainedArtifactIsRefusedAsMissing" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.003" />
+    <testcase name="aTamperedRetainedArtifactIsRefusedByDigest" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.004" />
+    <testcase name="theStoredBytesAreDigestedAndLiveUnderTheVersionKey" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.004" />
+    <testcase name="aVersionLabelThatWouldLeaveTheStoreIsRefused" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+    <testcase name="anUnconfiguredStoreRefusesVerificationToo" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+    <testcase name="anUnreadableOrVanishedArtifactIsRefusedAsMissing" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.002" />
+    <testcase name="anUnconfiguredStoreRefusesEveryWrite" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RollbackMySqlTest" time="19.915" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="aVanishedRetainedArtifactRefusesTheRollbackBeforeAnythingStops" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="1.38" />
+    <testcase name="anUnverifiedLegacyReleaseCannotBeRolledBack" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="0.733" />
+    <testcase name="aRollbackRestoresTheExactRetainedReleaseWithoutRebuilding" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="3.914" />
+    <testcase name="aRollbackThatNeverBecomesHealthyRecoversTheActiveReleaseAndKeepsThePointer" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="8.007" />
+    <testcase name="aTamperedRetainedArtifactIsRefusedAsADigestMismatch" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="0.622" />
+    <testcase name="aRollbackOfAnUnknownReleaseIsRefusedBeforeAnythingStops" classname="dev.apphub.runner.execution.RollbackMySqlTest" time="0.581" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="15.869" tests="12" errors="0" skipped="0" failures="0">
+    <testcase name="aNonZeroExitIsRecordedAsFailedWithTheCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.296" />
+    <testcase name="anUnconfirmedCancelIsFrozenAsUnknownAndNeverMarkedCancelled" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.201" />
+    <testcase name="anUnconfirmedTimeoutIsFrozenAsUnknownAndNeverMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.181" />
+    <testcase name="aSplitHolderCannotOverwriteAnOutcomeFrozenAfterItsLeaseExpired" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="2.218" />
+    <testcase name="shellMetacharactersInsideAnArgumentAreNeverSplitOrInterpreted" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.163" />
+    <testcase name="aTimedOutProcessIsConfirmedKilledAndOnlyThenMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.272" />
+    <testcase name="aJobTypeThisRunnerCannotExecuteIsFrozenRatherThanLeftRunningOrDropped" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.167" />
+    <testcase name="aDatabaseOutageDuringExecutionNeverAbandonsTheRunningProcess" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="2.216" />
+    <testcase name="aScriptDisabledAfterEnqueueIsRefusedAtClaimTime" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.134" />
+    <testcase name="aRunningJobCancelledByTheOperatorIsConfirmedStoppedAndOnlyThenMarkedCancelled" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.426" />
+    <testcase name="aCommandJobRunsLogsAndReportsItsExitCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.163" />
+    <testcase name="reconcileFreezesWorkWhoseHolderDisappeared" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.468" />
+  </testsuite>
+</testsuites>

@@ -1,0 +1,102 @@
+P6-09 clean isolated environment rebuild verification
+
+recordedAtUtc: 2026-09-16T11:03:05Z
+verdict: passed
+deliveryVersion: 0.1.0-SNAPSHOT
+scope: pristine source export -> both builds -> shipped stage_release + preflight -> released jars on an isolated Linux stack (fresh MySQL 8.4)
+
+environment:
+  platform: macOS-27.0-arm64-arm-64bit
+  java: openjdk version "21.0.12.1" 2026-08-18 LTS
+  node: v22.23.1
+  python: 3.12.0
+  dockerServer: 29.2.1
+  dockerImages:
+    mysql:8.4: sha256:4d061d35d775d80e92dea32bed141509a917769da4b93efa5e0397407994eae7
+    eclipse-temurin:21-jdk: sha256:6540e6227f4633da55bd3bb9176c7a1d70b3d08c0dc2f1f664311adc350c0570
+  dockerHost: unix:///Users/dgjin/.colima/apphub/docker.sock
+  apiHostPort: 127.0.0.1:18096
+  webHostPort: 127.0.0.1:18097
+
+steps:
+  [1/11] preflight (0.2s): engine, toolchain and ports
+      platform: "macOS-27.0-arm64-arm-64bit"
+      java: "openjdk version \"21.0.12.1\" 2026-08-18 LTS"
+      node: "v22.23.1"
+      python: "3.12.0"
+      dockerServer: "29.2.1"
+      dockerImages: {"mysql:8.4": "sha256:4d061d35d775d80e92dea32bed141509a917769da4b93efa5e0397407994eae7", "eclipse-temurin:21-jdk": "sha256:6540e6227f4633da55bd3bb9176c7a1d70b3d08c0dc2f1f664311adc350c0570"}
+      dockerHost: "unix:///Users/dgjin/.colima/apphub/docker.sock"
+      apiHostPort: "127.0.0.1:18096"
+      webHostPort: "127.0.0.1:18097"
+  [2/11] clean-source-export (1.0s): pristine repository copy
+      files: 610
+      destination: ".local/p609-drill/src"
+      excludes: [".git", ".local", ".tools", "__pycache__", "dist", "node_modules", "target"]
+  [3/11] backend-clean-build (4.1s): reactor package from the clean copy
+      jars: {"apphub-api": {"sha256": "ba04a97e1fe818ccca27f4646f86011247256dbadc82a0a9f782a7986e54f0da", "bytes": 72810519}, "apphub-runner": {"sha256": "3baecb162fd0e857e99c1dbdf581f57d63b7e963f9618ccbe3d2107f49126ece", "bytes": 22884647}}
+      log: ".local/p609-drill/build-backend.log"
+      command: "backend/mvnw -B -ntp -pl apphub-api,apphub-runner -am package -DskipTests"
+  [4/11] frontend-clean-build (3.4s): npm ci + vite build from the clean copy
+      distFiles: 3
+      indexHtmlSha256: "0972c4a9f79dfc40277db1521d014d5a0b6d8b00e1d0a5717a49dc846e2f4ba5"
+  [5/11] delivery-staged-shipped-function (0.9s): stage_release + share payload + source snapshot
+      version: "0.1.0-SNAPSHOT"
+      releaseJars: {"apphub-api.jar": {"sha256": "ba04a97e1fe818ccca27f4646f86011247256dbadc82a0a9f782a7986e54f0da", "bytes": 72810519}, "apphub-runner.jar": {"sha256": "3baecb162fd0e857e99c1dbdf581f57d63b7e963f9618ccbe3d2107f49126ece", "bytes": 22884647}}
+      log: ".local/p609-drill/stage-delivery.log"
+  [6/11] release-preflight-ok (0.1s): shipped apphub-preflight.sh
+      exitCode: 0
+      outputTail: ["==> preflight OK: /Users/dgjin/dgjinapp/apphub/.local/delivery/release (version 0.1.0-SNAPSHOT)"]
+  [7/11] migrator-migrate-and-validate (7.1s): fresh MySQL + SchemaMigrator from the released jar
+      migrate: {"exitCode": 0, "outputTail": ["Migrations applied: 5"]}
+      validate: {"exitCode": 0, "outputTail": ["Migration validation passed."]}
+  [8/11] api-boot-and-smoke (6.3s): released API jar, real HTTP surface
+      bootSeconds: 5.3
+      csrf: "200"
+      login: "200"
+      projects: {"status": 200, "payloadType": "dict"}
+      containerLogSaved: "api.log"
+  [9/11] runner-boot-and-heartbeat (12.6s): released Runner jar, live heartbeat
+      startedMarker: true
+      heartbeatAdvanced: true
+      heartbeatFreshnessSeconds: 1
+      instanceStatus: "RUNNING"
+      identity: "p609-runner-1"
+  [10/11] web-static-served (0.1s): release web/ served and fetched
+      indexStatus: 200
+      contentType: "text/html"
+      assets: ["/assets/index-BvNVcGiE.css", "/assets/index-SlPYuZxX.js"]
+      assetBytes: "non-empty"
+  [11/11] delivery-manifest-and-secret-scan (0.7s): delivery-manifest.py record (scans + CI artifact check)
+      manifest: "docs/evidence/P6/delivery-manifest.json"
+      manifestSha256: "79c09fe4d75c96c2f9aec20064e2b088d1049bfd6a23bbf86166c45290547ef8"
+      deliverySetDigest: "a0f4bf2dd024c1312b1b9c8413d8f2b770d12cd58e8ae06e388a7fbea571dc45"
+      deliveryScan: {"scannedFiles": 24, "findings": 0}
+      ciUploads: {"coveredFiles": 139, "coveredFindings": 0, "rawSecretsFileOutsideUploads": true}
+      log: ".local/p609-drill/record-manifest.log"
+
+checks:
+  CHECK preflight: passed
+  CHECK clean-source-export: passed
+  CHECK backend-clean-build: passed
+  CHECK frontend-clean-build: passed
+  CHECK delivery-staged-shipped-function: passed
+  CHECK release-preflight-ok: passed
+  CHECK migrator-migrate-and-validate: passed
+  CHECK api-boot-and-smoke: passed
+  CHECK runner-boot-and-heartbeat: passed
+  CHECK web-static-served: passed
+  CHECK delivery-manifest-and-secret-scan: passed
+  summary: 11/11 checks passed
+
+notCovered:
+  - the production host itself (systemd, nginx, TLS, OS least privilege): P6-03 field execution stays deferred by user decision
+  - GitHub Actions runners: the CI-artifact secret claim is verified in delivery-manifest.json against the upload definition and local surface equivalents
+  - byte-identical rebuilds: digests pin this run's artifacts; cross-build equality is not claimed
+  - job execution against the live legacy service or the shared 127.0.0.1:3000: never touched by this drill
+
+tools:
+  tools/rebuild-drill.py: sha256:b5a3f66b4dddb630cf01bede760561080f80fa5a8a70c423a75b00d4e95643d4
+  tools/delivery-manifest.py: sha256:99bdc8d06784ef3178335039a6bedb0d13a9e4ae5c851a8cc000811283fcd2ff
+  deploy/bin/apphub-lib.sh: sha256:0d9d29019431727c377d1b2d371756666be3fecf8d4d60b15b08cc76bb7a44cf
+  deploy/bin/apphub-preflight.sh: sha256:addc9860f51844c05961036ee8a140b22269ad10635e8cc3b39ffba2b5e6eef6

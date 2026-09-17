@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-09-15T05:20:51.733032+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.api.execution.JobQueryHttpIntegrationTest",
+    "dev.apphub.api.project.DeploymentQueryHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.execution.JobQueryHttpIntegrationTest.xml",
+      "sha256": "abdbbc1fdab47aa1d8384303989a0c3d9cb096c129b5654fe5bccdc2b2757139"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.DeploymentQueryHttpIntegrationTest.xml",
+      "sha256": "dd75f2e68512eb74961427583d8acb679c95f1bb4576826bfeb3bb820b5bdbd2"
+    }
+  ],
+  "totals": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

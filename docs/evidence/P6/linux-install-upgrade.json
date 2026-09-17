@@ -1,0 +1,103 @@
+{
+  "ticket": "P6-03",
+  "title": "Linux deployment material: install/upgrade scripts, hardened systemd units, same-origin TLS front, isolated per-table DB accounts, secret injection, pre-start version/checksum validation",
+  "date": "2026-09-15",
+  "status": "static-verified; real-machine install/upgrade rehearsal DEFERRED and recorded as not covered",
+  "userDecision": "On 2026-09-15 the operator chose 'documentation and configuration first, real machine deferred': produce deploy/ and the docs/deployment.md production chapter with secret-free templates and static validation, keep P6-03 open on the acceptance matrix, and continue with the locally completable P6 items.",
+  "deliverables": {
+    "scripts": [
+      "deploy/bin/apphub-lib.sh (POSIX helpers, bash -n clean)",
+      "deploy/bin/apphub-preflight.sh (VERSION/SHA256SUMS/Java 21/jar manifest version/PropertiesLauncher checks)",
+      "deploy/bin/apphub-provision-db.sh (three accounts, fresh random credentials, grants application, secret files 0600 root:root)",
+      "deploy/bin/apphub-install.sh (accounts, directory matrix, frozen release, atomic current symlink, units, env materialisation; never writes secrets or starts services)",
+      "deploy/bin/apphub-upgrade.sh (pre-stop validate with the running jar, stop runner then api, migrate with the new jar, atomic switch, 60s health gate before runner start; no automatic rollback)"
+    ],
+    "systemd": [
+      "deploy/systemd/apphub-api.service (Type=exec, dedicated user, empty CapabilityBoundingSet, ProtectSystem=strict, mandatory env+secrets files, production profile)",
+      "deploy/systemd/apphub-runner.service (same hardening, TMPDIR into the allowlisted workspace, no web surface, no Docker socket)"
+    ],
+    "nginx": "deploy/nginx/apphub.conf (80 -> 301, 443 TLSv1.2/1.3, static SPA with try_files fallback, /api/v1/ -> http://127.0.0.1:8081 as the only proxy_pass, /actuator/ explicitly 404, HSTS/nosniff/SAMEORIGIN/Referrer-Policy)",
+    "envTemplates": [
+      "deploy/env/api.env.template (loopback address, least-privilege account, FLYWAY_ENABLED=false, controlled directories, fail-closed empty ALLOWED_ROOT_BASES placeholder)",
+      "deploy/env/api.secrets.env.template (DB password, bootstrap admin, secret master key, log cursor key, optional AI key)",
+      "deploy/env/runner.env.template (DB URL, runner account, required identity, baseline path, empty allowed-env list)",
+      "deploy/env/runner.secrets.env.template (runner DB password only)",
+      "deploy/env/migrate.secrets.env.template (migration URL/username/password; SchemaMigrator only)"
+    ],
+    "sql": [
+      "deploy/sql/grants.sql.template (three-account per-table matrix: migrate ALL on apphub.*; api full-table SELECT + per-table DML, append-only tables and audit_events INSERT/SELECT only, releases/service_instances/runner_instances read-only, no DDL, no GRANT OPTION; runner fixed write lists, no DELETE, no config/secret tables)",
+      "deploy/sql/runner-registration.sql.template (idempotent runner_instances bootstrap row required by the lease foreign key)"
+    ],
+    "docs": "docs/deployment.md production chapter: host/accounts/directory matrix, DB grants, first install, upgrade ordering and failure semantics, credential rotation, SchemaMigrator entry point, not-covered list",
+    "checker": [
+      "tools/check-deploy-config.py (8 static check categories; --json report; SHA-256 inventory)",
+      "tools/test_check_deploy_config.py (baseline + 15 single-violation fixtures)"
+    ]
+  },
+  "codeArtifacts": {
+    "deploy/README.md": "adca6a00bf3c8edc7933fa154758d23929cfd66667ec085e5406e2287c57dd35",
+    "deploy/bin/apphub-install.sh": "53c27463a02c6cbb8c4536a7d825c008376030674e5e18a4db47a8a0e4db67d2",
+    "deploy/bin/apphub-lib.sh": "0d9d29019431727c377d1b2d371756666be3fecf8d4d60b15b08cc76bb7a44cf",
+    "deploy/bin/apphub-preflight.sh": "addc9860f51844c05961036ee8a140b22269ad10635e8cc3b39ffba2b5e6eef6",
+    "deploy/bin/apphub-provision-db.sh": "49f72a3c4c182c042985582f5f3319e1f24a520598e81600f053a0744de23d31",
+    "deploy/bin/apphub-upgrade.sh": "aca9fdd71b0b72127c23571ecd9a0f2546f7c0c26c07b946af3b988be8f35d72",
+    "deploy/env/api.env.template": "51f54a2efbd663c19418ab54d8bf6dcfaca6d21cb0deda40ab7dc2676b2c5e8c",
+    "deploy/env/api.secrets.env.template": "d3b2357c45ee499269464ce03acd26559a37750399c550008f94bd4bc2d4ee1a",
+    "deploy/env/migrate.secrets.env.template": "ea5b7861b7dde288e329012435d31bd13d9fb6014e05f635094ce211088b57de",
+    "deploy/env/runner.env.template": "f055b0960b4edeac6502478af65e184e2a26d3c9ce2fafd5fe9a53e241e87d04",
+    "deploy/env/runner.secrets.env.template": "faaa39b587eb8eab1bf7a190932cfe2b677b4dccb86915a92193c3cc4222369a",
+    "deploy/nginx/apphub.conf": "9c83ff1fcb3738e05f734c943a93217f46d9f9b358722bffb1f3d259ac1430cb",
+    "deploy/sql/grants.sql.template": "e55ac218185ee608981dcee89f4faa4be976892796e2293ba48d7965b17f6b59",
+    "deploy/sql/runner-registration.sql.template": "c292f567b210a479b4e8e6664e3fe5c0f4ce8fa7a93c65d6013b125201302d9c",
+    "deploy/systemd/apphub-api.service": "e92315c7c93d416235eaa2c7de2cb31bc9641c8ae232d4bfe40be7bbca108bbd",
+    "deploy/systemd/apphub-runner.service": "fc0997170ea66321f2ea44016007e7c451a264c015d01f9466617db8715c2841",
+    "docs/deployment.md": "bc6c7a377489166b3f134d16d10e43dd91ce52e751b7738b0e9229be775cbae4",
+    "tools/check-deploy-config.py": "73609774d7ca4370d770cf23e56f7453164aaeff335476c98b5eacc31d094cb2",
+    "tools/test_check_deploy_config.py": "7e49df957f33747c39bdcecde49777ed5c69931265dfc865f3a164711f9aa230",
+    "docs/evidence/P6/deploy-config-check.json": "e6aac05756a48b6eb692dbe344c3dcc43b6f920b65a4486d3e5bcd35d0705d49"
+  },
+  "staticVerification": {
+    "checker": {
+      "command": "python3 -B tools/check-deploy-config.py",
+      "result": "passed",
+      "files": 16,
+      "categories": [
+        "bash -n on every deploy script",
+        "systemd unit contract: INI shape, exact mandatory EnvironmentFile pairs (no '-' prefix), ExecStart fragments, hardening set, empty CapabilityBoundingSet, per-role ReadWritePaths allowlist",
+        "nginx: TLS listener, single proxy_pass to 127.0.0.1:8081, actuator 404, SPA fallback, certificate paths, security headers",
+        "env templates: key subset of the ${APPHUB_*} surface extracted from both application ymls plus SchemaMigrator, secret-shaped keys only in *.secrets.env.template, required keys per file, value shape and generated-secret detection",
+        "grants: three accounts only, table names derived from V1-V5 migrations (exactly 30), V5 trigger-immutable tables and audit_events INSERT/SELECT-only for the API, fixed runner write lists, no DELETE for the runner, no GRANT OPTION, no DDL grants",
+        "secret scan across deploy/ (private keys, long hex/base64 tokens)",
+        "banned fragments (docker.sock, port 3000) in every operational file",
+        "documentation cross references (ReadWritePaths, account and script names, SchemaMigrator entry point)"
+      ],
+      "machineReadableReport": "docs/evidence/P6/deploy-config-check.json"
+    },
+    "negativeTests": "python3 -B tools/test_check_deploy_config.py -> Ran 16 tests, OK (baseline passes; single-violation fixtures for plain-template secret, unknown key, missing required key, generated secret value, immutable-table UPDATE, DDL grant, runner DELETE, unknown account, removed hardening, optional EnvironmentFile prefix, unexpected ReadWritePaths, redirected upstream, bash syntax error, private-key marker, removed documented path are all rejected with the expected message)",
+    "toolsSuite": ".tools/contract-venv/bin/python -B -m unittest discover -s tools -p 'test_*.py' -> Ran 148 tests in 8.118s, OK (132 pre-existing + 16 new)",
+    "environment": "macOS host, python3 (system) for the checker; contract venv for the discovery run. No deploy script was executed; no service, database or container was touched."
+  },
+  "requirementCoverage": {
+    "Linux install and upgrade path": "apphub-install.sh / apphub-upgrade.sh / apphub-preflight.sh with staged, frozen releases and atomic current switch",
+    "separate OS identities": "apphub-api and apphub-runner system users in the apphub group, nologin, no home",
+    "directory permissions": "documented matrix: logs 2750 setgid, artifacts/workspace/configs 0750, secrets 0700, imports 0750, /etc/apphub 0750 files 0600",
+    "API/Runner process management": "hardened systemd units with mandatory env files, restart policy and read-write allowlists",
+    "same-origin TLS": "deploy/nginx/apphub.conf, static front plus single 127.0.0.1:8081 upstream, actuator never exposed",
+    "isolated database accounts": "three accounts with per-table grants derived from the verified write surfaces; provision script recreates accounts so no stale privilege survives",
+    "secret injection": "generated at provision time into /etc/apphub/*.secrets.env (0600 root:root); systemd injects; templates carry placeholders only",
+    "pre-start version validation": "preflight checks VERSION, SHA256SUMS, both jar manifest versions, Java 21 and the PropertiesLauncher migration entry point; upgrade additionally validates the schema against the running jar before stopping anything",
+    "documentation": "docs/deployment.md production chapter with closed-loop cross references enforced by the checker"
+  },
+  "notCovered": [
+    "Real Linux host install rehearsal: scripts executed end to end on a target distribution",
+    "Real upgrade rehearsal: stop ordering, migrate output, health-gate timing, failure-path behaviour",
+    "nginx/TLS live serving with real certificates and domain",
+    "Monitoring, alerting, backup/restore and switchover drill (later P6 items)",
+    "Multi-runner and rolling-upgrade strategies"
+  ],
+  "reproduce": [
+    "python3 -B tools/check-deploy-config.py --json docs/evidence/P6/deploy-config-check.json",
+    "python3 -B tools/test_check_deploy_config.py",
+    ".tools/contract-venv/bin/python -B -m unittest discover -s tools -p 'test_*.py'"
+  ]
+}

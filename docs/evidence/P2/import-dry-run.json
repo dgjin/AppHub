@@ -1,0 +1,68 @@
+{
+  "stage": "P2-05",
+  "operation": "POST /api/v1/admin/imports/preview",
+  "endpointImplemented": true,
+  "businessWrites": false,
+  "verifiedBy": "dev.apphub.api.legacy.LegacyImportHttpIntegrationTest.previewIsAdminOnlyDryRunThatReportsRatherThanInvents",
+  "junitEvidence": "docs/evidence/P2/import-idempotency-tests.xml",
+  "packageFormat": {
+    "versioned": true,
+    "supportedFormatVersion": 1,
+    "location": "an operator-staged directory configured by APPHUB_IMPORT_PACKAGE_DIRECTORY",
+    "identifier": "an opaque packageId matching ^[A-Za-z0-9_-]{1,128}$ resolved inside that directory; never a client path",
+    "emptyConfiguration": "refuses every preview and import (fail closed)"
+  },
+  "observedDryRunResults": [
+    {
+      "scenario": "well-formed package with explicit root mapping",
+      "outcome": "valid=true",
+      "counts": {"projects": 1, "scripts": 1, "favorites": 1, "legacyRecords": 1, "rejected": 0}
+    },
+    {
+      "scenario": "mapped root id does not exist",
+      "outcome": "valid=false",
+      "issue": "ROOT_NOT_FOUND",
+      "note": "mapping never registers a new OS root"
+    },
+    {
+      "scenario": "package source root is not mapped",
+      "outcome": "valid=false",
+      "issue": "MISSING_ROOT_MAPPING"
+    },
+    {
+      "scenario": "supplied digest differs from the staged package",
+      "outcome": "409 DIGEST_MISMATCH"
+    },
+    {
+      "scenario": "unknown package identifier",
+      "outcome": "404 PACKAGE_NOT_FOUND"
+    },
+    {
+      "scenario": "packageId attempts path traversal",
+      "outcome": "400 INVALID_REQUEST"
+    },
+    {
+      "scenario": "unrecognised legacy environment such as docker",
+      "outcome": "valid=false",
+      "issue": "AMBIGUOUS_ENVIRONMENT",
+      "note": "blocks the batch; docker intent is never guessed into a CONTAINER release"
+    },
+    {
+      "scenario": "legacy environment written as an abbreviation such as prod",
+      "outcome": "valid=true",
+      "issue": "ABBREVIATED_ENVIRONMENT (WARNING)",
+      "note": "mapped to PRODUCTION but flagged for operator confirmation"
+    }
+  ],
+  "noWritesConfirmed": [
+    "legacy_imports stays empty after a dry run",
+    "legacy_records stays empty",
+    "legacy_project_mappings stays empty",
+    "user_favorites stays empty"
+  ],
+  "authorization": {
+    "anonymous": "403 INVALID_CSRF (CSRF precedes authorization)",
+    "ordinaryUser": "403 FORBIDDEN",
+    "admin": "200"
+  }
+}

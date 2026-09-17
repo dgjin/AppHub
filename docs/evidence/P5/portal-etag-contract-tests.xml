@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="7" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="15.769" tests="7" errors="0" skipped="0" failures="0">
+    <testcase name="listingIsScopedToCurrentMembershipIncludingFiltersAndTotals" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="2.043" />
+    <testcase name="unauthorizedProjectsAreConcealedAsNotFound" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.408" />
+    <testcase name="roleSeparatesReadingFromEditingAndStalePreconditionsAreRejected" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.834" />
+    <testcase name="favoritesArePrivateToTheCallingUserAndIdempotent" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.735" />
+    <testcase name="portalEntriesFollowCurrentAuthorizationAndRejectCredentialLinks" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.905" />
+    <testcase name="revocationEndsAccessOnTheNextRequestWithoutWaitingForExpiry" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.57" />
+    <testcase name="archivalRequiresAdminPreconditionsAndPreservesHistory" classname="dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest" time="0.777" />
+  </testsuite>
+</testsuites>

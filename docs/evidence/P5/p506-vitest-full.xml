@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="130" failures="0" errors="0" time="0.333214125">
+    <testsuite name="src/api/client.test.ts" timestamp="2026-09-15T12:29:47.009Z" hostname="MacBook-Pro-2.local" tests="17" failures="0" errors="0" skipped="0" time="0.041115834">
+        <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; fixes the browser to the same-origin /api/v1 prefix" time="0.01737425">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; GET goes to /api/v1 with credentials same-origin and no CSRF fetch" time="0.003983166">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; a write first reads /auth/csrf and attaches the returned header" time="0.00154525">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; caches the CSRF token across consecutive writes" time="0.001501541">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; propagates If-Match and Idempotency-Key as explicit preconditions" time="0.000826875">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="error mapping &gt; maps a ProblemDetail body to ApiError with code, status and traceId" time="0.002111958">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="error mapping &gt; retries a write exactly once when the CSRF token was rotated (403 INVALID_CSRF)" time="0.001365625">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="error mapping &gt; maps a transport failure to a network ApiError without touching the session" time="0.003746375">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="error mapping &gt; rejects an unparseable success body as a parse error" time="0.001336">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="error mapping &gt; treats 204 / empty body as an empty success" time="0.000882417">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="401 session-expiry hook &gt; fires for a 401 outside /auth/**" time="0.000852">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="401 session-expiry hook &gt; does not fire for a 401 on /auth/** (anonymous probing is normal)" time="0.000551334">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; skips undefined / null / empty query values but keeps zero" time="0.001678667">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; serializes provided query values in insertion order" time="0.000629416">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; formats If-Match values exactly like the server EntityTags.format" time="0.000525125">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; generates distinct non-empty idempotency keys" time="0.000770958">
+        </testcase>
+        <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; describeError never invents success and names the real failure" time="0.000654958">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/api/configDraft.test.ts" timestamp="2026-09-15T12:29:47.010Z" hostname="MacBook-Pro-2.local" tests="22" failures="0" errors="0" skipped="0" time="0.0073405">
+        <testcase classname="src/api/configDraft.test.ts" name="mask policy &gt; recognises all-stars and the server placeholder words" time="0.000577875">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="mask policy &gt; does not classify real values as masks" time="0.000161208">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="mask policy &gt; the display mask constant is bullets, not stars" time="0.000104125">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="buildDraft &gt; lists fields and secrets sorted, with keep defaults and no dirt" time="0.004255375">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="buildDraft &gt; a pristine draft has nothing to submit and says so" time="0.000193">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="buildDraft &gt; a null version is a valid first-creation draft with baseVersion 0" time="0.00006475">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; sends only the changed field and keeps its numeric type" time="0.0001635">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; keeps booleans boolean when the text still parses" time="0.000069">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; refuses a star mask as an ordinary value before any request exists" time="0.000229375">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; refuses a placeholder word as an ordinary value" time="0.000065042">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; deletes an existing field only via an explicit delete" time="0.000045834">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; adds a new field and refuses a nameless or duplicating one" time="0.000126667">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; refuses a name that is both an ordinary field and a secret reference" time="0.00003775">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; refuses an invalid field name" time="0.000027083">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; keep is omitted from the request entirely" time="0.000029708">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; replace carries the exact target version id and never a value" time="0.000060042">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; replace without a target is refused" time="0.0000325">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; replace pointing back at the pinned version is a no-op, not a 409 request" time="0.000041459">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; delete is an explicit delete operation" time="0.000031375">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; a new reference (created by pointing at the current head) submits op:set" time="0.00003275">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; the whole request can never contain the display mask" time="0.000077458">
+        </testcase>
+        <testcase classname="src/api/configDraft.test.ts" name="display helpers &gt; displayValue stringifies scalars without changing them" time="0.00003675">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/api/draftGuard.test.ts" timestamp="2026-09-15T12:29:47.011Z" hostname="MacBook-Pro-2.local" tests="8" failures="0" errors="0" skipped="0" time="0.00239475">
+        <testcase classname="src/api/draftGuard.test.ts" name="createLatestGuard &gt; exposes only the newest claim as current" time="0.000617958">
+        </testcase>
+        <testcase classname="src/api/draftGuard.test.ts" name="createLatestGuard &gt; an outstanding claim goes stale the moment a newer one is claimed" time="0.000157042">
+        </testcase>
+        <testcase classname="src/api/draftGuard.test.ts" name="reconcileDraft &gt; a clean editor adopts the server value" time="0.000281125">
+        </testcase>
+        <testcase classname="src/api/draftGuard.test.ts" name="reconcileDraft &gt; a dirty draft survives an unchanged server value" time="0.000065333">
+        </testcase>
+        <testcase classname="src/api/draftGuard.test.ts" name="reconcileDraft &gt; a dirty draft is kept and flagged when the server moved underneath it" time="0.000091917">
+        </testcase>
+        <testcase classname="src/api/draftGuard.test.ts" name="reconcileDraft &gt; the first observation (no previous server) never fabricates a conflict" time="0.000061084">
+        </testcase>
+        <testcase classname="src/api/draftGuard.test.ts" name="isWriteConflict &gt; treats exactly 409 and 412 as concurrent-edit refusals" time="0.000164958">
+        </testcase>
+        <testcase classname="src/api/draftGuard.test.ts" name="isWriteConflict &gt; leaves validation, auth, server and non-API failures alone" time="0.000145333">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/api/endpoints.test.ts" timestamp="2026-09-15T12:29:47.012Z" hostname="MacBook-Pro-2.local" tests="32" failures="0" errors="0" skipped="0" time="0.011026541">
+        <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; submit sends exactly {targetId, version, configVersionId} with If-Match and an idempotency key" time="0.00241725">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list carries targetId and paging as a GET on the same history path" time="0.000572458">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list without a query reads the first page without inventing parameters" time="0.000274333">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="targets &gt; rollback sends {releaseId} with the target If-Match and an idempotency key" time="0.0003295">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="targets &gt; healthCheck is a bodyless POST with an idempotency key" time="0.000284041">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; createPlan posts the whitelist targets without a version" time="0.000289458">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; confirm posts the frozen planId + version with an idempotency key" time="0.000298958">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="files &gt; read passes relativePath as a query parameter" time="0.000788875">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="files &gt; write sends {relativePath, content} with the file If-Match" time="0.000615792">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runService posts to /runs with an idempotency key" time="0.000371084">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runCommand posts to /commands with an idempotency key" time="0.000263292">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs omits the cursor parameter on the first read" time="0.000159416">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs passes the cursor for continuation reads" time="0.000152125">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list passes only the declared query parameters" time="0.000134625">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list without a query stays a bare GET on /jobs" time="0.00010025">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; get reads one exact task by id" time="0.000145084">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="projects &gt; auth.me is a GET on /auth/me" time="0.000105833">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setFavorite sends {favorite: true}" time="0.000131166">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setTags sends {tags} with the project If-Match" time="0.000138292">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="projects &gt; savePortal sends the portal input with the portal If-Match" time="0.000632959">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="projects &gt; archive is a POST with If-Match and no body" time="0.000213917">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="members &gt; members is a GET on /projects/{id}/members" time="0.000146875">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="members &gt; setMember sends exactly {userId, projectRole, capabilities} with the project If-Match" time="0.000158083">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; list carries the required relativePath query parameter" time="0.000119792">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; get reads one exact immutable version by id" time="0.000098417">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; create posts exactly the CAS body and never a mask" time="0.000224167">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; secrets list is a paged GET that only returns metadata" time="0.000185625">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="roots &gt; list is a paged GET on /roots" time="0.000094625">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="roots &gt; create sends exactly {name, path}" time="0.000119875">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="roots &gt; scan is a bodyless POST with an idempotency key" time="0.000126667">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="ai explanations &gt; explain sends exactly {projectId, prompt} - the frozen body has no jobId required and no version headers" time="0.000145916">
+        </testcase>
+        <testcase classname="src/api/endpoints.test.ts" name="ai explanations &gt; explain attaches jobId only when one is provided" time="0.000087209">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/api/legacy-api-guard.test.ts" timestamp="2026-09-15T12:29:47.013Z" hostname="MacBook-Pro-2.local" tests="8" failures="0" errors="0" skipped="0" time="0.010675625">
+        <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; no source file references the legacy Express dev server (port 3000)" time="0.002763958">
+        </testcase>
+        <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; no quoted string requests a pre-migration /api path (only /api/v1 exists)" time="0.002564709">
+        </testcase>
+        <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; fetch is called from exactly one module: src/api/client.ts" time="0.001485916">
+        </testcase>
+        <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; client.ts builds relative /api/v1 paths only (no absolute URL escapes)" time="0.00024975">
+        </testcase>
+        <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; the deleted legacy PathScannerModal stays deleted" time="0.00032925">
+        </testcase>
+        <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; no browser module imports the legacy express server" time="0.002421916">
+        </testcase>
+        <testcase classname="src/api/legacy-api-guard.test.ts" name="the same-origin proxy is declared in vite.config.ts &gt; proxies &apos;/api/v1&apos; to the local Spring backend" time="0.00011975">
+        </testcase>
+        <testcase classname="src/api/legacy-api-guard.test.ts" name="the same-origin proxy is declared in vite.config.ts &gt; keeps changeOrigin false and never proxies the legacy port" time="0.000102958">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/api/session.test.ts" timestamp="2026-09-15T12:29:47.013Z" hostname="MacBook-Pro-2.local" tests="11" failures="0" errors="0" skipped="0" time="0.083124625">
+        <testcase classname="src/api/session.test.ts" name="loadSession &gt; settles into anonymous on a 401 from /auth/me" time="0.00815425">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="loadSession &gt; settles into authenticated with the user payload on 200" time="0.00443475">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="loadSession &gt; settles into unavailable with the real transport reason when the backend is down" time="0.002346791">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="login / logout &gt; posts URL-encoded credentials and stores the session user" time="0.002451">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="login / logout &gt; surfaces INVALID_CREDENTIALS and leaves the store untouched" time="0.003370875">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="login / logout &gt; logout ends in the anonymous state" time="0.002083875">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="login / logout &gt; logout still ends anonymous when the session was already gone (401)" time="0.002397458">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="expiry and the 401 hook &gt; markSessionExpired flips a loading session to expired with an honest message" time="0.001154375">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="expiry and the 401 hook &gt; markSessionExpired leaves an anonymous visitor anonymous" time="0.001216417">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="expiry and the 401 hook &gt; initSession wires the client hook: a later 401 flips authenticated -&gt; expired" time="0.052873542">
+        </testcase>
+        <testcase classname="src/api/session.test.ts" name="expiry and the 401 hook &gt; notifies subscribers on every state transition" time="0.001924917">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/ai-assistant.test.tsx" timestamp="2026-09-15T12:29:47.013Z" hostname="MacBook-Pro-2.local" tests="9" failures="0" errors="0" skipped="0" time="0.054047917">
+        <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; submits the project and the attached job, then renders the answer with its auditable trace id" time="0.028944875">
+        </testcase>
+        <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; sends jobId only when a job is attached and states the derived context before submitting" time="0.005846125">
+        </testcase>
+        <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; discloses a truncated log context instead of hiding the bound" time="0.004436875">
+        </testcase>
+        <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; shows the honest unavailable wording on 503 and fabricates nothing" time="0.003962917">
+        </testcase>
+        <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; reports an upstream timeout as a timeout, not as advice" time="0.003868667">
+        </testcase>
+        <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; names the two quota dimensions when the request is rate limited" time="0.004290875">
+        </testcase>
+        <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; asks for a project instead of offering an unbound request" time="0.0014115">
+        </testcase>
+        <testcase classname="src/components/ai-assistant.test.tsx" name="AiAssistantModal over POST /ai/explanations &gt; renders nothing while closed" time="0.000335209">
+        </testcase>
+        <testcase classname="src/components/ai-assistant.test.tsx" name="describeAiError &gt; keeps AI-specific statuses and falls back to shared wording for everything else" time="0.000388666">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/draft-protection-wiring.test.ts" timestamp="2026-09-15T12:29:47.014Z" hostname="MacBook-Pro-2.local" tests="15" failures="0" errors="0" skipped="0" time="0.002836958">
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="App poll: only the newest round may apply &gt; the list poll claims a token and drops superseded results" time="0.00051625">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="App poll: only the newest round may apply &gt; a concurrent-edit refusal of the tags save refreshes the baseline (draft kept)" time="0.000168333">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="App poll: only the newest round may apply &gt; deploy/rollback/portal handlers return the refusal text for inline display" time="0.0001155">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="App poll: only the newest round may apply &gt; the portal-config editor is reachable and reloadable (no dead UI)" time="0.00008925">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; every overlapping loader claims a token and applies only while current" time="0.000243958">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; the project switch drops every in-flight response" time="0.000065583">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; the tags editor reconciles server truth through reconcileDraft" time="0.000055167">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; the tags save closes the editor only after acceptance" time="0.000095208">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; deploy and rollback keep their drafts when refused" time="0.000329291">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="ProjectDetailModal: guarded loaders, protected drafts &gt; the ordinary-file editor can re-pull the server version explicitly" time="0.000061083">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="DeploymentManagerView: same draft contract &gt; target reloads are token-guarded (project switch, config path, refresh)" time="0.000066792">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="DeploymentManagerView: same draft contract &gt; submit keeps the version label when refused and clears it on acceptance" time="0.000104083">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="DeploymentManagerView: same draft contract &gt; a config-path reload alone no longer wipes the draft" time="0.000033">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="PortalConfigModal: a refused save stays open &gt; closes only on acceptance and shows the failure inline" time="0.00006625">
+        </testcase>
+        <testcase classname="src/components/draft-protection-wiring.test.ts" name="PortalConfigModal: a refused save stays open &gt; offers an explicit server reload after a stale write" time="0.000029041">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/draft-protection.test.tsx" timestamp="2026-09-15T12:29:47.014Z" hostname="MacBook-Pro-2.local" tests="4" failures="0" errors="0" skipped="0" time="0.118244625">
+        <testcase classname="src/components/draft-protection.test.tsx" name="tags editor: a poll refresh never overwrites a dirty draft &gt; keeps the draft, surfaces the conflict and adopts server truth only on demand" time="0.038891458">
+        </testcase>
+        <testcase classname="src/components/draft-protection.test.tsx" name="tags editor: only an accepted save closes the editor &gt; a refused save keeps the draft open with the failure inline" time="0.033922">
+        </testcase>
+        <testcase classname="src/components/draft-protection.test.tsx" name="file reads: an older response never lands over a newer one &gt; drops the slow package.json read after the user switched to requirements.txt" time="0.016202708">
+        </testcase>
+        <testcase classname="src/components/draft-protection.test.tsx" name="deployment manager: the version draft survives a refusal &gt; keeps the label on 412 and clears it only after acceptance" time="0.028765125">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/overlay-layers.test.ts" timestamp="2026-09-15T12:29:47.015Z" hostname="MacBook-Pro-2.local" tests="1" failures="0" errors="0" skipped="0" time="0.001260792">
+        <testcase classname="src/components/overlay-layers.test.ts" name="overlay z layers &gt; the toast outranks the modal overlay" time="0.000750833">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/task-log-wiring.test.ts" timestamp="2026-09-15T12:29:47.015Z" hostname="MacBook-Pro-2.local" tests="3" failures="0" errors="0" skipped="0" time="0.001145958">
+        <testcase classname="src/components/task-log-wiring.test.ts" name="ProjectDetailModal: the log tab renders the selected job through the shared panel &gt; imports JobStatusPanel from the shared module" time="0.000466542">
+        </testcase>
+        <testcase classname="src/components/task-log-wiring.test.ts" name="ProjectDetailModal: the log tab renders the selected job through the shared panel &gt; renders the panel for the selected job (pinned or instance-linked)" time="0.00011225">
+        </testcase>
+        <testcase classname="src/components/task-log-wiring.test.ts" name="ProjectDetailModal: the log tab renders the selected job through the shared panel &gt; keeps the read order: task panel first, raw log output block after it" time="0.000088666">
+        </testcase>
+    </testsuite>
+</testsuites>

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="PackagedApiOpenApiContract" tests="19" failures="0" errors="0" skipped="0">
+  <testcase classname="PackagedApiOpenApiContract" name="anonymous-identity-denied" />
+  <testcase classname="PackagedApiOpenApiContract" name="missing-csrf-denied" />
+  <testcase classname="PackagedApiOpenApiContract" name="csrf-bootstrap" />
+  <testcase classname="PackagedApiOpenApiContract" name="form-login" />
+  <testcase classname="PackagedApiOpenApiContract" name="csrf-bootstrap" />
+  <testcase classname="PackagedApiOpenApiContract" name="current-user" />
+  <testcase classname="PackagedApiOpenApiContract" name="account-page" />
+  <testcase classname="PackagedApiOpenApiContract" name="invalid-pagination" />
+  <testcase classname="PackagedApiOpenApiContract" name="invalid-account" />
+  <testcase classname="PackagedApiOpenApiContract" name="create-account" />
+  <testcase classname="PackagedApiOpenApiContract" name="duplicate-account" />
+  <testcase classname="PackagedApiOpenApiContract" name="missing-if-match" />
+  <testcase classname="PackagedApiOpenApiContract" name="malformed-if-match" />
+  <testcase classname="PackagedApiOpenApiContract" name="disable-synthetic-account" />
+  <testcase classname="PackagedApiOpenApiContract" name="stale-if-match" />
+  <testcase classname="PackagedApiOpenApiContract" name="malformed-json" />
+  <testcase classname="PackagedApiOpenApiContract" name="unsupported-login-media" />
+  <testcase classname="PackagedApiOpenApiContract" name="logout" />
+  <testcase classname="PackagedApiOpenApiContract" name="logged-out-identity-denied" />
+</testsuite>

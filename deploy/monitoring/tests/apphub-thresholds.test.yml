@@ -1,0 +1,59 @@
+# promtool unit tests for the confirmed P6-07 thresholds in ../apphub-alerts.yml (P6-07).
+# The boundary semantics are the contract: exactly 0.85 and exactly 93600 must NOT fire,
+# one step past them (0.851 and 93601) must. Run from the repository root:
+#   .tools/monitoring/prometheus-3.0.1.darwin-arm64/promtool test rules \
+#     deploy/monitoring/tests/apphub-thresholds.test.yml
+rule_files:
+  - ../apphub-alerts.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    name: "disk usage exactly at the confirmed budget does not fire"
+    input_series:
+      - series: 'apphub_disk_used_ratio{instance="127.0.0.1:8081"}'
+        values: '0.85x30'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: ApphubDiskPressure
+        exp_alerts: []
+  - interval: 1m
+    name: "disk usage one step past the confirmed budget fires"
+    input_series:
+      - series: 'apphub_disk_used_ratio{instance="127.0.0.1:8081"}'
+        values: '0.851x30'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: ApphubDiskPressure
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              instance: "127.0.0.1:8081"
+            exp_annotations:
+              summary: "A monitored filesystem is above 85% used."
+              description: "The filesystem holding a configured apphub path is above the confirmed P6-07 budget (85% used): logs, artifacts, backups or the database itself will start failing writes."
+              runbook: "docs/operations.md#apphubdiskpressure"
+  - interval: 1m
+    name: "backup age exactly at the confirmed budget does not fire"
+    input_series:
+      - series: 'apphub_backup_age_seconds{instance="127.0.0.1:8081"}'
+        values: '93600x30'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: ApphubBackupStale
+        exp_alerts: []
+  - interval: 1m
+    name: "backup age one step past the confirmed budget fires"
+    input_series:
+      - series: 'apphub_backup_age_seconds{instance="127.0.0.1:8081"}'
+        values: '93601x30'
+    alert_rule_test:
+      - eval_time: 20m
+        alertname: ApphubBackupStale
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              instance: "127.0.0.1:8081"
+            exp_annotations:
+              summary: "The newest backup is more than 26 hours old."
+              description: "The freshest backup exceeds the confirmed P6-07 budget (26 hours): the backup job is failing or skipped, and the 24-hour RPO is no longer provable."
+              runbook: "docs/operations.md#apphubbackupstale"

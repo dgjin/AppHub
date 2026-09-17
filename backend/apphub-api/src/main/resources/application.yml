@@ -1,0 +1,150 @@
+server:
+  address: ${APPHUB_API_ADDRESS:127.0.0.1}
+  port: ${APPHUB_API_PORT:8081}
+  forward-headers-strategy: none
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: APPHUB_SESSION
+        http-only: true
+        same-site: lax
+        secure: false
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+  tomcat:
+    max-http-form-post-size: 8KB
+    max-parameter-count: 20
+spring:
+  application:
+    name: apphub-api
+  datasource:
+    url: ${APPHUB_DB_URL:jdbc:mysql://127.0.0.1:33306/apphub?connectionTimeZone=UTC}
+    username: ${APPHUB_DB_USERNAME:apphub_api}
+    password: ${APPHUB_DB_PASSWORD}
+  session:
+    timeout: 30m
+    jdbc:
+      initialize-schema: never
+      table-name: SPRING_SESSION
+  flyway:
+    enabled: ${APPHUB_FLYWAY_ENABLED:true}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  sql:
+    init:
+      mode: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+apphub:
+  bootstrap:
+    admin-username: ${APPHUB_BOOTSTRAP_ADMIN_USERNAME:admin}
+    admin-password: ${APPHUB_BOOTSTRAP_ADMIN_PASSWORD:}
+  security:
+    login-rate-limit:
+      max-attempts: 10
+      window-seconds: 60
+      max-entries: 4096
+    # Peers that may read /actuator/prometheus without a session: literal IP addresses, comma
+    # separated. Loopback only unless a containerised collector is named explicitly; nginx never
+    # exposes /actuator/ and every other peer still needs an admin session.
+    metrics-allow: "${APPHUB_SECURITY_METRICS_ALLOW:127.0.0.1,::1}"
+  roots:
+    # Comma-separated absolute directories that may contain registered roots. Empty denies registration.
+    allowed-bases: ${APPHUB_ALLOWED_ROOT_BASES:}
+  imports:
+    # Directory holding operator-staged import packages. Empty denies every preview and import.
+    package-directory: ${APPHUB_IMPORT_PACKAGE_DIRECTORY:}
+    max-records-per-import: ${APPHUB_IMPORT_MAX_RECORDS:5000}
+  secrets:
+    # Controlled directory for encrypted secret versions and the 32-byte base64 master key.
+    # Both default to empty, which makes every secret operation fail closed with 503.
+    directory: ${APPHUB_SECRET_STORE_DIRECTORY:}
+    master-key: ${APPHUB_SECRET_MASTER_KEY:}
+  configs:
+    # Controlled directory for immutable configuration snapshots (non-secret fields plus references).
+    # Empty denies every configuration version operation.
+    directory: ${APPHUB_CONFIG_STORE_DIRECTORY:}
+  cleanup:
+    # A frozen cleanup inventory stops being confirmable after this many seconds.
+    plan-ttl-seconds: ${APPHUB_CLEANUP_PLAN_TTL_SECONDS:1800}
+    max-scan-depth: ${APPHUB_CLEANUP_MAX_SCAN_DEPTH:4}
+    max-items: ${APPHUB_CLEANUP_MAX_ITEMS:1000}
+  logs:
+    # Job output lives on disk, never in the database. Both values default to empty and fail closed.
+    directory: ${APPHUB_LOG_DIRECTORY:}
+    cursor-key: ${APPHUB_LOG_CURSOR_KEY:}
+    cursor-ttl-seconds: ${APPHUB_LOG_CURSOR_TTL_SECONDS:900}
+  health:
+    # A stored probe result older than this is presented as UNKNOWN, never as a stale UP/DOWN.
+    # Confirmed P6-07 budget: 120 seconds.
+    stale-after-seconds: ${APPHUB_HEALTH_STALE_AFTER_SECONDS:120}
+  operations:
+    # The single observation behind the apphub_* metrics. A reading older than staleness-seconds
+    # reports unknown (NaN) instead of a value that stopped being true; the database batch behind it
+    # is re-read at most once per refresh-seconds and never invented when a read fails. A scrape waits
+    # at most refresh-wait-seconds for an in-flight refresh (a database slow to refuse must never stall
+    # the metrics endpoint past the scrape timeout) before the last observation answers. The backup
+    # directory and disk paths are measured on every refresh; unset means unknown, never zero.
+    staleness-seconds: ${APPHUB_OPS_STALENESS_SECONDS:60}
+    refresh-seconds: ${APPHUB_OPS_REFRESH_SECONDS:5}
+    refresh-wait-seconds: ${APPHUB_OPS_REFRESH_WAIT_SECONDS:5}
+    backup-directory: ${APPHUB_OPS_BACKUP_DIRECTORY:}
+    disk-paths: ${APPHUB_OPS_DISK_PATHS:}
+  ai:
+    # The provider key stays server-side. Empty makes every explanation fail closed with 503.
+    # Protocol: gemini (default) or openai for any OpenAI-compatible endpoint (e.g. a local ollama);
+    # an unknown value fails startup instead of guessing. With openai, base-url already includes the
+    # version segment (e.g. http://127.0.0.1:11434/v1) and the api-key may be a placeholder the
+    # endpoint ignores.
+    protocol: ${APPHUB_AI_PROTOCOL:gemini}
+    api-key: ${APPHUB_AI_API_KEY:}
+    model: ${APPHUB_AI_MODEL:gemini-2.5-flash}
+    base-url: ${APPHUB_AI_BASE_URL:https://generativelanguage.googleapis.com}
+    timeout-seconds: ${APPHUB_AI_TIMEOUT_SECONDS:20}
+    # Byte bound for the redacted newest job-output tail derived into the context sent upstream.
+    max-log-bytes: ${APPHUB_AI_MAX_LOG_BYTES:8192}
+    user-quota:
+      max-requests: ${APPHUB_AI_USER_QUOTA_MAX:10}
+      window-seconds: ${APPHUB_AI_USER_QUOTA_WINDOW:300}
+    project-quota:
+      max-requests: ${APPHUB_AI_PROJECT_QUOTA_MAX:30}
+      window-seconds: ${APPHUB_AI_PROJECT_QUOTA_WINDOW:300}
+---
+spring:
+  config:
+    activate:
+      on-profile: production
+  flyway:
+    enabled: false
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+logging:
+  # journald receives one JSON object per line: filter by level, logger and service instead of
+  # parsing prose. The ecs format names the service so aggregated logs stay attributable.
+  structured:
+    format:
+      console: ecs
+    ecs:
+      service:
+        environment: production
+

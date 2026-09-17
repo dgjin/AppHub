@@ -1,0 +1,46 @@
+{
+  "recordedAt": "2026-09-15T14:05:15+00:00",
+  "environment": "macOS 27.0 (aarch64) / Node v22.23.1 / vitest 3.2.7 / jsdom 26.1.0",
+  "note": "P5-07 收尾的全量前端回归，新增 src/components/ai-no-execution.test.tsx（恶意输出纯文本渲染：6 个执行端点零调用、注入节点 0、标题不变、面板按钮恰 2 个；注入式 prompt 仅走 ai.explain；源码守卫：全 src 无危险渲染、AI 面板零执行端点引用、死部署模型删除防回潮、终端无 PTY、scriptRun 受保护类别拒绝）7 项；同批删除该审查发现的死类型（types.ts 的 12 个部署/终端/缓存模型与 adapters/PortalView 死引用）。同时 tsc --noEmit 退出码 0。",
+  "selectedSuites": [
+    "src/api/client.test.ts",
+    "src/api/configDraft.test.ts",
+    "src/api/draftGuard.test.ts",
+    "src/api/endpoints.test.ts",
+    "src/api/legacy-api-guard.test.ts",
+    "src/api/session.test.ts",
+    "src/components/ai-assistant.test.tsx",
+    "src/components/ai-no-execution.test.tsx",
+    "src/components/draft-protection-wiring.test.ts",
+    "src/components/draft-protection.test.tsx",
+    "src/components/overlay-layers.test.ts",
+    "src/components/task-log-wiring.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "p507-vitest-full.xml",
+      "sha256": "a927e2be85958717577bcfedb01287857cc759b0b6719b7a4ba0206a8128e9b5"
+    }
+  ],
+  "totals": {
+    "tests": 137,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    { "file": "src/api/client.test.ts", "tests": 17 },
+    { "file": "src/api/configDraft.test.ts", "tests": 22 },
+    { "file": "src/api/draftGuard.test.ts", "tests": 8 },
+    { "file": "src/api/endpoints.test.ts", "tests": 32 },
+    { "file": "src/api/legacy-api-guard.test.ts", "tests": 8 },
+    { "file": "src/api/session.test.ts", "tests": 11 },
+    { "file": "src/components/ai-assistant.test.tsx", "tests": 9 },
+    { "file": "src/components/ai-no-execution.test.tsx", "tests": 7 },
+    { "file": "src/components/draft-protection-wiring.test.ts", "tests": 15 },
+    { "file": "src/components/draft-protection.test.tsx", "tests": 4 },
+    { "file": "src/components/overlay-layers.test.ts", "tests": 1 },
+    { "file": "src/components/task-log-wiring.test.ts", "tests": 3 }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-09-14T01:02:11.973036+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.api.legacy.LegacyImportHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.legacy.LegacyImportHttpIntegrationTest.xml",
+      "sha256": "00f76e9331e5427f76157df892b8f64f657fb51d31fc542f0652915c9e10a67c"
+    }
+  ],
+  "totals": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

@@ -1,0 +1,27 @@
+{
+  "acceptanceId": "P0-04",
+  "status": "implementation-reviewed",
+  "executor": "Qoder automated implementation review",
+  "reviewedAt": "2026-09-13T15:30:42Z",
+  "scope": "Design-state and failure-path walkthrough only",
+  "humanApproval": null,
+  "externalAcceptance": null,
+  "method": "Read architecture sections 5/7/8, HTTP state rules and data-model consistency/composite-FK sections; compare planned P3/P4/P6 recovery evidence.",
+  "adrStatus": "accepted by implementation baseline",
+  "adrIdsReviewed": ["ADR-01", "ADR-02", "ADR-03", "ADR-04", "ADR-05", "ADR-06", "ADR-07", "ADR-08"],
+  "walkthroughs": [
+    {"scenario": "Command exits but long-lived service/probe differs", "design": "Job/Instance/Health independent; observedAt and expiry; never equate spawn with health", "followUp": ["P3-06", "P4-04"]},
+    {"scenario": "Concurrent claim or stale runner", "design": "Short SKIP LOCKED transaction, DB time, lease owner/generation CAS; no transaction spans execution", "followUp": ["P3-04"]},
+    {"scenario": "Spawn completed before persistence or lease lost", "design": "UNKNOWN, reconcile exact process identity; no blind replay; local target lock and old process termination proof", "followUp": ["P3-05", "P3-09"]},
+    {"scenario": "Timeout/cancel with remaining descendants", "design": "Request is not completed cancellation; verify managed process tree, no port-based killing", "followUp": ["P3-06"]},
+    {"scenario": "Build failure before switch", "design": "Old service remains; no verified release from failed/incomplete build", "followUp": ["P4-02", "P4-05"]},
+    {"scenario": "Concurrent publish or unhealthy candidate", "design": "Target mutex, active_release_id retained, CAS only after actual health; old pointer not a health claim during switching", "followUp": ["P4-03", "P4-05"]},
+    {"scenario": "Rollback after script/config/secret head changes", "design": "New deployment references old immutable release/script/config/secret versions; no rebuild, no latest-pointer resolution; missing/digest-invalid/legacy release refused", "followUp": ["P4-06"]},
+    {"scenario": "File committed but DB not committed", "design": "Temporary directory/digest/atomic placement; orphan isolation and reconciliation, no assumed success", "followUp": ["P4-08"]},
+    {"scenario": "DB outage, restart, missing artifact/key or full disk", "design": "Stop new side effects without killing known services; freeze unknown targets; coordinate DB/files/key backups and isolated recovery", "followUp": ["P3-05", "P6-05", "P6-06"]},
+    {"scenario": "Cleanup confirmation or stale target identity", "design": "Immutable plan plus one-job consumption, creator/version/expiry checks, protected rollback/secret/current references, actual item outcomes", "followUp": ["P3-08"]},
+    {"scenario": "Migration/cutover rollback", "design": "Single writer, maintenance approval, legacy-unverified history; new side effects require reconciliation rather than direct Express fallback", "followUp": ["P2-07", "P7-01", "P7-04"]}
+  ],
+  "result": "Design states, fixed references, failure branches and ADR status reviewed; no chaos test, health probe, deployment, rollback or restore drill executed.",
+  "checksumManifest": "docs/evidence/index.json"
+}

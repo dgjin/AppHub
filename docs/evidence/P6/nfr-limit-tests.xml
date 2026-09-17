@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="26" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="9.483" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAnOperatorQueuesAProbeAndTheTaskFreezesTheRegistryDestination" classname="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="1.944" />
+    <testcase name="instancesPresentTheRealObservationAndStaleEvidenceStopsClaimingHealth" classname="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="0.518" />
+    <testcase name="paginationAndTargetHealthSurfaceTheNewestRealMeasurement" classname="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="0.324" />
+    <testcase name="aMeasurementInsideTheStalenessWindowStaysAndPastTheBoundaryItDegrades" classname="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="0.264" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.execution.HealthPropertiesTest" time="0.0" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="aNonPositiveWindowFallsBackToTheBudgetNeverToUnlimited" classname="dev.apphub.api.execution.HealthPropertiesTest" time="0.0" />
+    <testcase name="theConfirmedBudgetIsTheDefault" classname="dev.apphub.api.execution.HealthPropertiesTest" time="0.0" />
+    <testcase name="anExplicitWindowIsKept" classname="dev.apphub.api.execution.HealthPropertiesTest" time="0.0" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.execution.JobLogStoreTest" time="0.049" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="theConfirmedBudgetCapsOneJobAtFiftyMebibytes" classname="dev.apphub.core.execution.JobLogStoreTest" time="0.041" />
+    <testcase name="aNonPositiveBudgetFallsBackToTheDefaultNeverToUnlimited" classname="dev.apphub.core.execution.JobLogStoreTest" time="0.002" />
+    <testcase name="anAppendCrossingTheBudgetIsCutAtTheLimitAndMarkedExactlyOnce" classname="dev.apphub.core.execution.JobLogStoreTest" time="0.002" />
+    <testcase name="anAppendWithinTheBudgetLandsUntouched" classname="dev.apphub.core.execution.JobLogStoreTest" time="0.001" />
+    <testcase name="anExactFillCarriesNoMarkerAndTheNextByteOnlyAddsTheMarker" classname="dev.apphub.core.execution.JobLogStoreTest" time="0.001" />
+    <testcase name="anUnconfiguredStoreRefusesEveryWrite" classname="dev.apphub.core.execution.JobLogStoreTest" time="0.001" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.release.ArtifactStoreTest" time="0.029" tests="13" errors="0" skipped="0" failures="0">
+    <testcase name="anOccupiedVersionKeyIsRefusedAndTheStoredBytesStayUntouched" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.005" />
+    <testcase name="aRetainedArtifactVerifiesAgainstItsRecordedDigest" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.002" />
+    <testcase name="aVanishedOrEscapingRetainedArtifactIsRefusedAsMissing" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+    <testcase name="aPublishThatWouldExceedTheQuotaIsRefusedWithoutLandedBytes" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.002" />
+    <testcase name="aTamperedRetainedArtifactIsRefusedByDigest" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+    <testcase name="anUnmeasurableStoreRefusesToClaimTheQuota" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.004" />
+    <testcase name="theStoredBytesAreDigestedAndLiveUnderTheVersionKey" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.003" />
+    <testcase name="aVersionLabelThatWouldLeaveTheStoreIsRefused" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.0" />
+    <testcase name="anUnconfiguredStoreRefusesVerificationToo" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+    <testcase name="aNonPositiveQuotaFallsBackToTheDefaultNeverToUnlimited" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.002" />
+    <testcase name="anUnreadableOrVanishedArtifactIsRefusedAsMissing" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+    <testcase name="aPublishThatExactlyFillsTheQuotaIsAcceptedAndOneByteMoreIsRefused" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.002" />
+    <testcase name="anUnconfiguredStoreRefusesEveryWrite" classname="dev.apphub.core.release.ArtifactStoreTest" time="0.001" />
+  </testsuite>
+</testsuites>

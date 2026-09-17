@@ -1,0 +1,47 @@
+{
+  "stage": "P5-01",
+  "status": "passed-automated",
+  "scope": "Frontend API contract surface: typed same-origin /api/v1 client, session/CSRF handling, ProblemDetail error feedback, Vite proxy declaration, and a source-level guard that the browser no longer depends on the legacy Express API. UI parity, masking/draft behavior, operations UI and AI endpoints remain P5-02..P5-07.",
+  "recordedAt": "2026-09-14T16:50:00+00:00",
+  "executor": "Qoder automated implementation review",
+  "documentChecksums": {
+    "docs/acceptance.md": "a7d6121a8c6c9ab3fc7f6f82ed5b0f52b89b6da9ae5d27872207158408cee057",
+    "docs/handoff.md": "4da4a659fe98e67648394c61e918eb158dee13040da428c91019e754a5006311",
+    "package.json": "3f825770f35e3b31264a8c5255227ec48092fc00d7d2991b2db0fd1f16a5c994",
+    "vite.config.ts": "de086bd8ffe084623329c654d1b0334d687cd5c14ca5d4af4e8de72b503efc05",
+    "vitest.config.ts": "e0105c1f68328d1e2d4e1ec0e8bf39425b1714c96973b93805113179fdd87a06",
+    "src/api/client.ts": "d89ec93e2bb141756ef67123418e8aaf64db36e74d095f6c056f76bc8dd5cea9",
+    "src/api/session.ts": "07d554fada460bf70a255a2cecb5b99370079008404a706909bc2effbef7b209",
+    "src/api/endpoints.ts": "485ab9ac081ac9ba04dc11922e1a9c7211b3c5dd1fb490974cf5e99d57ec50ce",
+    "src/api/adapters.ts": "ffcd252d65c727936978e39989be4890c3886509dc97d60fc234f76127a9e911",
+    "tools/collect-test-evidence.py": "76e8e8942b235865b03a8ebf2b207c46d578f81d096a5224951703e0a050c8b7"
+  },
+  "junitEvidence": "docs/evidence/P5/frontend-api-contract-tests.xml",
+  "junitManifest": "docs/evidence/P5/frontend-api-contract-tests.json",
+  "junitTotals": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": {
+    "src/api/client.test.ts": "same-origin base path, CSRF on writes with single retry on 403 INVALID_CSRF, If-Match/Idempotency-Key propagation, ProblemDetail -> ApiError, 401 hook scoping, query serialization, describeError wording",
+    "src/api/endpoints.test.ts": "request bodies exactly match the frozen contract (deploy {targetId,version,configVersionId}, rollback {releaseId}, cleanup confirm {planId,version}), idempotency keys on every task submission, If-Match on aggregate edits, relative /api/v1 paths",
+    "src/api/session.test.ts": "anonymous 401 on /auth/me, URL-encoded login, rotation of CSRF after login/logout, logout always ends anonymous, authenticated -> expired through a real 401",
+    "src/api/legacy-api-guard.test.ts": "source scan: no ':3000' anywhere, no quoted legacy /api path outside /api/v1, fetch only in src/api/client.ts, no express import, PathScannerModal removed, Vite proxy declaration intact"
+  },
+  "verified": [
+    "src/api/client.ts fixes API_BASE to '/api/v1' and sends every request with credentials: same-origin; the module never builds an absolute URL",
+    "every non-GET (except /auth/csrf itself) first reads GET /auth/csrf and attaches the server-declared header; a 403 INVALID_CSRF retry happens exactly once with a fresh token",
+    "If-Match and Idempotency-Key travel as explicit request options; entityTag(version) formats '\"<version>\"' exactly like the server EntityTags.format",
+    "ProblemDetail bodies map to ApiError carrying status, code, detail and traceId; network and parse failures get distinct kinds and never a fabricated success",
+    "a 401 outside /auth/** triggers the session-expiry handler, a 401 on /auth/** does not (anonymous probing is normal)",
+    "api.deployments.submit sends exactly {targetId, version, configVersionId} with If-Match=target etag and an Idempotency-Key; api.targets.rollback sends exactly {releaseId} with If-Match=target etag and an Idempotency-Key",
+    "api.targets.healthCheck and the cleanup confirm step are the only accepted task submissions in these files and both carry an Idempotency-Key",
+    "session store: anonymous on 401, authenticated on success, unavailable with the real transport reason when the backend is unreachable, expired only from a real 401 and never for an anonymous visitor",
+    "vite.config.ts proxies '/api/v1' to http://127.0.0.1:8081 with changeOrigin: false and contains no reference to the legacy port",
+    "legacy surface removed from src/: no ':3000' string, no quoted /api path outside /api/v1, fetch only in client.ts, no express import, src/components/PathScannerModal.tsx deleted",
+    "tools/collect-test-evidence.py now verifies vitest <testsuites> roots with the same exact per-suite count rules and still refuses inconsistent or missing suites; tools regression 119 tests green"
+  ],
+  "limitations": "Automated contract scope only. No component render-level tests yet; no browser end-to-end run against the real backend; feature parity, masking/draft behavior, operations UI states and AI endpoints are P5-02..P5-07 and stay pending. passed-automated is not human approval or cutover authorization."
+}

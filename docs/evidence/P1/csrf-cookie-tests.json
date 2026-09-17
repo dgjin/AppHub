@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-09-13T17:12:26.085650+00:00",
+  "environment": "macOS-Zulu21.0.12.1-isolated-MySQL8.4.11",
+  "selectedSuites": [
+    "dev.apphub.api.SecurityHttpIntegrationTest",
+    "dev.apphub.api.SecurityPolicyTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.SecurityHttpIntegrationTest.xml",
+      "sha256": "23e948ea2e2601ba501ec4c1864753d65a507cb5170961e5ac5d58f60e97bf7d"
+    },
+    {
+      "file": "TEST-dev.apphub.api.SecurityPolicyTest.xml",
+      "sha256": "673d5d7e28db5ffbbd02f60b710b2074ff591afd4665a7577954d7cf97e4320f"
+    }
+  ],
+  "totals": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

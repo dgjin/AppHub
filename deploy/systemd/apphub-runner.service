@@ -1,0 +1,50 @@
+# apphub Runner unit. Installed to /etc/systemd/system/apphub-runner.service by apphub-install.sh.
+#
+# The runner is a non-web process: no HTTP surface, no Docker socket, no API/admin secrets.
+# It only reads its own environment files (runner.env plus runner.secrets.env) and writes
+# logs, artifacts and its private build workspace. TMPDIR is redirected into the allowlisted
+# workspace so build children never land in /tmp.
+#
+# Both EnvironmentFile lines are mandatory (no `-` prefix): missing credentials must fail
+# the start instead of silently leasing no work. Requires Java 21 at /usr/bin/java.
+# production profile: structured console logs for journald.
+[Unit]
+Description=apphub Runner
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=apphub-runner
+Group=apphub
+WorkingDirectory=/opt/apphub/current
+EnvironmentFile=/etc/apphub/runner.env
+EnvironmentFile=/etc/apphub/runner.secrets.env
+Environment=TMPDIR=/var/lib/apphub/workspace
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=50 -jar /opt/apphub/current/apphub-runner.jar --spring.profiles.active=production
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=90
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+UMask=0027
+LimitNOFILE=65536
+ReadWritePaths=/var/lib/apphub/logs /var/lib/apphub/artifacts /var/lib/apphub/workspace
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-09-14T01:16:06.301547+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.core.execution.JobLeaseServiceMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.core.execution.JobLeaseServiceMySqlTest.xml",
+      "sha256": "54624351666ce896301e63674c8ba5fddfeb86af9ea38366b6b15fcb17dfd984"
+    }
+  ],
+  "totals": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

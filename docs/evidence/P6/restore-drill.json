@@ -1,0 +1,372 @@
+{
+  "id": "P6-06-restore-drill",
+  "generatedAtUtc": "2026-09-16T06:51:22Z",
+  "scope": "isolated Linux container stack (real API + Runner + MySQL 8.4): real deploy and task execution, consistent backup, disaster, full restore, reconciliation and service resumption, with measured RPO/RTO",
+  "environment": {
+    "engine": "colima-apphub | OSType linux | server 29.2.1 | Ubuntu 24.04.4 LTS | overlayfs",
+    "dockerHost": "unix:///Users/dgjin/.colima/apphub/docker.sock",
+    "images": {
+      "mysql": "mysql:8.4",
+      "java": "eclipse-temurin:21-jdk"
+    },
+    "network": "apphub-p606-net",
+    "containers": [
+      "apphub-p606-mysql",
+      "apphub-p606-api",
+      "apphub-p606-runner"
+    ],
+    "volumes": [
+      "apphub-p606-state",
+      "apphub-p606-projects"
+    ],
+    "database": "apphub",
+    "databasePolicy": "the isolated container carries the production schema name so deploy/sql/grants.sql.template applies verbatim; it is reachable only from the drill network (no host port)",
+    "transport": "the engine shares no host directories, so the file sides bridge through a host staging copy with docker cp; the database sides use apphub-backup.py --dump-via/--restore-via docker:<container>",
+    "deltasFromDeployTemplates": [
+      "APPHUB_API_ADDRESS=0.0.0.0: the template binds 127.0.0.1 for the nginx upstream the drill does not run",
+      "no --spring.profiles.active=production: TLS terminates at nginx and the drill speaks plain HTTP; ddl-auto=validate stays on and migrations run only through SchemaMigrator",
+      "APPHUB_RUNNER_BASELINE_PATH includes /opt/java/openjdk/bin because the container JDK is not under /usr/bin",
+      "provisioning runs in two passes (database, accounts and the schema-level migrate grant, then the full grants template right after the first migration): deploy/bin/apphub-provision-db.sh applies the whole template in one shot, which MySQL refuses on an empty schema (table-level GRANT -> ERROR 1146); registered as a P6-03 gap"
+    ]
+  },
+  "tools": {
+    "apphub-backup.py": "265fa675793efae91e5673988e44ddd33e4e336bddcbbf1eb4e75652aa6c6359",
+    "restore-drill.py": "473facdd3af20e47601ac5a234962bbefceaaa5665eb0e362d1b038ebcb11dec"
+  },
+  "fixture": {
+    "project": "Drill Service",
+    "targetPort": 8090,
+    "healthPath": "/health",
+    "artifact": "HealthServer.class",
+    "releaseV1": "1",
+    "inFlightJob": "2",
+    "restoredSecretVersionId": "1"
+  },
+  "backup": {
+    "stamp": "20260916T065035Z",
+    "setDirectory": ".local/p606-drill/backups/apphub-backup-20260916T065035Z",
+    "dumpSha256": "11409ecca2e5a5323ed15ceadf6f8f258186c637f1dd2095fcd1dcc27717e328",
+    "dumpBytes": 13167,
+    "fileCounts": {
+      "secrets": 1,
+      "configs": 1,
+      "artifacts": 1,
+      "logs": 2
+    },
+    "keySeparation": {
+      "scanned": true,
+      "findings": [],
+      "absent": true
+    },
+    "references": {
+      "secrets": {
+        "referenced": 1,
+        "matched": 1,
+        "invalid": [],
+        "orphanFiles": 0,
+        "orphanSample": []
+      },
+      "configs": {
+        "referenced": 1,
+        "matched": 1,
+        "invalid": [],
+        "orphanFiles": 0,
+        "orphanSample": []
+      },
+      "artifacts": {
+        "referenced": 1,
+        "matched": 1,
+        "invalid": [],
+        "orphanFiles": 0,
+        "orphanSample": [],
+        "tmpResidue": 0
+      },
+      "scripts": {
+        "registered": 4,
+        "invalid": [],
+        "note": "definitions live in database columns; the storage key has no file face"
+      },
+      "logs": {
+        "jobs": 2,
+        "jobsWithFile": 2,
+        "jobsWithoutFile": 0,
+        "orphanFiles": 0
+      }
+    }
+  },
+  "rpoRto": {
+    "backupPointUtc": "2026-09-16T06:50:35Z",
+    "markerWrittenUtc": "2026-09-16T06:50:36Z",
+    "disasterUtc": "2026-09-16T06:50:38Z",
+    "apiServingUtc": "2026-09-16T06:51:05Z",
+    "reconciledUtc": "2026-09-16T06:51:11Z",
+    "serviceResumedUtc": "2026-09-16T06:51:16Z",
+    "achievedRpoSeconds": 1,
+    "writesAfterBackupLostWindowSeconds": 3,
+    "rtoReadServingSeconds": 27,
+    "rtoReconciledSeconds": 33,
+    "rtoServiceResumedSeconds": 38
+  },
+  "checks": [
+    {
+      "id": "preflight-engine-images-ports",
+      "result": "passed",
+      "detail": {
+        "engine": "colima-apphub | OSType linux | server 29.2.1 | Ubuntu 24.04.4 LTS | overlayfs",
+        "dockerHost": "unix:///Users/dgjin/.colima/apphub/docker.sock",
+        "ports": [
+          8084,
+          8085
+        ],
+        "apiJar": {
+          "name": "apphub-api-0.1.0-SNAPSHOT.jar",
+          "bytes": 72794165,
+          "sha256": "e83350bd08f19cc1f3035c5d34649811cec69747f8238f4ef94a7f1ad6c2fbc2"
+        }
+      }
+    },
+    {
+      "id": "stack-up-migrated-and-registered",
+      "result": "passed",
+      "detail": {
+        "migration": "migrate",
+        "runnerIdentity": "drill-runner-1",
+        "runnerRegistered": true
+      }
+    },
+    {
+      "id": "workload-deploy-v1-and-inflight-job",
+      "result": "passed",
+      "detail": {
+        "deployV1": {
+          "jobId": "1",
+          "releaseId": "1",
+          "status": "SUCCEEDED"
+        },
+        "sleeperJobId": "2",
+        "targetPort": 8090
+      }
+    },
+    {
+      "id": "backup-created-and-verified",
+      "result": "passed",
+      "detail": {
+        "stamp": "20260916T065035Z",
+        "dumpSha256": "11409ecca2e5a5323ed15ceadf6f8f258186c637f1dd2095fcd1dcc27717e328",
+        "dumpBytes": 13167,
+        "fileCounts": {
+          "secrets": 1,
+          "configs": 1,
+          "artifacts": 1,
+          "logs": 2
+        },
+        "verifyStatus": "passed"
+      }
+    },
+    {
+      "id": "backup-references-and-key-separation",
+      "result": "passed",
+      "detail": {
+        "references": {
+          "secrets": {
+            "referenced": 1,
+            "matched": 1,
+            "invalid": [],
+            "orphanFiles": 0,
+            "orphanSample": []
+          },
+          "configs": {
+            "referenced": 1,
+            "matched": 1,
+            "invalid": [],
+            "orphanFiles": 0,
+            "orphanSample": []
+          },
+          "artifacts": {
+            "referenced": 1,
+            "matched": 1,
+            "invalid": [],
+            "orphanFiles": 0,
+            "orphanSample": [],
+            "tmpResidue": 0
+          },
+          "scripts": {
+            "registered": 4,
+            "invalid": [],
+            "note": "definitions live in database columns; the storage key has no file face"
+          },
+          "logs": {
+            "jobs": 2,
+            "jobsWithFile": 2,
+            "jobsWithoutFile": 0,
+            "orphanFiles": 0
+          }
+        },
+        "keySeparation": {
+          "scanned": true,
+          "findings": [],
+          "absent": true
+        }
+      }
+    },
+    {
+      "id": "disaster-destroyed-stack-backup-intact",
+      "result": "passed",
+      "detail": {
+        "containersRemoved": [
+          "apphub-p606-runner",
+          "apphub-p606-api",
+          "apphub-p606-mysql"
+        ],
+        "volumesRemoved": [
+          "apphub-p606-state",
+          "apphub-p606-projects"
+        ],
+        "backupSetIntact": true
+      }
+    },
+    {
+      "id": "restore-bytes-verified-per-kind",
+      "result": "passed",
+      "detail": {
+        "restored": {
+          "secrets": 1,
+          "configs": 1,
+          "artifacts": 1,
+          "logs": 2
+        },
+        "manifestFileCounts": {
+          "secrets": 1,
+          "configs": 1,
+          "artifacts": 1,
+          "logs": 2
+        },
+        "volumeListing": [
+          "5",
+          "700 root:root /var/lib/apphub/secrets",
+          "2750 root:root /var/lib/apphub/logs",
+          "644 root:root /srv/apphub-projects/drill-service/HealthServer.java"
+        ]
+      }
+    },
+    {
+      "id": "restore-database-imported-schema-validated",
+      "result": "passed",
+      "detail": {
+        "database": {
+          "imported": true,
+          "tables": 31
+        },
+        "migration": {
+          "action": "validate",
+          "exitCode": 0,
+          "outputTail": [
+            "Migration validation passed."
+          ]
+        },
+        "runnerRowRestored": true
+      }
+    },
+    {
+      "id": "restore-marker-lost-proves-rpo",
+      "result": "passed",
+      "detail": {
+        "secretVersionsFound": 1,
+        "aggregateVersionAfterRestore": 1
+      }
+    },
+    {
+      "id": "fail-closed-missing-master-key",
+      "result": "passed",
+      "detail": {
+        "status": 503,
+        "code": "SECRET_STORE_UNAVAILABLE"
+      }
+    },
+    {
+      "id": "fail-closed-wrong-master-key",
+      "result": "passed",
+      "detail": {
+        "reveal": {
+          "status": 503,
+          "code": "SECRET_STORE_UNAVAILABLE"
+        },
+        "rollback": {
+          "status": 409,
+          "code": "SECRET_VERSION_UNAVAILABLE",
+          "rollbackJobsCreated": 0
+        }
+      }
+    },
+    {
+      "id": "restored-secret-revealed-with-escrowed-key",
+      "result": "passed",
+      "detail": {
+        "status": 200,
+        "valueMatches": true
+      }
+    },
+    {
+      "id": "reconcile-froze-inflight-job",
+      "result": "passed",
+      "detail": {
+        "jobId": "2",
+        "status": "UNKNOWN",
+        "errorCode": "LEASE_EXPIRED"
+      }
+    },
+    {
+      "id": "reconcile-job-not-rerun-log-identical",
+      "result": "passed",
+      "detail": {
+        "member": {
+          "path": "2.log",
+          "bytes": 122,
+          "sha256": "f5b74b09401fd3c4140c8780fb4472c0cbcdb764309d7c878eb295256818ecde"
+        },
+        "restoredSha256": "f5b74b09401fd3c4140c8780fb4472c0cbcdb764309d7c878eb295256818ecde",
+        "identical": true
+      }
+    },
+    {
+      "id": "resume-deploy-v2",
+      "result": "passed",
+      "detail": {
+        "jobId": "3",
+        "releaseId": "2",
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "id": "resume-rollback-v1-restored-artifact-and-secrets",
+      "result": "passed",
+      "detail": {
+        "jobId": "4",
+        "releaseId": "1",
+        "status": "SUCCEEDED"
+      }
+    },
+    {
+      "id": "resume-command-succeeded",
+      "result": "passed",
+      "detail": {
+        "jobId": "5",
+        "status": "SUCCEEDED",
+        "exitCode": 0
+      }
+    }
+  ],
+  "credentialLeakScan": {
+    "scannedFiles": 6,
+    "leaks": [],
+    "clean": true
+  },
+  "status": "passed",
+  "notCovered": [
+    "the production host itself (systemd units, OS least privilege, runner drop-ins): this drill runs containers on one engine",
+    "off-host backup copies and object storage: the drill set stays on the same host",
+    "nginx TLS termination and the production cookie policy (secure cookies need HTTPS)",
+    "MySQL binlog point-in-time recovery: the dump is the only restore source here",
+    "cleanup plans and legacy import surfaces: untouched by the drill"
+  ]
+}

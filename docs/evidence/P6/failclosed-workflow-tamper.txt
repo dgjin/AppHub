@@ -1,0 +1,3 @@
+== negative case C: tampered workflow (e2e continue-on-error: true) ==
+REFUSING CI PASS: job 'e2e' softens the gate via continue-on-error
+exit=1

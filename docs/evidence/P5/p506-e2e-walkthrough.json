@@ -1,0 +1,85 @@
+{
+  "stage": "P5-06",
+  "status": "passed-automated",
+  "scope": "POST /api/v1/ai/explanations（授权项目上下文、脱敏、限量、用户/项目配额、限流、上游超时、密钥仅后端、缺配置/失败不返回虚构建议）与 AiAssistantModal.tsx 真实端点接入（提交/建议渲染/traceId/截断提示/诚实错误文案/无项目守卫/上下文任务接入）",
+  "recordedAt": "2026-09-15T12:52:00+00:00",
+  "executor": "Browser 子代理三轮（autonomous browser），主代理执行 API 级校验与 DB 核验",
+  "devStack": {
+    "spa": "http://localhost:5174（Vite dev server，同源 /api/v1 代理；旧服务 3000 与共享 MySQL 3306 未触碰）",
+    "api": "http://127.0.0.1:8081（Java 21 Spring Boot，重建 jar 2026-09-15T20:31+08:00；轮次 1 无 AI 配置 → 轮次 2 桩上游+user 配额=1 → 走查后恢复无 AI 配置的默认 fail-closed 态）",
+    "db": "MySQL 8.4 @ 127.0.0.1:33306（隔离 Colima profile apphub）",
+    "accounts": "admin（凭据读取自 .local/api.env）与 E2E Viewer（浏览器既有会话，凭据未读取）；两者均未记录进任何文件",
+    "stubUpstream": "本地 Python 桩（.local/p506-e2e/stub-upstream.py，127.0.0.1:18099，返回固定 Gemini 形状候选文本）；密钥为本地 dummy，非真实凭据；走查后已停止"
+  },
+  "automatedEvidence": {
+    "backendAndTargetedFrontend": "E/P5/ai-redaction-quota-tests.xml + .json（59 项全绿：后端 4 类 18 项 AiExplanationHttpIntegrationTest 6 / AiQuotaAndTimeoutHttpIntegrationTest 4 / AiQuotaLimiterTest 3 / AiUpstreamClientTest 5；前端 41 项 ai-assistant.test.tsx 9 + endpoints.test.ts 32）",
+    "frontendFullRegression": "E/P5/p506-vitest-full.xml + .json（11 文件 130 项全绿，tsc --noEmit 退出码 0）"
+  },
+  "walkthroughRuns": [
+    {
+      "round": 1,
+      "backend": "无 AI key 配置（默认）",
+      "apiCheck": "登录 admin 后 POST /api/v1/ai/explanations → 503 problem+json code=SERVICE_UNAVAILABLE detail=\"No AI provider is configured.\"（traceId be479baf-…；无审计行）",
+      "uiWalkthrough": "E2E Viewer 会话在 Demo Portal 日志页签固定任务 #4 后打开 AI 面板：上下文行「当前上下文: Demo Portal (unknown)」+「将附带任务 #4 的存储态（类型/状态/退出码）与其最新日志尾部（服务端脱敏、限量）。」；提交后红色错误框「AI 服务未配置或暂不可用（服务端按失败关闭处理，不会返回虚构建议）。」；无任何建议块；按钮恢复可用；网络 503 code=SERVICE_UNAVAILABLE。",
+      "screenshots": ["round1-panel-open.png", "round1-503-error.png"]
+    },
+    {
+      "round": 2,
+      "backend": "桩上游（127.0.0.1:18099）+ APPHUB_AI_USER_QUOTA_MAX_REQUESTS=1",
+      "apiCheck": "admin 第 1 次 POST → 200，Cache-Control: no-store、X-Trace-Id=24cdc9cb-… 与响应体 traceId 同值；第 2 次 → 429 problem+json code=RATE_LIMITED detail 含「user quota is exhausted; retry in about 297 seconds」",
+      "uiWalkthrough": "E2E Viewer 提交 → 200 渲染「【走查桩上游】…」建议 + traceId 44ff7caa-…（与审计 #154 同值）+ 生成时间 + 「不可信文本，仅供人工参考」与「不会自动执行任何命令、git 推送或部署」声明；再次提交 → 红色框「已达到 AI 说明配额（按用户与项目两个维度限制），请稍后再试。」并清空先前结果（设计行为）",
+      "screenshots": ["round2-success.png（.local 留存：.local/p506-e2e/shots/，因首版触发归因不确定未复制入证据目录）", "round2-429-quota.png"]
+    },
+    {
+      "round": "2b（干净复现）",
+      "backend": "重启后端重置配额，同轮次 2 配置",
+      "uiWalkthrough": "全新打开面板 → 键盘输入（未用 fill/paste）期间网络零 POST（performance entries 无 /ai/ 匹配）→ 显式点击「获取建议」→ 唯一 POST 200（reqid=1567，其后仅 GET 轮询）；截图含完整建议块；traceId 60fd1cfd-…（与审计 #155 同值）",
+      "screenshots": ["round2-success-clean.png"]
+    },
+    {
+      "round": "restore",
+      "backend": "停止桩上游、重启后端为无 AI 配置默认态（fail-closed，诚实 503）"
+    }
+  ],
+  "databaseVerification": {
+    "auditRows": [
+      { "id": 152, "outcome": "SUCCESS", "details": "model=gemini-stub;contextTruncated=false", "traceId": "24cdc9cb-9b37-495e-b82b-ec7c3366a66c", "match": "API 响应 traceId 同值" },
+      { "id": 154, "outcome": "SUCCESS", "details": "model=gemini-stub;job=4;contextTruncated=false", "traceId": "44ff7caa-1f9b-4b04-b8a1-aa1d4e7aa582", "match": "UI round2 显示 traceId 同值" },
+      { "id": 155, "outcome": "SUCCESS", "details": "model=gemini-stub;job=4;contextTruncated=false", "traceId": "60fd1cfd-159f-4f74-9f0a-1d45659bbe9d", "match": "UI round2b 显示 traceId 同值" }
+    ],
+    "negativeChecks": "429（配额拒绝）、503（未配置）均无 AI_EXPLAIN 审计行；三行审计的 details 均不含提问文本或建议文本（抽查过 prompt 标记字符串）",
+    "fixtureDisclosure": "任务 #4（CLEANUP/UNKNOWN/RUNNER_TYPE_UNSUPPORTED）为 P5-05 遗留夹具，本轮以其为上下文目标；AI 说明请求为真实副作用（3 行审计）"
+  },
+  "honestNotes": [
+    "round2 第一次 200 的触发动作归因不确定（浏览器子代理报告填值后即出现成功结果，自证填值不触发提交）；已通过 round2b 干净复现（点击前零 POST、点击为唯一触发）补齐归因。",
+    "UI 错误文案不透出 problem code（SERVICE_UNAVAILABLE/RATE_LIMITED 从网络面板与 API 校验获得），与「诚实失败但简洁」的设计一致。",
+    "AI 面板上下文行显示「Demo Portal (unknown)」为前端项目对象既有 ecosystem 显示（非本次范围）；服务端派生的网络 payload 中 ecosystem 为 NODE（集成测试断言）。",
+    "浏览器走查曾在 round2 期间发生过一次页面自动重载与一次 GET /projects 500（此前遗留瞬时错误），未影响结论；round2b 全程无异常。"
+  ],
+  "screenshots": [
+    { "file": "round1-panel-open.png", "sha256": "515fa625e4804320856197cf3582a3f6cac0bc2535529db5b0f781883c711a9b", "desc": "无 key 面板打开（含任务 #4 附带说明与透明度声明）" },
+    { "file": "round1-503-error.png", "sha256": "3fe30258f21d69f473f9527465cb77e216c8b6104b533cafe22f6189c9120fab", "desc": "提交后 503 诚实文案、无建议块" },
+    { "file": "round2-success-clean.png", "sha256": "d848725a93892403b1e8e4044e6db2f9abca93233619112d7256001bae26f1ac", "desc": "点击触发的 200：建议全文 + traceId 60fd1cfd-… + 不可执行声明" },
+    { "file": "round2-429-quota.png", "sha256": "d8e5ddc5a7e218800d6a1dccd4159057e7d09d9007a968ac6b69a27928628748", "desc": "第二次提交 429 配额文案" }
+  ],
+  "uiCodeChecksums": {
+    "src/components/AiAssistantModal.tsx": "f945b6bd974472a814eb2f7909cecb6c15fbf62c576370c7fe7df049535bae72",
+    "src/api/endpoints.ts": "f584aca524552065f27be329de2df7a3e1aa3ca0858ee8ad6b518fb2962760f0",
+    "src/api/types.ts": "f2f6e1636cc04540c5af48c88c4de22f0288605918f92fcc5c56d61badaf22bf",
+    "src/App.tsx": "7aa4783637536e15ea65e75d5b98da80e920f3d3346be0925d1e0e3042037424",
+    "src/components/ProjectDetailModal.tsx": "4fb8ab21cc8c55235348a79e974fab3693470cbae52acc52772d91752ecb868a",
+    "backend/apphub-api/src/main/java/dev/apphub/api/ai/AiController.java": "7e534c740310135a857d76ebb8c89aac1e180b2f966fb39216b1c46a631ef213",
+    "backend/apphub-api/src/main/java/dev/apphub/api/ai/AiExplanationService.java": "8f6406f9113575e454cf39dc04540a22a0441813b984c43d0e49bbadff0a7e17",
+    "backend/apphub-api/src/main/java/dev/apphub/api/ai/AiUpstreamClient.java": "c4417f9b52e5d929ed1194ce1969f4b0fb960eb8d1e048924940f6fdf2989270",
+    "backend/apphub-api/src/main/java/dev/apphub/api/ai/AiQuotaLimiter.java": "c75c8099e1f86975190530a49605b04355d9691fd746f873b4b5889d54b47d5b",
+    "backend/apphub-api/src/main/java/dev/apphub/api/ai/AiProperties.java": "cc348403c493c54929917f0a6274c5caba8f526e50288f7f85db1b8fddbaed5a",
+    "backend/apphub-api/src/main/java/dev/apphub/api/execution/JobLogService.java": "ab6ddb871661f947926ea10e3f91e37921195f06dc69b94586dbcbf417145328"
+  },
+  "notCovered": [
+    "真实 Gemini API 未调用（无外部凭据）：上游协议由 AiUpstreamClientTest 的本地桩（含 key URL 断言）与超时/非 2xx/空候选注入覆盖",
+    "上游超时 504 未在 E2E 演示（AiQuotaAndTimeoutHttpIntegrationTest 覆盖 504+FAILURE 审计）",
+    "项目维度跨用户 429 未在 E2E 演示（集成测试覆盖）；E2E 演示的是用户维度 429",
+    "viewer 对非成员项目 404 隐藏未在 E2E 演示（集成测试覆盖 bob→PROJECT_NOT_FOUND）；E2E 中 viewer 对其成员项目正常 503/200",
+    "日志尾部截断提示（contextTruncated=true）未在 E2E 演示（任务 #4 无超限日志；集成测试覆盖 FIRSTLINE/LASTLINE 边界）"
+  ]
+}

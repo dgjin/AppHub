@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2026-09-16T10:23:30.031817+00:00",
+  "environment": "macOS 27.0 (aarch64) / Node 22 / vitest 4.1.11",
+  "selectedSuites": [
+    "src/api/client.test.ts",
+    "src/api/configDraft.test.ts",
+    "src/api/draftGuard.test.ts",
+    "src/api/endpoints.test.ts",
+    "src/api/legacy-api-guard.test.ts",
+    "src/api/session.test.ts",
+    "src/components/ai-assistant.test.tsx",
+    "src/components/ai-no-execution.test.tsx",
+    "src/components/draft-protection-wiring.test.ts",
+    "src/components/draft-protection.test.tsx",
+    "src/components/overlay-layers.test.ts",
+    "src/components/task-log-wiring.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "TEST-frontend-api-contract.xml",
+      "sha256": "55d3ae74492d01690dd0a1cd31f1a10340f37976af0f213ae09108416a33d358"
+    }
+  ],
+  "totals": {
+    "tests": 137,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

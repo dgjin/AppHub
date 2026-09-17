@@ -1,0 +1,4 @@
+== actionlint v1.7.12 against .github/workflows/ci.yml ==
+exit=0
+
+shellcheck absent (run-block shell lint skipped)

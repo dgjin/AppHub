@@ -1,0 +1,45 @@
+# apphub alert routing (P6-04). Install next to prometheus.yml as
+# /etc/apphub/monitoring/alertmanager.yml and start Alertmanager with
+# --config.file pointing at it (default listen 127.0.0.1:9093, the address
+# prometheus.yml already uses).
+#
+# The shipped receiver is a loopback relay: the webhook target is a host-local
+# relay/sink address, never a public endpoint. Replace it with the real pager or
+# chat endpoint for the deployment, and never commit credentials or tokens here -
+# Alertmanager does not expand environment variables in this file, so endpoint
+# credentials belong in the relay, not in this config.
+#
+# Alertmanager resolves a webhook delivery only after the alert stops firing;
+# send_resolved keeps the recovery confirmation in the same channel as the page.
+
+route:
+  receiver: apphub-ops
+  group_by: [alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers:
+        - severity = "critical"
+      receiver: apphub-ops
+      repeat_interval: 1h
+
+receivers:
+  - name: apphub-ops
+    webhook_configs:
+      - url: "http://127.0.0.1:9095/apphub-alerts"
+        send_resolved: true
+
+inhibit_rules:
+  # No current readings: every warning would describe a value nobody can verify yet.
+  - source_matchers:
+      - alertname =~ "ApphubMetricsMissing|ApphubObservationStale|ApphubDatabaseUnreachable"
+    target_matchers:
+      - severity = "warning"
+    equal: []
+  # A missing backup already says the directory is empty; its age is then meaningless.
+  - source_matchers:
+      - alertname = "ApphubBackupMissing"
+    target_matchers:
+      - alertname =~ "ApphubBackupStale|ApphubBackupUnknown"
+    equal: []

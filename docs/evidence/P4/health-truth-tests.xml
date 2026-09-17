@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="21" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="10.544" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAnOperatorQueuesAProbeAndTheTaskFreezesTheRegistryDestination" classname="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="3.044" />
+    <testcase name="instancesPresentTheRealObservationAndStaleEvidenceStopsClaimingHealth" classname="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="0.749" />
+    <testcase name="paginationAndTargetHealthSurfaceTheNewestRealMeasurement" classname="dev.apphub.api.execution.HealthCheckHttpIntegrationTest" time="0.452" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.execution.HealthProbeTest" time="0.41" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="downWhenThePathAnswersOutside2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.072" />
+    <testcase name="downWhenTheAnswerTakesLongerThanTheRegisteredTimeout" classname="dev.apphub.core.execution.HealthProbeTest" time="0.304" />
+    <testcase name="downWhenNothingListensOnTheRegisteredPort" classname="dev.apphub.core.execution.HealthProbeTest" time="0.002" />
+    <testcase name="aRedirectIsNeverFollowedAndCountsAsNot2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.003" />
+    <testcase name="upWhenTheRegisteredPathAnswersWith2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.003" />
+    <testcase name="unsafeOrUnusableProbeTargetsAreRefusedAsInvalid" classname="dev.apphub.core.execution.HealthProbeTest" time="0.0" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.execution.ManagedProcessVerifierTest" time="0.022" tests="5" errors="0" skipped="0" failures="0">
+    <testcase name="anExitedProcessNeverVerifies" classname="dev.apphub.core.execution.ManagedProcessVerifierTest" time="0.01" />
+    <testcase name="aDifferentBootIdIsOnlyCheckedWhereThePlatformExposesOne" classname="dev.apphub.core.execution.ManagedProcessVerifierTest" time="0.004" />
+    <testcase name="aRecordWithoutProcessIdentityNeverVerifies" classname="dev.apphub.core.execution.ManagedProcessVerifierTest" time="0.0" />
+    <testcase name="aLiveProcessCarryingTheRecordedIdentityVerifies" classname="dev.apphub.core.execution.ManagedProcessVerifierTest" time="0.003" />
+    <testcase name="aReusedPidWithADifferentStartInstantIsNeverAlive" classname="dev.apphub.core.execution.ManagedProcessVerifierTest" time="0.004" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.HealthCheckMySqlTest" time="8.084" tests="7" errors="0" skipped="0" failures="0">
+    <testcase name="aReusedPidWithADifferentStartInstantIsNeverProbedAsHealthy" classname="dev.apphub.runner.execution.HealthCheckMySqlTest" time="1.08" />
+    <testcase name="anAliveProcessWithNothingListeningIsDownWithoutBeingMarkedFailed" classname="dev.apphub.runner.execution.HealthCheckMySqlTest" time="0.405" />
+    <testcase name="aPortOccupiedBySomeoneElseNeverTurnsAStoppedProcessHealthy" classname="dev.apphub.runner.execution.HealthCheckMySqlTest" time="0.334" />
+    <testcase name="aFrozenPayloadThatCannotDescribeAProbeIsRefusedBeforeAnythingIsTouched" classname="dev.apphub.runner.execution.HealthCheckMySqlTest" time="0.275" />
+    <testcase name="anAliveProcessAnsweringItsRegisteredPathBecomesUp" classname="dev.apphub.runner.execution.HealthCheckMySqlTest" time="0.367" />
+    <testcase name="aTargetWithoutAnOpenInstanceFailsWithoutWritingHealth" classname="dev.apphub.runner.execution.HealthCheckMySqlTest" time="0.362" />
+    <testcase name="anInstanceWithoutRecordedProcessIdentityIsDownAndNeverProbed" classname="dev.apphub.runner.execution.HealthCheckMySqlTest" time="0.349" />
+  </testsuite>
+</testsuites>

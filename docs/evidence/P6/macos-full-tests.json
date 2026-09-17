@@ -1,0 +1,254 @@
+{
+  "recordedAt": "2026-09-16T09:36:22.863414+00:00",
+  "environment": "macOS 27.0 (aarch64) / Zulu 21.0.12.1 / MySQL 8.4 Testcontainers",
+  "selectedSuites": [],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.BootstrapStartupIntegrationTest.xml",
+      "sha256": "eb24fd2821ea17661bfd530c3d4224faab239d05bac0099a9970b756d6fe8fc5"
+    },
+    {
+      "file": "TEST-dev.apphub.api.SecurityHttpIntegrationTest.xml",
+      "sha256": "a3f011779bc47da0a53a87bbcacfa572f6b141936ef1c488d4f931cf968365ae"
+    },
+    {
+      "file": "TEST-dev.apphub.api.SecurityPolicyTest.xml",
+      "sha256": "1f938e52aba5f5a2b133c05bd4489cb200aef15ded37b471b96690504ecd86ec"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiExplanationHttpIntegrationTest.xml",
+      "sha256": "d7a5a0b987b3910275f9f4688cd704b62d3237aa7bdec2b1328ec820c0350f27"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiNoExecutionHttpIntegrationTest.xml",
+      "sha256": "492a8d36f2cb000ef90af117cc0bd01a82ec98d528ed3b287e72de0cb6adf66c"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiQuotaAndTimeoutHttpIntegrationTest.xml",
+      "sha256": "f5631b68ef7b887d76b59355f302ec34e9f8ea98c41a2e863aa076b186ce9d07"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiQuotaLimiterTest.xml",
+      "sha256": "04dd0b632dc5cacb139df2ef79cf0384a169e3fffed09cef14ccaa68022e5afe"
+    },
+    {
+      "file": "TEST-dev.apphub.api.ai.AiUpstreamClientTest.xml",
+      "sha256": "2a8fdf25c94792b106aa094de4e6a5b4bc6e7424b0874563594fa7b1bfe2e51a"
+    },
+    {
+      "file": "TEST-dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest.xml",
+      "sha256": "bf0c8077ecc0360ed124aff8a9903883922f03e18041f0a217ae0c33728e9b2e"
+    },
+    {
+      "file": "TEST-dev.apphub.api.config.ConfigVersionHttpIntegrationTest.xml",
+      "sha256": "348363814554cbe6f94fa7e58467d7d3fc6b823535f8ed3aaf4c973e7585775c"
+    },
+    {
+      "file": "TEST-dev.apphub.api.config.MetricsScrapePeersTest.xml",
+      "sha256": "1368659f7386a11f3efc268009ece306f24a075e2835d37bf41ece8c6eff64d7"
+    },
+    {
+      "file": "TEST-dev.apphub.api.execution.HealthCheckHttpIntegrationTest.xml",
+      "sha256": "fadffce3c104da48116e00c5f561ac6c9d15144892fb3234f5d69c074f719bcf"
+    },
+    {
+      "file": "TEST-dev.apphub.api.execution.HealthPropertiesTest.xml",
+      "sha256": "f0e807dea852c64969bff2b6658473cc96c0f755b84e1713c83fcc1dc01f5330"
+    },
+    {
+      "file": "TEST-dev.apphub.api.execution.JobLogHttpIntegrationTest.xml",
+      "sha256": "7b51bfdefa4eb87a76b3bf4e6596170c71dc6308d3d8d85bea2df68415f32fa7"
+    },
+    {
+      "file": "TEST-dev.apphub.api.execution.JobQueryHttpIntegrationTest.xml",
+      "sha256": "e5151e6b666a4acac46a3c5a65e193529aa75c092f635d9330863710fb9be31b"
+    },
+    {
+      "file": "TEST-dev.apphub.api.execution.JobSubmissionHttpIntegrationTest.xml",
+      "sha256": "1c227c79e3d2ac9fcd63f4675f701fb2f3da92fe7381b5403bd3870286f87f0a"
+    },
+    {
+      "file": "TEST-dev.apphub.api.file.ControlledFileHttpIntegrationTest.xml",
+      "sha256": "987b906ef418fbd84ab5258d01a677528494adc76e10690ca3350a9085bd5f6b"
+    },
+    {
+      "file": "TEST-dev.apphub.api.legacy.LegacyImportHttpIntegrationTest.xml",
+      "sha256": "5372820bd56fcbc388bd19ab2ccd1ae9c1b41a5fe287a98f8f07547069107ae5"
+    },
+    {
+      "file": "TEST-dev.apphub.api.operations.OperationsSnapshotMySqlTest.xml",
+      "sha256": "daf879e14fbb6b0cda1f1c7fac06cba9490de598e80a7c18fd1f598eed45d56d"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest.xml",
+      "sha256": "7cce1167b73acd9d550b09cf292180df80b1c21825d46a3f4dbb657d61195abd"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest.xml",
+      "sha256": "aedf46ffcbf1e46c8e42a597a977e6bdc01f4c429f5ef5b37e67e2f359fdaf82"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.DeploymentEnqueueHttpIntegrationTest.xml",
+      "sha256": "61514754d3c3bd2871c6c17161633642e5f35f703edb1163b9799d577e63f3f9"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.DeploymentQueryHttpIntegrationTest.xml",
+      "sha256": "ee6cb487e2456cb1e637689aca5cb4be70dd66d5fa32434ce4fd44f0be4775eb"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.MemberAndAuditHttpIntegrationTest.xml",
+      "sha256": "488ce7cbb18a1ec5f0f0c235f0069cba93a69e3c1314a82cc6efbda9e0d184c7"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.ProjectAuthorizationHttpIntegrationTest.xml",
+      "sha256": "ef6aa2ea9c117c0213b2e840e89be83d1f21542e95ed63a298f6a0b8c1ba1539"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.ProjectRootsHttpIntegrationTest.xml",
+      "sha256": "57a0b356ae6e0ee6fbc1745efdb0bf1baa635aa582bbef1de4d0fe72b4fd528d"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.RollbackHttpIntegrationTest.xml",
+      "sha256": "bf350363df228e850318f144e8c71670dbecdc40cd43dce7085def99f5adcb4e"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.ScriptHttpIntegrationTest.xml",
+      "sha256": "a1c04ce29e276e5b4502f64299230cab386df6b9408fc6171312058cf9675995"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.TargetRegistryHttpIntegrationTest.xml",
+      "sha256": "42070bb0a9a4a6cafb452bbae782385daf42c94a855d6bca8e264e3785a04480"
+    },
+    {
+      "file": "TEST-dev.apphub.api.secret.SecretHttpIntegrationTest.xml",
+      "sha256": "eb5c7abb1f78684e0edd651fc72610bd62ab4190ff80d9ecbfbc3633ac3df241"
+    },
+    {
+      "file": "TEST-dev.apphub.core.ProjectSchemaMySqlTest.xml",
+      "sha256": "215f830664eb869a75d1c5b75c39deea3236cc23c7c095b00cc2bf5ab170f546"
+    },
+    {
+      "file": "TEST-dev.apphub.core.SchemaMigratorMySqlTest.xml",
+      "sha256": "eb0a2323f7878aa52150bc292ca53de70c24b34fb7c6cdf7ebbb8c9cbb753dcc"
+    },
+    {
+      "file": "TEST-dev.apphub.core.SchemaMigratorTest.xml",
+      "sha256": "0aefccf1fd94e4361bdbe4712187bc7a5e087a4dcbc8b919aa7825fd58ef2189"
+    },
+    {
+      "file": "TEST-dev.apphub.core.audit.AuditEventTest.xml",
+      "sha256": "40bb67c5ba202cc0a977d17daef7c70f31319d601995efa68ddfe40b247a1461"
+    },
+    {
+      "file": "TEST-dev.apphub.core.audit.AuditServiceTest.xml",
+      "sha256": "b3c20d45202847f4a9bf5a981c4aa0ac099ef1de7e2bb2181d2087018e7cbaec"
+    },
+    {
+      "file": "TEST-dev.apphub.core.authorization.ProjectPolicyTest.xml",
+      "sha256": "5bfdf102437081b14aec59702f1d7af6a7df19ae03ea35275d289ec9791333f3"
+    },
+    {
+      "file": "TEST-dev.apphub.core.error.DomainExceptionTest.xml",
+      "sha256": "3de649d4aed05278f37690a337423f631ef26f871524b920ebebb3ddfcf57590"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.EnvironmentDriverTest.xml",
+      "sha256": "467dfc100a5b896f472f501a93200e82f1c3598e730ac711947477380cc36ee3"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.HealthProbeTest.xml",
+      "sha256": "83bf53d3c5db09b1ae653d1bc913732d9fe038241805896c952f43219353a675"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.JobLeaseServiceMySqlTest.xml",
+      "sha256": "e0af48fb0f5205159133694dbfbd1c631bd5a53bc93c52024cf69bdc8d2e40f3"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.JobLogStoreTest.xml",
+      "sha256": "ea51972cce2c27932d3010b1cc710b90a01ad673c9ce279cb36a67678dfa6f43"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.JobRecoveryServiceMySqlTest.xml",
+      "sha256": "19a526fec5f0c7b107ee5ee28b8c2932eb09bad85ec21da29b0851fbe88d1768"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.ManagedProcessStopperTest.xml",
+      "sha256": "7619ed8ba52e493b7f59d9297fa7547f11948764df33b9ad6e5be230bda02b0e"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.ManagedProcessVerifierTest.xml",
+      "sha256": "6b8207911021475f1a0b2534b77394f95f4a36ecec6e4139886fc8bb321a7b35"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.AppUserTest.xml",
+      "sha256": "1680cdafa943622ef0c9f5e4dfd5e05a8bd12625882408b991a6d67c9e54612e"
+    },
+    {
+      "file": "TEST-dev.apphub.core.identity.IdentityAndAuditMySqlTest.xml",
+      "sha256": "772d20c20c3b713fb495b929f81032dcbf4f5dc3d34177e8591b459c724a396e"
+    },
+    {
+      "file": "TEST-dev.apphub.core.project.ProjectEntityMySqlTest.xml",
+      "sha256": "ac8399eaa394c3833ecaedf6a5e1058c182794a626c4dc0c343bcdf6a53d0705"
+    },
+    {
+      "file": "TEST-dev.apphub.core.release.ArtifactStoreTest.xml",
+      "sha256": "6a8e4894e79df4df9e5e806a589276eb44ca0609752cd8df0b4c8d63073de583"
+    },
+    {
+      "file": "TEST-dev.apphub.core.release.TargetLeaseServiceMySqlTest.xml",
+      "sha256": "7efc9bd251139d191666c604141132d6842df85d58bacdc05b4bb9d34e98d573"
+    },
+    {
+      "file": "TEST-dev.apphub.core.secret.SecretStoreTest.xml",
+      "sha256": "2fc9ef3e0d95e5048212cd3f26528db0ea1e559bff87d613b6e6752c919477dd"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.RunnerDriveLoopMySqlTest.xml",
+      "sha256": "90afe779c707d3fd80b6fb8cb50faaa5a2ae563e8efa4429868bb0be950b554f"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.RunnerFoundationTest.xml",
+      "sha256": "138a95d885e4a11f742ac1992e0477eda705fef6c36fa2fa4b33ea9f6c14d1d9"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.DeploymentBuildMySqlTest.xml",
+      "sha256": "ca433178a61d76d22f953092279d315891b7e8a1736e3c0205cea3025b2413b2"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.HealthCheckMySqlTest.xml",
+      "sha256": "777ac032896f7aec54e244a4b6829c32a152aeb887ab23a76cdcda07cbff8ad6"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.JobExecutionPlanTest.xml",
+      "sha256": "ef6d28db7c6e93381269f3c5b4abf4464c99d0974b46fae3fd09d5180d7ac20b"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.ProcessRunnerTest.xml",
+      "sha256": "74625b4c74d88f6408cb4617f64b24cb1a290d5b6466eb4060da8fcdab457ee0"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RollbackMySqlTest.xml",
+      "sha256": "2aa33799bee52b00ab695e52507c3e0a1984b1301e0e67404f4d9d998fb8bf47"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest.xml",
+      "sha256": "40fb1282dfb560f86a78a4c461de6316a19b523f21fe29106e4553f8ba2a7350"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerJobLoopMySqlTest.xml",
+      "sha256": "42a5abad620eea94e77f2966709000b6e8645c5a65418ddb0141504deaba4316"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.SwitchoverMySqlTest.xml",
+      "sha256": "ea0038c8ebfc39cda11e974b2fd18bafeccbc3700059d06b502b5ff171769e14"
+    }
+  ],
+  "totals": {
+    "tests": 12815,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

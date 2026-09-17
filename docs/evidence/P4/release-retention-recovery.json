@@ -1,0 +1,51 @@
+{
+  "stage": "P4-08",
+  "status": "passed-automated",
+  "scope": "Review of the docs/deployment.md release/rollback chapter against the implemented retention and recovery behavior: active reference protection, retention / garbage collection, orphan-file reconciliation, and the application-data/schema boundary of an artifact rollback",
+  "recordedAt": "2026-09-14T16:09:40+00:00",
+  "executor": "Qoder automated implementation review",
+  "documentChecksums": {
+    "docs/deployment.md": "878024997580db5c13c08c92ca7c561894a11ca0c28c80d41680a49be48b2b15"
+  },
+  "chapterSections": [
+    "写入顺序与活动引用保护",
+    "保留与垃圾回收",
+    "孤儿文件与损坏制品的对账",
+    "回滚覆盖与不覆盖（应用数据与 schema 边界）"
+  ],
+  "verifiedBy": [
+    "dev.apphub.core.ProjectSchemaMySqlTest",
+    "dev.apphub.core.release.ArtifactStoreTest",
+    "dev.apphub.api.project.RollbackHttpIntegrationTest",
+    "dev.apphub.api.project.TargetRegistryHttpIntegrationTest",
+    "dev.apphub.api.cleanup.CleanupPlanHttpIntegrationTest",
+    "dev.apphub.runner.execution.RunnerJobLoopMySqlTest",
+    "dev.apphub.runner.execution.RollbackMySqlTest"
+  ],
+  "junitEvidence": "docs/evidence/P4/release-retention-recovery-tests.xml",
+  "junitTotals": {
+    "tests": 49,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "implemented": true,
+  "verified": [
+    "a release row is written once as verified=1 and the database then refuses every later UPDATE - a changed value, a same-value update and a DELETE - so release history can only grow (ProjectSchemaMySqlTest immutableRowsRejectChangedAndUnchangedUpdatesAndDeletesAndReleasesFinalizeOnlyOnce)",
+    "an artifact is published by an atomic move under the project/target/label/job key; an occupied version key is refused and the stored bytes stay untouched (ArtifactStoreTest anOccupiedVersionKeyIsRefusedAndTheStoredBytesStayUntouched)",
+    "a rollback re-verifies the retained bytes against the recorded digest before anything is stopped: vanished, empty or escaping files are ARTIFACT_MISSING, tampered bytes are ARTIFACT_DIGEST_MISMATCH, and an unconfigured store fails closed (ArtifactStoreTest, RollbackMySqlTest)",
+    "a target with an active pointer, an active job or any release/deployment/service-instance/execution-job history cannot be removed (409 TARGET_IN_USE); removal never stops or deletes anything implicitly (TargetRegistryHttpIntegrationTest)",
+    "the only controlled delete channel is a cleanup plan over the allowlisted cache directories (never the artifact store): creator-bound, expiring and single-consumption, and refused with 409 PROJECT_BUSY while jobs are active or services are not stopped (CleanupPlanHttpIntegrationTest, ProjectSchemaMySqlTest cleanupPlansAreConsumedOnce)",
+    "a job type this runner stage cannot execute - CLEANUP included - is frozen as UNKNOWN (RUNNER_TYPE_UNSUPPORTED) instead of being executed or dropped, and the runner deletes no file (RunnerJobLoopMySqlTest aJobTypeThisRunnerCannotExecuteIsFrozenRatherThanLeftRunningOrDropped)",
+    "the submission side already refuses a rollback whose pinned secret versions are gone and an unverified legacy release (RELEASE_UNVERIFIED) before anything is enqueued or stopped (RollbackHttpIntegrationTest)",
+    "the chapter's orphan/file reconciliation steps are read-only: they change no row and no file, and the chapter states the current retention behavior rather than adding a promise (document review against the checksummed chapter)"
+  ],
+  "notImplemented": {
+    "automaticGarbageCollection": "there is no automatic artifact GC - no age-based, quota-based or reference-counting reaper; artifacts and releases are retained indefinitely by design, and the chapter documents manual operator deletion as destructive with its rollback consequence",
+    "cleanupExecution": "per-item deletion by the runner is not implemented; CLEANUP jobs are currently frozen as UNKNOWN (RUNNER_TYPE_UNSUPPORTED), so the chapter's GC section covers the plan freeze and the confirmation preconditions only, and no automated deletion path exists today",
+    "orphanReconciliationTooling": "no reconciliation tool or job exists; the chapter provides read-only SQL and file-listing steps plus disposition rules, and recorded differences go to an operations ledger instead of an automated delete",
+    "artifactQuotaAndDiskFull": "artifact-store quota accounting and disk-full drills belong to the P6 operations gates",
+    "databaseRollback": "rollback never reverts application data or schema; Flyway is forward-only and applied migrations are not rewritten, documented in the chapter as an explicit non-promise",
+    "note": "docs/deployment.md states each gap above explicitly, so the chapter never claims more than the implementation and its automated evidence support"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-09-14T15:58:10.048362+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.execution.HealthProbeTest",
+    "dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest",
+    "dev.apphub.api.project.TargetRegistryHttpIntegrationTest",
+    "dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest.xml",
+      "sha256": "a9b7c0f4c0b93144a01c9ee162d16e6c22efbd4f41d8a1817bc5b1584723fbdd"
+    },
+    {
+      "file": "TEST-dev.apphub.api.project.TargetRegistryHttpIntegrationTest.xml",
+      "sha256": "f499c713f86d98577a24c4abf6f72814baf88dc2f6fa9168b5998b4966065a0e"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.HealthProbeTest.xml",
+      "sha256": "02e695d9cdef27379b96f56b82108e2f778465f43422c17a5dd7c1a66dbb4b06"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest.xml",
+      "sha256": "4ac4b360b130050d1a33592b15c48823aaf4ab653705e83f38ac4bfb176893bc"
+    }
+  ],
+  "totals": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

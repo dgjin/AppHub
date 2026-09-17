@@ -1,0 +1,11 @@
+acceptance_id,risk_id,source_read_evidence,observed_risk,baseline_remedy,planned_regression_acceptance,planned_regression_case,review_result
+P0-05,L01,server.ts:21-36;719-792;1347-1371; middleware search at 21/1417/1420,未见鉴权中间件且请求path/command直接进入spawn或execSync,稳定项目ID/实时项目授权及ADMIN登记不可变脚本后按ID/参数执行,P2-03;P3-03;P5-05,真实API跨项目/直接调用拒绝;任意command/cwd及参数注入拒绝;UI仅触发获批任务,source-reviewed-not-fixed-or-tested
+P0-05,L02,server.ts:32-36;79-81,Map/Set保存进程日志活动标签收藏和部署配置/历史且收藏全局共享,MySQL持久化及user_favorites/授权成员;存量导出记录缺失来源,P2-03;P2-04;P2-06;P2-07,重启元数据保留和多用户收藏隔离;只读导出字段覆盖及不可恢复缺口不补造,source-reviewed-not-fixed-or-tested
+P0-05,L03,server.ts:887-923;935-950,默认healthy且spawn后直接生成健康成功日志/随机版本来源,任务服务健康分离;真实探针/时间/UNKNOWN和不可变来源摘要,P4-02;P4-04;P5-05,进程立即退出/探针失败或过期/端口被占均不能healthy;UI如实显示未知,source-reviewed-not-fixed-or-tested
+P0-05,L04,server.ts:854-884,构建前停旧进程且构建错误降为warning继续标Artifacts成功,隔离构建校验后才允许短停切换;失败保留旧制品和实例,P4-02;P4-05,故意构建失败不得停旧服务或生成verified制品;健康失败恢复原版本,source-reviewed-not-fixed-or-tested
+P0-05,L05,server.ts:967-1040,回滚仅在原源码目录重跑历史startCommand并硬编码healthy/时长,回滚新deployment引用确切release/config/secret/script版本且不重新构建,P4-06;P4-07,源码或配置头改变仍使用历史制品;缺制品/秘密/摘要不符/legacy记录全部拒绝,source-reviewed-not-fixed-or-tested
+P0-05,L06,server.ts:1258-1318,清理请求直接接targets并在删除前自动停止进程;空targets扩为全部默认目录,不可变计划预览后planId/version确认;重新授权/路径身份/引用保护;不得停用户服务,P3-01;P3-08;P5-05,直接targets确认/空列表全删/跨项目/过期/篡改/重复消费拒绝;不影响受管外服务,source-reviewed-not-fixed-or-tested
+P0-05,L07,server.ts:1321-1343,无真实删除时随机模拟120MB至270MB释放空间并返回成功,逐项真实结果;空匹配返回0;失败不能整体成功,P3-08;P5-05,不存在候选返回0;部分删除失败真实记录;UI不伪造回收量,source-reviewed-not-fixed-or-tested
+P0-05,L08,server.ts:1135-1168,客户端path与relativePath拼接后直接读写文件含env;缺受控根边界,普通files拒绝秘密路径/链接别名;独立配置/秘密结构化接口和原子版本写,P3-01;P3-02;P5-03,穿越/绝对路径/父目录替换/秘密硬链接拒绝;ADMIN加reveal也不能经files读写env,source-reviewed-not-fixed-or-tested
+P0-05,L09,src/components/ProjectDetailModal.tsx:173-203;779-785,textarea展示mask且onChange把掩码内容写入fileContent随后整体保存,结构化keep/set/delete和秘密引用;掩码非可写值;草稿与展示分离,P3-02;P5-03,仅改普通字段不覆盖秘密;set/delete分别验SECRET_MANAGE;未授权不拿明文,source-reviewed-not-fixed-or-tested
+P0-05,L10,src/App.tsx:72-106;src/components/ProjectDetailModal.tsx:128-138;173-203,轮询替换详情对象且进程状态改变触发文件重取;无dirty保护可能覆盖未保存草稿,服务观测更新与dirty草稿隔离;版本冲突显式处理,P5-04,编辑中轮询/状态变化/切换项目标签/乱序响应不覆盖草稿;并发409/412保留用户输入,source-reviewed-not-fixed-or-tested

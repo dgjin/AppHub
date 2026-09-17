@@ -1,0 +1,208 @@
+# apphub CI (P6-02) - required gates, never optional.
+#
+# Hard rules enforced here and re-checked by tools/verify-ci-gates.py (the gate
+# job refuses to pass unless every rule below held in this very run):
+#   * Integration tests always run against a real MySQL 8.4 engine through
+#     Testcontainers. The Docker preflight fails the job when no engine is
+#     reachable: a missing Docker can never turn into silently skipped
+#     integration tests.
+#   * JUnit outcomes are pinned exactly (suite/test counts below). Any skipped
+#     test, missing required suite or drifted count fails the job.
+#   * Browser E2E is a real chromium run (Playwright) against the seeded stack:
+#     mysql:8.4 container + apphub-api jar (Flyway on an empty schema) + vite
+#     dev server proxying /api/v1. Fixtures come from tools/ci-e2e-seed.py.
+#   * The `gate` job aggregates: it lists and rejects any required job whose
+#     result is not exactly "success".
+#
+# The same commands run locally (mirror mode) through tools/ci-e2e-stack.py;
+# the controlled local run is recorded in docs/evidence/P6/ci-run-manifest.json.
+
+name: apphub CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apphub-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: "backend: Java 21 + Maven + real MySQL 8.4 (Testcontainers)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: "Docker preflight (fail closed, never skip integration tests)"
+        run: python3 tools/ci-e2e-stack.py preflight
+      - name: "Backend full regression (Testcontainers MySQL 8.4)"
+        run: ./backend/mvnw -B -ntp -f backend/pom.xml test
+      - name: "Verify report totals (exact counts, zero skips, required suites)"
+        run: |
+          python3 tools/verify-ci-gates.py backend \
+            --surefire-dir backend/apphub-core/target/surefire-reports \
+            --surefire-dir backend/apphub-api/target/surefire-reports \
+            --surefire-dir backend/apphub-runner/target/surefire-reports \
+            --expected-reports 62 \
+            --expected-tests 12822 \
+            --require-suite dev.apphub.core.SchemaMigratorMySqlTest \
+            --require-suite dev.apphub.core.ProjectSchemaMySqlTest \
+            --require-suite dev.apphub.core.execution.JobLeaseServiceMySqlTest \
+            --require-suite dev.apphub.core.execution.JobRecoveryServiceMySqlTest \
+            --require-suite dev.apphub.core.release.TargetLeaseServiceMySqlTest \
+            --require-suite dev.apphub.runner.execution.RunnerJobLoopMySqlTest \
+            --require-suite dev.apphub.api.SecurityHttpIntegrationTest \
+            --require-suite dev.apphub.api.ai.AiNoExecutionHttpIntegrationTest \
+            --require-suite dev.apphub.api.project.DeploymentConcurrencyHttpIntegrationTest
+      - name: Upload surefire reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: backend/**/target/surefire-reports/**
+          if-no-files-found: ignore
+
+  frontend:
+    name: "frontend: TypeScript + vitest + vite build"
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: "Install dependencies (npm ci)"
+        run: npm ci
+      - name: "Type check (no emit)"
+        run: npx tsc --noEmit
+      - name: "Vitest (JUnit artifact)"
+        run: |
+          mkdir -p .local/ci-gates
+          npx vitest run --reporter=default --reporter=junit --outputFile=.local/ci-gates/vitest-junit.xml
+      - name: "Verify frontend counts (exact, zero skips)"
+        run: |
+          python3 tools/verify-ci-gates.py frontend \
+            --junit .local/ci-gates/vitest-junit.xml \
+            --expected-suites 14 \
+            --expected-tests 171
+      - name: "Production build (vite)"
+        run: npm run build
+      - name: Assert build output exists
+        run: test -f dist/index.html
+      - name: Upload frontend test artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-test-artifacts
+          path: .local/ci-gates/**
+          if-no-files-found: ignore
+
+  contracts:
+    name: "contracts: tools unittest + OpenAPI structure + Redocly"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install verification dependencies
+        run: pip install -r tools/requirements-verification.txt
+      - name: "Tools unittest (Python)"
+        run: |
+          mkdir -p .local/ci-gates
+          python3 -B -m unittest discover -s tools -p 'test_*.py' 2>&1 | tee .local/ci-gates/tools-unittest.txt
+      - name: "OpenAPI structure check"
+        run: python3 -B tools/check-openapi.py 2>&1 | tee .local/ci-gates/openapi-structure.txt
+      - name: "Redocly lint (pinned version)"
+        run: npx --yes @redocly/cli@2.52.1 lint docs/contracts/openapi.yaml --format=stylish 2>&1 | tee .local/ci-gates/redocly-lint.txt
+      - name: Upload contract artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contract-artifacts
+          path: .local/ci-gates/**
+          if-no-files-found: ignore
+
+  e2e:
+    name: "e2e: Playwright chromium against the real seeded stack"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: "Docker preflight (fail closed, never skip integration tests)"
+        run: python3 tools/ci-e2e-stack.py preflight
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: "Install Playwright chromium"
+        run: npx playwright install --with-deps chromium
+      - name: "Start isolated stack (mysql:8.4 + migrations + fixtures + vite)"
+        run: python3 tools/ci-e2e-stack.py up
+      - name: "Playwright smoke (required gate)"
+        run: |
+          set -a
+          . .local/ci-e2e/creds.env
+          set +a
+          npx playwright test
+      - name: "Verify E2E outcomes (exact count, zero skips/failures)"
+        run: |
+          python3 tools/verify-ci-gates.py e2e \
+            --junit .local/ci-e2e/playwright-junit.xml \
+            --expected-tests 6
+      - name: "Tear down stack"
+        if: always()
+        run: python3 tools/ci-e2e-stack.py down
+      - name: Upload E2E artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-artifacts
+          path: |
+            .local/ci-e2e/playwright-report
+            .local/ci-e2e/test-results
+            .local/ci-e2e/shots
+            .local/ci-e2e/playwright-junit.xml
+            .local/ci-e2e/api.log
+            .local/ci-e2e/web.log
+            .local/ci-e2e/seed.log
+          if-no-files-found: ignore
+
+  gate:
+    name: "required-gates"
+    needs: [backend, frontend, contracts, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: "Reject any required job that did not succeed"
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: python3 tools/verify-ci-gates.py needs --env-json "$NEEDS_JSON"
+      - name: "Workflow structure (required gates cannot be softened)"
+        run: python3 tools/verify-ci-gates.py workflow --file .github/workflows/ci.yml

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P5-02 · UI 功能对照与端到端走查报告</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; margin: 0; background: #0f1117; color: #d8dee9; }
+  main { max-width: 1160px; margin: 0 auto; padding: 32px 24px 96px; }
+  h1 { font-size: 1.55rem; margin: 0 0 4px; }
+  h2 { font-size: 1.12rem; margin-top: 2.4rem; border-bottom: 1px solid #2a3040; padding-bottom: .35rem; }
+  h3 { font-size: .98rem; margin-top: 1.4rem; color: #b9c3d1;}
+  p, li { line-height: 1.6; font-size: .92rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .84rem; margin: 10px 0 18px; }
+  th, td { border: 1px solid #2a3040; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #171b26; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84em; color: #9fd0ff; word-break: break-all; }
+  .hash { font-size: .7rem; color: #7f8b9d; }
+  .meta { color: #8b95a7; font-size: .84rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px;}
+  .gallery figure { margin: 0; background: #151924; border: 1px solid #2a3040; border-radius: 10px; padding: 8px; }
+  .gallery img { width: 100%; border-radius: 6px; display: block; background: #000; }
+  .gallery figcaption { font-size: .76rem; margin-top: 7px; color: #9aa5b5; line-height: 1.45; }
+  .badge { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .72rem; border: 1px solid; margin-right: 4px; white-space: nowrap;}
+  .ok { color: #7ee2a8; border-color: #2f6f4f; background: #12251b; }
+  .warn { color: #ffd479; border-color: #6f5a22; background: #251f10; }
+  .bad { color: #ff9d9d; border-color: #6f2a2a; background: #251012; }
+  .note { color: #9aa5b5; font-size: .85rem; }
+  blockquote { border-left: 3px solid #33405a; margin: 8px 0; padding: 2px 14px; color: #aab6c6; font-size: .88rem;}
+</style>
+</head>
+<body>
+<main>
+<h1>P5-02 · UI 功能对照与端到端走查报告</h1>
+<p class="meta">
+stage: <code>P5-02</code> · status: <span class="badge ok">passed-automated</span> · recordedAt: <code>2026-09-15T02:00:00+00:00</code><br>
+executor: Qoder automated implementation review（由浏览器子代理在真实 dev 栈上执行，非人类复核）<br>
+workspace: <code>/Users/dgjin/dgjinapp/apphub</code> · 功能对照表: <a href="ui-feature-parity.csv">ui-feature-parity.csv</a>
+</p>
+
+<blockquote>
+<b>passed-automated 的含义</b>：本阶段主面已具备真实环境自动化走查证据，<b>不是</b>人类审批、上线授权或外部验收。人类审批与外部验收保持 null，正式切换与旧服务退役必须另行获得用户明确授权。
+</blockquote>
+
+<h2>1. 范围与结论</h2>
+<p>门禁条件（<code>docs/acceptance.md</code> P5-02）：项目列表/扫描、标签/收藏、成员、详情/README、门户/导航/预览、系统资源与活动历史迁移；以授权和持久化数据为准，功能逐项有 E2E 对照，禁止以样例填补失败。</p>
+<ul>
+  <li>以上主面已在真实 dev 栈（隔离 MySQL 8.4 + 真实 API + Vite dev server）中逐页端到端走查，观察以 <code>ui-feature-parity.csv</code> 逐行登记（20 行，含可用性与诚实状态）。</li>
+  <li>走查发现并修复 <b>1 个前端缺陷</b>（部署页签 <code>GET /config-versions</code> 未携带必填 <code>relativePath</code> → 400）与 <b>1 个契约-实现不一致</b>（<code>GET /portal</code> 200 缺契约声明的 ETag），后者补齐集成测试断言（7/7，证据 <code>portal-etag-contract-tests.xml</code>）。</li>
+  <li>另处置 <b>dev 环境缺失的状态目录配置</b>（失败关闭设计的如实表现，非代码缺陷）、seed 数据双重编码乱码、以及走查夹具链条（真实 API 注册配置版本 / 脚本 / 部署目标）。</li>
+  <li><b>诚实不可用面</b>（界面明示、不伪造）：系统信息 <code>GET /system/info</code> 未实现；预览无后端端点（P5-01 已移除 <code>:3000</code> 回退）；终端/AI 无端点；CLEANUP 执行未实现（确认后任务冻结 UNKNOWN）。已在 CSV 标为 <code>partial-*</code>。</li>
+</ul>
+
+<h2>2. 环境与数据来源（诚实声明）</h2>
+<table>
+<tr><th>项目</th><th>值</th></tr>
+<tr><td>隔离数据库</td><td>MySQL 8.4 于 <code>127.0.0.1:33306</code>（colima profile <code>apphub</code>），schema <code>apphub</code> 已应用 V1–V5；未触碰共享 <code>:3306</code></td></tr>
+<tr><td>API 进程</td><td><code>127.0.0.1:8081</code>（env: <code>.local/api.env</code> + <code>.local/api-runtime.env</code>；状态目录 <code>.local/api-state/{configs,secrets,logs}</code>）；未触碰旧服务 <code>127.0.0.1:3000</code></td></tr>
+<tr><td>前端</td><td>Vite dev server <code>localhost:5173</code>，同源代理 <code>/api/v1 → 127.0.0.1:8081</code>（<code>changeOrigin:false</code>）</td></tr>
+<tr><td>走查账户</td><td><code>admin</code>（ADMIN）与 <code>e2e-viewer</code>（USER；经真实 <code>POST /admin/users</code> 创建；密码存于 <code>.local/e2e-viewer.env</code>，0600）</td></tr>
+</table>
+<p><b>数据来源</b>：契约规定项目无创建端点（项目来自导入/扫描），因此 <b>仅两行项目记录</b>（Demo Portal / Demo Service）为 SQL 夹具，形状与 API 集成测试 <code>MemberAndAuditHttpIntegrationTest.prepareProject</code> 相同（<code>path_hash = SHA2(relative_path, 256)</code>）。<b>其余全部数据</b>——roots、members、tags、favorite、portal、配置版本（<code>.env</code>）、脚本（<code>deploy-build</code> / <code>deploy-start</code>，DEPLOY 类别）、部署目标（<code>DEVELOPMENT / LOCAL_PROCESS / :8090</code>）——均经真实 <code>/api/v1</code> 写入与读取；发布提交是真实的 <code>POST /projects/{id}/deployments</code>（202 QUEUED）。seed 与验证脚本：<code>.local/apphub-p502-seed.py</code>、<code>.local/apphub-p502-verify-config.py</code>。</p>
+
+<h2>3. 走查轮次与修复清单</h2>
+
+<h3>轮次 A — 初始走查（截图 01–11）</h3>
+<p>登录 → 门户 → 应用管理 → 收藏筛选 → 详情（概览与文档 / 配置文件 / 脚本 / 部署与发布 / 成员）→ 扫描弹窗与触发 → 登出 → viewer 登录（列表 / 成员 403 / 扫描 403）。发现：</p>
+<ol>
+  <li>部署页签显示 400 红条（<code>Request validation failed</code>）（缺陷记录 <code>05d-deploy.png</code>）：前端 <code>GET /config-versions</code> 未携带必填 query <code>relativePath</code>。</li>
+  <li>项目描述双重编码乱码（<code>02/03/04/09</code> 旧版截图）：<code>docker exec mysql</code> 默认连接字符集写入导致。</li>
+  <li>（脚本验证）<code>POST /config-versions</code> 返回 503 <code>CONFIG_STORE_UNAVAILABLE</code>：dev API 未配置配置/秘密/日志状态目录（失败关闭设计，非缺陷）。</li>
+  <li>（seed）<code>GET /portal</code> 200 不返回 ETag，与 <code>openapi.yaml</code> 声明的 200 响应头不符 → seed 预置条件流程 TypeError。</li>
+</ol>
+
+<h3>修复清单（全部落在源码 / 配置层，未放宽任何断言）</h3>
+<table>
+<tr><th>#</th><th>修复</th><th>文件</th><th>验证</th></tr>
+<tr><td>1</td><td><code>configVersions</code> 增加必填 <code>relativePath</code>；两个部署入口（弹窗与视图）加"配置相对路径"输入与按路径加载；路径不存在时显示 <code>CONFIG_NOT_FOUND</code> amber 面板而非红条</td><td><code>src/api/endpoints.ts</code>、<code>src/api/types.ts</code>、<code>src/components/ProjectDetailModal.tsx</code>、<code>src/components/DeploymentManagerView.tsx</code></td><td>tsc 全绿；vitest 58/58（含新增 config versions 契约用例，断言 URL 携带 <code>relativePath</code>）</td></tr>
+<tr><td>2</td><td>dev 环境补齐状态目录与密钥（<code>.local/api-state/*</code>、<code>.local/api-runtime.env</code>，32 字节 base64 master/cursor key）</td><td>环境配置（非代码）</td><td>重启后 400/404/201/200 全链路通过（<code>apphub-p502-verify-config.py</code>，backend 与 vite 代理双跑）</td></tr>
+<tr><td>3</td><td>契约-实现对齐：<code>GET /projects/{id}/portal</code> 返回 <code>ResponseEntity</code> + ETag（门户行版本，与 PUT 前置一致）</td><td><code>ProjectsController.java</code>；测试加 2 个断言（读 <code>"0"</code>、更新后 <code>"1"</code>）</td><td>ProjectAuthorizationHttpIntegrationTest 7/7 绿（<a href="portal-etag-contract-tests.xml">portal-etag-contract-tests.xml</a>）；jar 重建、API 重启</td></tr>
+<tr><td>4</td><td>seed 写入乱码根因：mysql 客户端加 <code>--default-character-set=utf8mb4</code>；既有两行描述修正</td><td><code>.local/apphub-p502-seed.py</code>；数据修正经隔离库 UPDATE</td><td>轮次 B/C 复验：描述均正常中文，无 <code>å¤¹</code> 类字符</td></tr>
+<tr><td>5</td><td>seed 扩展步骤 9/10：<code>.env</code> 配置版本（幂等）；<code>deploy-build</code>(COMMAND)/<code>deploy-start</code>(SERVICE) DEPLOY 脚本与 target 注册——全部经真实 API（含 If-Match 前置）</td><td><code>.local/apphub-p502-seed.py</code></td><td>seed 全量重跑通过；registry version 2</td></tr>
+<tr><td>6</td><td>截图归位 <code>.local/e2e-shots/</code>，删除临时残留文件</td><td>工作区整理</td><td>本报告第 5 节清单与本目录 <code>shots/</code> 副本一致</td></tr>
+</table>
+
+<h3>轮次 B — 修复后复验（本地 09:52，UTC+8）</h3>
+<ul>
+  <li><code>05d-deploy-fixed.png</code>：部署页签无红条；表单完整——部署目标 <code>#1 · DEVELOPMENT · LOCAL_PROCESS · :8090</code>、配置路径 <code>.env</code>、配置版本 <code>#1 · .env · v1</code>；target 卡片健康状态为"尚未检查"（诚实，无观察不伪造）。</li>
+  <li><code>05d-deploy-submitted.png</code>：真实提交发布任务返回 202；toast 原文：<i>已提交发布任务（目标 1，版本 2026.09.14-e2e，任务 2，状态 QUEUED）。</i>（toast 短暂，截图无法稳定捕获；该原文由点击瞬间的可访问性快照捕获记录）。</li>
+  <li>控制台仅 3 条 debug/info 消息（vite 连接 ×2、React DevTools 提示），<b>0 条 error</b>；全程未访问 <code>:3000</code>。</li>
+</ul>
+
+<h3>轮次 C — 最终状态补拍（本报告写入前）</h3>
+<ul>
+  <li><code>02-portal-final.png</code>：Demo Service 描述 <i>P5-02 E2E 夹具（无 README）</i> 无乱码；访问记录 <i>Demo Portal 门户 1 次使用 · 45分钟前</i>（来自真实点击）。</li>
+  <li><code>03-projects-final.png</code>：两卡片描述正常；Demo Portal 星标 + 标签 <code>#e2e #门户</code>。</li>
+  <li><code>04-favorites-final.png</code>：收藏筛选仅 1 项 Demo Portal。</li>
+  <li><code>05c-scripts-final.png</code>：2 个真实注册脚本（构建 / 启动，node，可提交）。</li>
+  <li><code>09-viewer-projects-final.png</code>：viewer 仅见 1 个成员项目；"已收藏项目 0"（收藏按账户私有）。</li>
+  <li>控制台 <b>0 条 error</b>；无 UI 红条。</li>
+</ul>
+
+<h2>4. 功能对照（摘要）</h2>
+<p>逐行对照（端点、期望行为、E2E 观察、截图引用、状态）见 <a href="ui-feature-parity.csv">ui-feature-parity.csv</a>。状态统计：<span class="badge ok">migrated ×12</span><span class="badge ok">migrated-by-design-refusal ×1</span><span class="badge ok">migrated-browser-local ×1</span><span class="badge warn">migrated-not-walked ×1</span><span class="badge warn">partial-honest-unavailable ×3</span><span class="badge warn">partial-cleanup-execution-unimplemented ×1</span><span class="badge bad">defect-fixed ×1</span></p>
+<table>
+<tr><th>area</th><th>覆盖要点</th><th>关键 E2E 观察</th></tr>
+<tr><td>会话/登录</td><td>匿名门、登录、登出</td><td>登出后回到登录页；01 与 08 为同一画面（SHA-256 相同）</td></tr>
+<tr><td>门户/导航</td><td>发布态卡片、收藏、分类筛选、访问记录</td><td>已收录 2 / 收藏 1；服务端门户标题与描述真实展示</td></tr>
+<tr><td>项目列表</td><td>统计、搜索、生态/收藏筛选、标签、星标</td><td>可见 2 / 收藏 1；描述无乱码；<code>#e2e #门户</code></td></tr>
+<tr><td>标签/收藏</td><td>收藏筛选、标签编辑（If-Match）</td><td>筛选仅 1 项；标签经真实 API 以项目版本前置写入</td></tr>
+<tr><td>详情/README</td><td>概览、README 经受控文件 API、Git 分支诚实空态</td><td>README 真实内容；"未检测到 Git 分支"</td></tr>
+<tr><td>详情/配置文件</td><td><code>.env</code> 403 设计性拒绝</td><td>如实展示 <i>Ordinary file access never covers secret paths…</i></td></tr>
+<tr><td>详情/脚本</td><td>已注册脚本列表、无自由命令输入</td><td>2 个脚本，服务端重校验类型/类别声明可见</td></tr>
+<tr><td>详情/部署与发布</td><td>目标/版本/配置选择、202 提交、幂等键</td><td>表单完整；真实提交 202 + QUEUED toast</td></tr>
+<tr><td>成员</td><td>名册、角色/能力编辑、403 面板</td><td>admin 见 1 人（OPERATOR + SECRET_USE）；viewer 403 面板</td></tr>
+<tr><td>扫描</td><td>已注册根、触发扫描、QUEUED toast、403 面板</td><td>toast 如实异步与手动刷新；viewer 403</td></tr>
+<tr><td>系统资源</td><td>实例观测计数；<code>/system/info</code> 未实现</td><td>运行中 0 / 已停止 2；面板如实声明</td></tr>
+<tr><td>活动历史</td><td>浏览器本地记录（真实点击累积）</td><td>1 次使用 · 45分钟前</td></tr>
+</table>
+
+<h2>5. 截图证据（22 张，含缺陷记录）</h2>
+<p class="note">本报告目录下的 <code>shots/</code> 为原始截图副本（原件在工作区 <code>.local/e2e-shots/</code>，SHA-256 与第 8 节一致）。点击图片查看原图。</p>
+<div class="gallery">
+  <figure><a href="shots/01-login.png" target="_blank"><img src="shots/01-login.png" alt="01-login"></a><figcaption><b>01-login.png</b> — 登录页（会话门匿名态）</figcaption></figure>
+  <figure><a href="shots/02-portal.png" target="_blank"><img src="shots/02-portal.png" alt="02-portal"></a><figcaption><b>02-portal.png</b> — 门户视图（初始走查；Demo Service 描述乱码尚未修复，见缺陷记录）</figcaption></figure>
+  <figure><a href="shots/02-portal-final.png" target="_blank"><img src="shots/02-portal-final.png" alt="02-portal-final"></a><figcaption><b>02-portal-final.png</b> — 门户视图（最终：描述无乱码；访问记录来自真实点击）</figcaption></figure>
+  <figure><a href="shots/03-projects.png" target="_blank"><img src="shots/03-projects.png" alt="03-projects"></a><figcaption><b>03-projects.png</b> — 应用管理列表（初始走查；描述乱码）</figcaption></figure>
+  <figure><a href="shots/03-projects-final.png" target="_blank"><img src="shots/03-projects-final.png" alt="03-projects-final"></a><figcaption><b>03-projects-final.png</b> — 应用管理列表（最终：星标 + 标签 + 正常描述）</figcaption></figure>
+  <figure><a href="shots/04-favorites.png" target="_blank"><img src="shots/04-favorites.png" alt="04-favorites"></a><figcaption><b>04-favorites.png</b> — 收藏筛选（初始走查）</figcaption></figure>
+  <figure><a href="shots/04-favorites-final.png" target="_blank"><img src="shots/04-favorites-final.png" alt="04-favorites-final"></a><figcaption><b>04-favorites-final.png</b> — 收藏筛选（最终：仅 Demo Portal）</figcaption></figure>
+  <figure><a href="shots/05a-overview.png" target="_blank"><img src="shots/05a-overview.png" alt="05a-overview"></a><figcaption><b>05a-overview.png</b> — 详情·概览与文档（README 真实读取；Git 分支"未检测到"；清理面板声明 CLEANUP 未实现）</figcaption></figure>
+  <figure><a href="shots/05b-config.png" target="_blank"><img src="shots/05b-config.png" alt="05b-config"></a><figcaption><b>05b-config.png</b> — 详情·配置文件（<code>.env</code> 403 设计性拒绝如实展示）</figcaption></figure>
+  <figure><a href="shots/05c-scripts.png" target="_blank"><img src="shots/05c-scripts.png" alt="05c-scripts"></a><figcaption><b>05c-scripts.png</b> — 详情·脚本（初始走查：夹具未建时的诚实空态）</figcaption></figure>
+  <figure><a href="shots/05c-scripts-final.png" target="_blank"><img src="shots/05c-scripts-final.png" alt="05c-scripts-final"></a><figcaption><b>05c-scripts-final.png</b> — 详情·脚本（最终：2 个真实注册脚本）</figcaption></figure>
+  <figure><a href="shots/05d-deploy.png" target="_blank"><img src="shots/05d-deploy.png" alt="05d-deploy"></a><figcaption><b>05d-deploy.png</b> — <span class="badge bad">缺陷记录</span> 部署页签 400 红条（修复前）</figcaption></figure>
+  <figure><a href="shots/05d-deploy-fixed.png" target="_blank"><img src="shots/05d-deploy-fixed.png" alt="05d-deploy-fixed"></a><figcaption><b>05d-deploy-fixed.png</b> — 部署页签（修复后：完整表单、无红条、健康"尚未检查"诚实态）</figcaption></figure>
+  <figure><a href="shots/05d-deploy-submitted.png" target="_blank"><img src="shots/05d-deploy-submitted.png" alt="05d-deploy-submitted"></a><figcaption><b>05d-deploy-submitted.png</b> — 真实提交发布后（toast 短暂未入画，原文见第 3 节）</figcaption></figure>
+  <figure><a href="shots/05e-members.png" target="_blank"><img src="shots/05e-members.png" alt="05e-members"></a><figcaption><b>05e-members.png</b> — 详情·成员与权限（admin：名册 1 人 + 角色/能力编辑 + If-Match 说明）</figcaption></figure>
+  <figure><a href="shots/06-scan-modal.png" target="_blank"><img src="shots/06-scan-modal.png" alt="06-scan-modal"></a><figcaption><b>06-scan-modal.png</b> — 根目录扫描弹窗（已注册根 + 触发扫描；不做客户端假校验）</figcaption></figure>
+  <figure><a href="shots/07-scan-toast.png" target="_blank"><img src="shots/07-scan-toast.png" alt="07-scan-toast"></a><figcaption><b>07-scan-toast.png</b> — 扫描任务 toast（QUEUED 如实文案）</figcaption></figure>
+  <figure><a href="shots/08-logout.png" target="_blank"><img src="shots/08-logout.png" alt="08-logout"></a><figcaption><b>08-logout.png</b> — 登出后回到登录页</figcaption></figure>
+  <figure><a href="shots/09-viewer-projects.png" target="_blank"><img src="shots/09-viewer-projects.png" alt="09-viewer-projects"></a><figcaption><b>09-viewer-projects.png</b> — viewer 应用管理（初始走查；描述乱码；仅见成员项目）</figcaption></figure>
+  <figure><a href="shots/09-viewer-projects-final.png" target="_blank"><img src="shots/09-viewer-projects-final.png" alt="09-viewer-projects-final"></a><figcaption><b>09-viewer-projects-final.png</b> — viewer 应用管理（最终：1 个成员项目；收藏 0）</figcaption></figure>
+  <figure><a href="shots/10-viewer-members-403.png" target="_blank"><img src="shots/10-viewer-members-403.png" alt="10-viewer-members-403"></a><figcaption><b>10-viewer-members-403.png</b> — viewer 成员 tab 403 诚实面板</figcaption></figure>
+  <figure><a href="shots/11-viewer-scan-403.png" target="_blank"><img src="shots/11-viewer-scan-403.png" alt="11-viewer-scan-403"></a><figcaption><b>11-viewer-scan-403.png</b> — viewer 扫描弹窗 403 诚实面板</figcaption></figure>
+</div>
+
+<h2>6. 诚实不可用与部分完成登记（不以样例填补）</h2>
+<ul>
+  <li><b>系统资源</b>：无 <code>GET /system/info</code>，界面不展示宿主 CPU/内存指标并明示；实例计数来自真实观测。<span class="badge warn">partial</span></li>
+  <li><b>预览</b>：无预览后端端点；P5-01 已删除 <code>:3000</code> 回退，界面不伪造预览。<span class="badge warn">partial</span></li>
+  <li><b>终端 / AI</b>：无 PTY / AI 端点；面板如实不可用并引导至受控脚本与任务日志。<span class="badge warn">partial</span></li>
+  <li><b>CLEANUP</b>：计划冻结 + 单次确认两步真实可用；确认后任务冻结 <code>UNKNOWN</code>（执行面未实现），界面明示"不会删除任何文件"。<span class="badge warn">partial</span></li>
+  <li><b>部署历史列表</b>：无 release 列表端点；回滚以 <code>releaseId</code> 提交且服务端校验归属与已验证历史，界面明示。</li>
+  <li><b>活动历史</b>：浏览器本地记录（localStorage），初始为空、由真实点击累积；非服务端持久化。<span class="badge ok">by-design</span></li>
+</ul>
+
+<h2>7. 限制与未覆盖面</h2>
+<ul>
+  <li>走查由浏览器子代理执行并回报文本观察；<b>非人类复核</b>、非像素级视觉回归（界面文案与元素级观察为准）。</li>
+  <li>toast 为瞬态组件：fullPage 截图无法稳定捕获（05d-deploy-submitted 中可见其残影）；关键原文以点击瞬间的可访问性快照与 API 202 响应为准。</li>
+  <li>fixed 定位弹窗在 fullPage 截图中存在底部重复伪影（已知渲染现象，不影响面板内容判读）。</li>
+  <li>未在本轮逐项截图走查：任务日志 tab（无 job 时的空态文案已核对源码）、预览面板、终端/AI 面板、清理确认第二步；对应行在 CSV 标 <code>migrated-not-walked</code> / 源码守卫。</li>
+  <li>轮次 A 的部署页签 400 归因依据为"修复前后对比 + 后端必填参数语义"；轮次 A 的 API 访问日志因进程重启未保留（当前 <code>.local/api.log</code> 自 09:49 重启后）。</li>
+  <li>本报告测试背书为 vitest 58/58 与 ProjectAuthorizationHttpIntegrationTest 7/7；P5 收尾已另行执行后端全量回归（core 12,619、API 82、Runner 61，0 失败/0 错误/0 跳过，`BUILD SUCCESS`；采集见 <a href="macos-full-tests.xml">macos-full-tests.xml</a>）与契约/工具回归（tools 119 项、check-openapi、Redocly、tsc 全绿），结果不随本报告正文逐项展开。</li>
+  <li>P5-03（脱敏与草稿隔离）、P5-04（轮询与草稿冲突）、P5-05（运维 UI 真实阶段）、P5-06/P5-07 仍未开始，保持 pending。</li>
+</ul>
+
+<h2>8. SHA-256 清单</h2>
+<h3>8.1 截图（docs/evidence/P5/shots/）</h3>
+<table>
+<tr><th>文件</th><th>SHA-256</th></tr>
+<tr><td>01-login.png</td><td class="hash">016b578c23253a8ab8e39df5abfdf8234e6de5ca5ef3452f73c746153c1ec52f</td></tr>
+<tr><td>02-portal-final.png</td><td class="hash">15976517a98ee2afa0c13109c2f62ceb0bf45d2f0960de1cedef3bf68b96584f</td></tr>
+<tr><td>02-portal.png</td><td class="hash">fc1fbee60608e7021c94dedbb013d80293ce181f0b6c9cf4623ed13a33d9daaa</td></tr>
+<tr><td>03-projects-final.png</td><td class="hash">b0ba18b779bbf429f29f835d5e50b9b14f83d80fa07428b020e4fef859fb1552</td></tr>
+<tr><td>03-projects.png</td><td class="hash">016ef72449106b3aebc210e6277983d17467e16e38371f2dc9e422f28e86a0dd</td></tr>
+<tr><td>04-favorites-final.png</td><td class="hash">7fee946c1aeaf92cd89ecba790394950461efa020f4e3e134b55464f3fcb194d</td></tr>
+<tr><td>04-favorites.png</td><td class="hash">32914ef86c9d3486e3df7ac83a6c345892422480815baa7cea5d4a244f80e85d</td></tr>
+<tr><td>05a-overview.png</td><td class="hash">ed642c38c4693611912197da309f3836359ec3e013b218ac464549c02bf830b4</td></tr>
+<tr><td>05b-config.png</td><td class="hash">c044e0031ec88b6e46f7cdc98b3b710cfc1192cbc696d496e37c2caf9bcf815a</td></tr>
+<tr><td>05c-scripts-final.png</td><td class="hash">9d9dcf3c08e301d55c0c8194a430ba5fd4e6648ac677d5618b9bf57667325d4c</td></tr>
+<tr><td>05c-scripts.png</td><td class="hash">59bbf43de46566ac78f11684fa5a00199ec74ab0c2324f9e42260f113c4116b4</td></tr>
+<tr><td>05d-deploy-fixed.png</td><td class="hash">16a278a24f05eb594106a7d20f0e79e0e3039e0e30903199cb489a31e22face7</td></tr>
+<tr><td>05d-deploy-submitted.png</td><td class="hash">23f6d44840dc28e7f782a7e56183d5ebeef23b4c790d1f6f320631c4295792d0</td></tr>
+<tr><td>05d-deploy.png</td><td class="hash">184ddb22db3a9a59775010c9608ac4ef71e5e66b63de0f9764c3bc7518ea4940</td></tr>
+<tr><td>05e-members.png</td><td class="hash">2e55dac16a67164b2d65afc5d33e52d692117041346d9beb3bf0d3fc712da08b</td></tr>
+<tr><td>06-scan-modal.png</td><td class="hash">f583fd962453a431cf94f77e0e1cde289b13bd7b689ce9bb709bf15e4ba4517d</td></tr>
+<tr><td>07-scan-toast.png</td><td class="hash">39d8cc3df963752f1b1b26ab8af251eb1c09a48efcef66587af21a9a6fd756d5</td></tr>
+<tr><td>08-logout.png</td><td class="hash">016b578c23253a8ab8e39df5abfdf8234e6de5ca5ef3452f73c746153c1ec52f</td></tr>
+<tr><td>09-viewer-projects-final.png</td><td class="hash">5af91ec274fcab34d1d060ad86bd0bc04a28a678cd4461a6d95765891b4c3770</td></tr>
+<tr><td>09-viewer-projects.png</td><td class="hash">e3f6741d720daacb0357c73abcc78e719a08efe51e5bad68ba818ef5da3e0d9d</td></tr>
+<tr><td>10-viewer-members-403.png</td><td class="hash">4734c80b50633c041c88ae37fa4775e8e3cf9a796e481c6420362f4eb549e52f</td></tr>
+<tr><td>11-viewer-scan-403.png</td><td class="hash">fec8e190d730443a6d664f82c7a64765cf79deb7576de7c25d315fa132bf598f</td></tr>
+</table>
+<h3>8.2 关键源码（走查基线的内容摘要）</h3>
+<table>
+<tr><th>文件</th><th>SHA-256</th></tr>
+<tr><td>src/api/endpoints.ts</td><td class="hash">8af206558654a643659550a12e6f30aa97bbf5368117cc078e61b9bdb4220c71</td></tr>
+<tr><td>src/api/types.ts</td><td class="hash">f1ad7ff9b7d291f65b07b4fcd4f53a8f076132a021e7e32af6db884317f8e001</td></tr>
+<tr><td>src/components/ProjectDetailModal.tsx</td><td class="hash">57c4ced4bbaf9365ad72104c27e498eae4b64ef2166d650f764839d5b945950d</td></tr>
+<tr><td>src/components/DeploymentManagerView.tsx</td><td class="hash">84b07790c11f26cc0f1da7ac6389b89d50a589b2648135b8e30fd5b15465db86</td></tr>
+<tr><td>src/components/PortalView.tsx</td><td class="hash">3f4cc6b888261e5321e59249a86a1a11179f6fda34f162201c5eaae1d9a95784</td></tr>
+<tr><td>backend/apphub-api/.../project/ProjectsController.java</td><td class="hash">08faa0ecd324acfeb2fbdc7ebbbaaca6c25949e295b8330e0a45929aaac41eaa</td></tr>
+<tr><td>backend/apphub-api/.../project/ProjectAuthorizationHttpIntegrationTest.java</td><td class="hash">27f98049b03da7879e7d9e5ed59e15d01a9671dc5e6b04bf2015c7209451e012</td></tr>
+<tr><td>src/api/endpoints.test.ts</td><td class="hash">fcf80ecaf5fe15ad367769ebb9766308ba34b39e71f4cb86b106748cd5b60be8</td></tr>
+</table>
+<h3>8.3 引用证据</h3>
+<table>
+<tr><th>文件</th><th>说明</th></tr>
+<tr><td><a href="ui-feature-parity.csv">ui-feature-parity.csv</a></td><td>功能对照 20 行（area/feature/UI/端点/期望/观察/截图/状态）</td></tr>
+<tr><td><a href="portal-etag-contract-tests.xml">portal-etag-contract-tests.xml</a></td><td>GET /portal ETag 契约修复的集成测试采集（7 项，0 失败）</td></tr>
+<tr><td><a href="ui-parity-vitest.xml">ui-parity-vitest.xml</a></td><td>P5-02 vitest 采集（4 suite / 58 项，0 失败；新增 config-versions/roots/members 端点契约用例）</td></tr>
+<tr><td><a href="frontend-api-contract-tests.xml">frontend-api-contract-tests.xml</a></td><td>P5-01 vitest 证据（52 项）；本阶段复跑为 58/58</td></tr>
+<tr><td><a href="macos-full-tests.xml">macos-full-tests.xml</a></td><td>P5 收尾后端全量回归采集（12,762 项 / 48 suite，0 失败；原始报告 SHA-256 清单见同名 .json）</td></tr>
+</table>
+
+<h2>9. 复现步骤</h2>
+<ol>
+  <li>隔离库与 API：确保 colima <code>apphub</code> 运行、<code>127.0.0.1:33306</code> 的 <code>apphub</code> schema 已迁移 V1–V5；以 <code>.local/api.env</code> + <code>.local/api-runtime.env</code> 启动 API（<code>127.0.0.1:8081</code>）。</li>
+  <li>夹具：<code>APPHUB_BOOTSTRAP_ADMIN_PASSWORD=… python3 .local/apphub-p502-seed.py</code>（幂等；经真实 API 写入 roots / members / tags / favorite / portal / 配置版本 / 脚本 / target）。</li>
+  <li>接口验证：<code>python3 .local/apphub-p502-verify-config.py</code>（400/404/201/200 与 vite 代理双跑）。</li>
+  <li>前端：<code>npm run dev</code>（Vite <code>localhost:5173</code>，同源代理 <code>/api/v1</code>）；按 <code>ui-feature-parity.csv</code> 逐行对照（admin 与 <code>e2e-viewer</code> 凭据在 <code>.local/*.env</code>）。</li>
+  <li>哈希校验：<code>shasum -a 256 docs/evidence/P5/shots/*.png</code> 对照第 8.1 节。</li>
+</ol>
+
+<p class="meta">本报告由自动化实现审查生成；所有未覆盖与不可用项均已如实登记，<b>未以样例填补失败</b>。人类审批与外部验收保持 null。</p>
+</main>
+</body>
+</html>

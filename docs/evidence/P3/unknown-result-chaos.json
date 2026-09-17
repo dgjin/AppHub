@@ -1,0 +1,28 @@
+{
+  "stage": "P3-05",
+  "status": "passed-automated",
+  "verifiedBy": [
+    "dev.apphub.core.execution.JobRecoveryServiceMySqlTest",
+    "dev.apphub.core.execution.JobLeaseServiceMySqlTest",
+    "dev.apphub.runner.execution.RunnerJobLoopMySqlTest"
+  ],
+  "junitEvidence": "docs/evidence/P3/unknown-result-tests.xml",
+  "implemented": true,
+  "verified": [
+    "an expired lease is frozen to UNKNOWN with error_code LEASE_EXPIRED, never to SUCCEEDED or FAILED",
+    "a frozen job is never re-queued automatically; it appears in awaitingAdjudication for a human decision",
+    "freezing is guarded by status and the database clock, so a holder that renewed in time is not overwritten",
+    "a job that is still held cannot be re-queued",
+    "re-queueing requires an explicit decision against the generation the operator reviewed, and is refused for any other generation",
+    "a re-queued job is claimable again with a strictly higher lease generation",
+    "a stale holder or another owner cannot write back an outcome (covered by the lease suite)",
+    "a database outage mid-execution never abandons the running child: the cancel check degrades to false, the child runs to its own end, and only the expired lease decides the UNKNOWN verdict afterwards",
+    "a split holder whose lease expired while its process was still running cannot overwrite the outcome frozen by recovery; its late write-back is refused",
+    "the job log records the live-handle identity (pid and start instant) at spawn, so a human can verify the process is gone after a freeze"
+  ],
+  "notImplemented": {
+    "spawnBeforePersistCrash": "the runner records the lease (a committed row) before it ever spawns a child, so 'spawned but never recorded' cannot occur; the runner crashing between claim and spawn is covered by lease expiry freezing",
+    "splitHolderLocalTargetLock": "local target locking belongs to the P4 release orchestration (DEPLOY/SERVICE/CLEANUP execution handoff); the P3 runner only executes one-shot COMMAND jobs with no target object, so it is deferred to P4-03",
+    "note": "the reconciliation primitives and the runner crash-recovery scenarios above are real and tested against MySQL 8.4; what remains is the P4 local target lock, tracked under P4-03"
+  }
+}

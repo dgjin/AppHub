@@ -1,0 +1,68 @@
+{
+  "recordedAt": "2026-09-13T17:15:37.491992+00:00",
+  "status": "passed",
+  "redaction": "Only allowlisted JDK and Maven result lines retained; no runtime logs or environment",
+  "builds": [
+    {
+      "platform": "macOS",
+      "command": "./backend/mvnw -B -ntp -f backend/pom.xml clean verify",
+      "exitCode": 0,
+      "sourceLogSha256": "3810bbb337ec218f51c3e69a508a73d1ee2888897dfd68429d83c63bed20922e",
+      "summary": [
+        "[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.019 s -- in dev.apphub.core.identity.IdentityAndAuditMySqlTest",
+        "[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in dev.apphub.core.identity.AppUserTest",
+        "[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in dev.apphub.core.audit.AuditEventTest",
+        "[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.165 s -- in dev.apphub.core.audit.AuditServiceTest",
+        "[INFO] Tests run: 12507, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.504 s -- in dev.apphub.core.authorization.ProjectPolicyTest",
+        "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in dev.apphub.core.error.DomainExceptionTest",
+        "[INFO] Tests run: 12546, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in dev.apphub.api.SecurityPolicyTest",
+        "[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.62 s -- in dev.apphub.api.SecurityHttpIntegrationTest",
+        "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.223 s -- in dev.apphub.api.BootstrapStartupIntegrationTest",
+        "[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.192 s -- in dev.apphub.runner.RunnerFoundationTest",
+        "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] Reactor Summary for apphub-parent 0.1.0-SNAPSHOT:",
+        "[INFO] apphub-parent ...................................... SUCCESS [  0.035 s]",
+        "[INFO] apphub-core ........................................ SUCCESS [ 11.253 s]",
+        "[INFO] apphub-api ......................................... SUCCESS [ 31.764 s]",
+        "[INFO] apphub-runner ...................................... SUCCESS [  7.616 s]",
+        "[INFO] BUILD SUCCESS",
+        "[INFO] Total time:  50.780 s",
+        "[INFO] Finished at: 2026-09-14T01:10:24+08:00"
+      ]
+    },
+    {
+      "platform": "Linux",
+      "command": "java -version && ./mvnw -B -ntp -o clean verify",
+      "exitCode": 0,
+      "sourceLogSha256": "ccecb5582931e3d1982ac090bf0d26707c4ce4d50686d3f17c11e68ecf855702",
+      "summary": [
+        "openjdk version \"21.0.12\" 2026-07-21 LTS",
+        "OpenJDK Runtime Environment Temurin-21.0.12+8 (build 21.0.12+8-LTS)",
+        "OpenJDK 64-Bit Server VM Temurin-21.0.12+8 (build 21.0.12+8-LTS, mixed mode, sharing)",
+        "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in dev.apphub.core.error.DomainExceptionTest",
+        "[INFO] Tests run: 12507, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.439 s -- in dev.apphub.core.authorization.ProjectPolicyTest",
+        "[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.107 s -- in dev.apphub.core.identity.AppUserTest",
+        "[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.174 s -- in dev.apphub.core.identity.IdentityAndAuditMySqlTest",
+        "[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.238 s -- in dev.apphub.core.audit.AuditServiceTest",
+        "[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in dev.apphub.core.audit.AuditEventTest",
+        "[INFO] Tests run: 12546, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.87 s -- in dev.apphub.api.SecurityHttpIntegrationTest",
+        "[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in dev.apphub.api.SecurityPolicyTest",
+        "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.536 s -- in dev.apphub.api.BootstrapStartupIntegrationTest",
+        "[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.409 s -- in dev.apphub.runner.RunnerFoundationTest",
+        "[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0",
+        "[INFO] Reactor Summary for apphub-parent 0.1.0-SNAPSHOT:",
+        "[INFO] apphub-parent ...................................... SUCCESS [  0.052 s]",
+        "[INFO] apphub-core ........................................ SUCCESS [ 11.598 s]",
+        "[INFO] apphub-api ......................................... SUCCESS [ 32.532 s]",
+        "[INFO] apphub-runner ...................................... SUCCESS [  7.947 s]",
+        "[INFO] BUILD SUCCESS",
+        "[INFO] Total time:  52.230 s",
+        "[INFO] Finished at: 2026-09-13T17:11:42Z"
+      ]
+    }
+  ]
+}

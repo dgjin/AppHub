@@ -1,0 +1,23 @@
+{
+  "acceptanceId": "P0-02",
+  "status": "implementation-reviewed",
+  "executor": "Qoder automated implementation review",
+  "reviewedAt": "2026-09-13T15:30:42Z",
+  "scope": "Design walkthrough of security and data boundaries, not executed security tests",
+  "humanApproval": null,
+  "externalAcceptance": null,
+  "method": "Read architecture sections 3/4/6, HTTP common/permissions/script/config/cleanup contracts and data-model identity/version/composite-FK rules; compare acceptance test obligations.",
+  "checks": [
+    {"topic": "Identity and Session", "expected": "Local accounts, encoded passwords, Session rotation/CSRF, bounded lifetime", "observed": "idle 30 minutes, absolute 8 hours from login; JDBC/Flyway; HttpOnly/SameSite=Lax/Secure in production; no shared default password", "followUp": ["P1-04", "P1-05"]},
+    {"topic": "Live revocation", "expected": "No stale role authority in Session", "observed": "Disable/global demotion invalidates sessions; each request/queue claim/destructive step checks current project membership/capabilities; running tasks use safe cancellation/reconciliation", "followUp": ["P1-06", "P2-03", "P3-03", "P4-07"]},
+    {"topic": "Roles and sensitive capabilities", "expected": "ADMIN plus VIEWER/OPERATOR/MAINTAINER and default deny", "observed": "SECRET_USE/MANAGE/REVEAL separated; DEPLOY_NONPROD/PROD checked by target; CLEANUP required; members cannot self-grant", "followUp": ["P1-06", "P2-03", "P3-02", "P3-08"]},
+    {"topic": "Controlled commands", "expected": "No generic arbitrary shell even for ADMIN", "observed": "ADMIN registers immutable definitions; MAINTAINER changes display metadata only; runs/commands accept scriptId/parameters and pin version; target build/start are version references, not raw commands", "followUp": ["P2-03", "P3-03", "P4-02"]},
+    {"topic": "Secret boundary", "expected": "Ordinary files cannot reveal/write secret paths", "observed": "files rejects .env/.env.* and secret aliases for all roles; config-versions uses structured keep/set/delete and CAS; separate secrets set/delete/reveal, no mask values or plaintext in DB/logs", "followUp": ["P3-01", "P3-02", "P5-03", "P5-04"]},
+    {"topic": "Version immutability and project scope", "expected": "No mutable latest reference or cross-project relation", "observed": "script_versions/secret_versions/config_versions/config_version_secret_refs immutable; composite FK includes project_id and target_id where required; mutable heads CAS; retention protects rollback references", "followUp": ["P2-02", "P3-02", "P4-06"]},
+    {"topic": "Cleanup confirmation", "expected": "Preview must not delete; confirmation cannot supply replacement targets", "observed": "Immutable planId/version bound to project/creator/expiry; one plan at most one job; recheck current permissions/object identity/retention; no automatic stop or synthetic bytes", "followUp": ["P3-08"]},
+    {"topic": "Audit and data truth", "expected": "No plaintext secret audit or database health fiction", "observed": "DB holds identity/metadata/relations; protected files hold immutable bodies; process/probes provide time-bounded observations; audit actor comes from authenticated current principal", "followUp": ["P1-08", "P3-07", "P4-04", "P6-08"]}
+  ],
+  "result": "Required security/data design conditions are documented consistently; enforcement, attacks, revocation races, SQL constraints and UI regressions remain untested by this review.",
+  "implementationTestsExecuted": false,
+  "checksumManifest": "docs/evidence/index.json"
+}

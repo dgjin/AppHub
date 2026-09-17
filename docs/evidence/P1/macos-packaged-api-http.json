@@ -1,0 +1,127 @@
+{
+  "recordedAt": "2026-09-13T17:11:55.300491+00:00",
+  "baseUrl": "http://127.0.0.1:8081",
+  "surface": "packaged-api-http",
+  "steps": [
+    {
+      "name": "anonymous health",
+      "method": "GET",
+      "path": "/actuator/health",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "anonymous identity denied",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401
+    },
+    {
+      "name": "login without CSRF denied",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expectedStatus": 403,
+      "actualStatus": 403
+    },
+    {
+      "name": "CSRF bootstrap",
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "local login",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "authenticated identity",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "administrator list",
+      "method": "GET",
+      "path": "/api/v1/admin/users",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "logout without CSRF denied",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "expectedStatus": 403,
+      "actualStatus": 403
+    },
+    {
+      "name": "relogin CSRF",
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "failed relogin",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expectedStatus": 401,
+      "actualStatus": 401
+    },
+    {
+      "name": "identity after failed relogin denied",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401
+    },
+    {
+      "name": "old authenticated cookie replay denied",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401
+    },
+    {
+      "name": "fresh login CSRF",
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "fresh login after failure",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "refreshed CSRF",
+      "method": "GET",
+      "path": "/api/v1/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200
+    },
+    {
+      "name": "logout",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204
+    },
+    {
+      "name": "identity after logout denied",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401
+    }
+  ],
+  "status": "passed"
+}

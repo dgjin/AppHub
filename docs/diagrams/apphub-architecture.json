@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "mode": "architecture",
+  "template_type": "architecture",
+  "style": 1,
+  "quality_profile": "showcase",
+  "width": 960,
+  "height": 930,
+  "title": "apphub 平台系统功能架构",
+  "subtitle": "Java 21 · Spring Boot · MySQL 8.4 · 登记 → 脚本 → 部署 → 回滚的能力分层",
+  "containers": [
+    { "id": "entry", "x": 40, "y": 100, "width": 880, "height": 110, "label": "入口层" },
+    { "id": "api-layer", "x": 40, "y": 250, "width": 880, "height": 110, "label": "API 层 · apphub-api" },
+    { "id": "core-layer", "x": 40, "y": 400, "width": 880, "height": 110, "label": "Core 层 · apphub-core" },
+    { "id": "runner-layer", "x": 40, "y": 550, "width": 880, "height": 110, "label": "Runner 层 · apphub-runner" },
+    { "id": "data-layer", "x": 40, "y": 700, "width": 880, "height": 110, "label": "数据与运行环境" }
+  ],
+  "nodes": [
+    { "id": "user", "kind": "user_avatar", "x": 60, "y": 129, "width": 150, "height": 52, "label": "平台用户", "sublabel": "管理员 · 维护者", "fill": "#eff6ff", "stroke": "#3b82f6" },
+    { "id": "web", "kind": "double_rect", "x": 290, "y": 129, "width": 150, "height": 52, "label": "Web 控制台", "sublabel": "React · Vite · TS", "fill": "#eff6ff", "stroke": "#3b82f6" },
+    { "id": "auth", "kind": "rect", "x": 290, "y": 279, "width": 150, "height": 52, "label": "认证与会话", "sublabel": "login · RBAC · CSRF", "fill": "#ffffff", "stroke": "#d1d5db", "flat": true },
+    { "id": "project", "kind": "rect", "x": 60, "y": 279, "width": 150, "height": 52, "label": "项目·脚本·配置", "sublabel": "roots · scripts", "fill": "#ffffff", "stroke": "#d1d5db", "flat": true },
+    { "id": "deploy", "kind": "rect", "x": 520, "y": 279, "width": 150, "height": 52, "label": "目标·部署·回滚", "sublabel": "targets · releases", "fill": "#ffffff", "stroke": "#d1d5db", "flat": true },
+    { "id": "ops", "kind": "rect", "x": 750, "y": 279, "width": 150, "height": 52, "label": "任务·日志·运维", "sublabel": "jobs · SSE · cleanup", "fill": "#ffffff", "stroke": "#d1d5db", "flat": true },
+    { "id": "policy", "kind": "rect", "x": 60, "y": 429, "width": 150, "height": 52, "label": "领域策略", "sublabel": "路径 · 脚本 · 授权", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "exec", "kind": "rect", "x": 290, "y": 429, "width": 150, "height": 52, "label": "执行原语", "sublabel": "租约 · 恢复 · 日志", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "migrate", "kind": "rect", "x": 520, "y": 429, "width": 150, "height": 52, "label": "数据库迁移", "sublabel": "Flyway V1–V5", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "store", "kind": "rect", "x": 750, "y": 429, "width": 150, "height": 52, "label": "存储原语", "sublabel": "制品 · 快照 · 秘密", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "loop", "kind": "rect", "x": 60, "y": 579, "width": 150, "height": 52, "label": "任务循环", "sublabel": "COMMAND/DEPLOY", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "beat", "kind": "rect", "x": 290, "y": 579, "width": 150, "height": 52, "label": "心跳与租约", "sublabel": "心跳 · 租约 TTL", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "switchover", "kind": "rect", "x": 520, "y": 579, "width": 150, "height": 52, "label": "短停切换", "sublabel": "启停 · 健康探测", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "release", "kind": "rect", "x": 750, "y": 579, "width": 150, "height": 52, "label": "构建发布", "sublabel": "Build → releases", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "boundary", "kind": "rect", "x": 60, "y": 729, "width": 150, "height": 52, "label": "禁触边界", "sublabel": "旧 :3000 · 共享 :3306", "fill": "#fef2f2", "stroke": "#dc2626", "flat": true },
+    { "id": "monitor", "kind": "rect", "x": 290, "y": 729, "width": 150, "height": 52, "label": "监控", "sublabel": "Prometheus 抓取", "fill": "#f8fafc", "stroke": "#94a3b8", "flat": true },
+    { "id": "targetapp", "kind": "rect", "x": 520, "y": 729, "width": 150, "height": 52, "label": "目标应用进程", "sublabel": "被托管服务实例", "fill": "#fff7ed", "stroke": "#f97316", "flat": true },
+    { "id": "db", "kind": "cylinder", "x": 750, "y": 729, "width": 150, "height": 52, "label": "平台数据库", "sublabel": "MySQL 8.4", "fill": "#ecfdf5", "stroke": "#10b981" }
+  ],
+  "arrows": [
+    { "id": "access", "source": "user", "target": "web", "source_port": "right", "target_port": "left", "flow": "read", "label": "HTTPS" },
+    { "id": "api-call", "source": "web", "target": "auth", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "REST / JSON" },
+    { "id": "enqueue", "source": "deploy", "target": "exec", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "入队任务", "corridor_y": [381] },
+    { "id": "persist", "source": "store", "target": "db", "source_port": "left", "target_port": "left", "flow": "write", "label": "JDBC", "corridor_x": [710] },
+    { "id": "run-target", "source": "switchover", "target": "targetapp", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "启停 / 探测" },
+    { "id": "heartbeat", "source": "loop", "target": "beat", "source_port": "right", "target_port": "left", "flow": "control", "label": "心跳" },
+    { "id": "publish", "source": "release", "target": "db", "source_port": "bottom", "target_port": "top", "flow": "write", "label": "发布 / 实例" }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 850,
+  "legend_locked": true,
+  "legend": [
+    { "flow": "control", "label": "请求 / 控制流" },
+    { "flow": "read", "label": "用户访问" },
+    { "flow": "write", "label": "数据持久化" }
+  ],
+  "footer": "Style 1 · Flat Icon · 依据 docs/architecture.md 与冻结契约整理",
+  "footer_x": 48,
+  "footer_y": 900
+}

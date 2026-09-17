@@ -1,0 +1,254 @@
+{
+  "apiFace": {
+    "backendRefusals": [
+      {
+        "path": "backend/apphub-api/src/main/java/dev/apphub/api/project/TargetSettingsPolicy.java",
+        "refusal": true
+      },
+      {
+        "path": "backend/apphub-api/src/main/java/dev/apphub/api/project/DeploymentService.java",
+        "refusal": true
+      },
+      {
+        "path": "backend/apphub-api/src/main/java/dev/apphub/api/project/RollbackService.java",
+        "refusal": true
+      },
+      {
+        "path": "backend/apphub-api/src/main/java/dev/apphub/api/execution/HealthCheckService.java",
+        "refusal": true
+      }
+    ],
+    "driverDescription": "CONTAINER reserved; this release rejects container deployment requests with 400 UNSUPPORTED_DRIVER",
+    "driverEnum": [
+      "LOCAL_PROCESS",
+      "CONTAINER"
+    ],
+    "forbiddenPaths": [],
+    "paths": 56
+  },
+  "capabilities": [
+    {
+      "apiNoEndpoint": true,
+      "capability": "\u81ea\u52a8 git \u63a8\u9001\u90e8\u7f72",
+      "cutoverListed": true,
+      "documentExcluded": true,
+      "frontendNoEntry": true
+    },
+    {
+      "apiNoEndpoint": true,
+      "capability": "\u591a\u79df\u6237",
+      "cutoverListed": true,
+      "documentExcluded": true,
+      "frontendNoEntry": true
+    },
+    {
+      "apiNoEndpoint": true,
+      "capability": "\u591a\u4e3b\u673a",
+      "cutoverListed": true,
+      "documentExcluded": true,
+      "frontendNoEntry": true
+    },
+    {
+      "apiNoEndpoint": true,
+      "capability": "PTY",
+      "cutoverListed": true,
+      "documentExcluded": true,
+      "frontendNoEntry": true
+    },
+    {
+      "apiNoEndpoint": true,
+      "capability": "\u84dd\u7eff\u96f6\u505c\u673a",
+      "cutoverListed": true,
+      "documentExcluded": true,
+      "frontendNoEntry": true
+    },
+    {
+      "apiNoEndpoint": true,
+      "capability": "\u5bb9\u5668\u5236\u54c1\u53d1\u5e03",
+      "cutoverListed": true,
+      "documentExcluded": true,
+      "frontendNoEntry": true
+    }
+  ],
+  "checker": {
+    "path": "tools/check-scope-consistency.py",
+    "sha256": "2de5751675cd35664431440ddcb000038f93eb265f37125813fbbcb624a4f6c3"
+  },
+  "composeBoundary": {
+    "docs/contracts/http-api.md": {
+      "compose \u4ec5 ADMIN \u767b\u8bb0": true
+    },
+    "docs/known-limitations.md": {
+      "Docker socket \u4e0d\u80fd\u9ed8\u8ba4\u6388\u4e88 Runner": true,
+      "compose \u4ec5\u4f5c\u4e3a\u53d7\u63a7\u811a\u672c\u4fdd\u7559": true,
+      "\u4e0d\u662f\u5bb9\u5668\u5236\u54c1\u53d1\u5e03\u6216\u955c\u50cf\u56de\u6eda\u80fd\u529b": true
+    },
+    "docs/manual/user-guide.md": {
+      "compose \u4ec5\u4f5c\u4e3a\u53d7\u63a7\u811a\u672c": true
+    }
+  },
+  "constraints": {
+    "apiRefusalContract": true,
+    "backendRefusalImplemented": true,
+    "composeBoundaryKept": true,
+    "cutoverSentenceComplete": true,
+    "evidenceChainPassed": true,
+    "excludedCapabilitiesDeclared": true,
+    "frontendDisclosuresPresent": true,
+    "frontendSourcesClean": true,
+    "httpApiStatementPresent": true,
+    "noOverclaimPhrases": true,
+    "traceabilityComplete": true,
+    "userGuideDisclosed": true
+  },
+  "documentFace": {
+    "cutover": {
+      "outOfScopeSentence": [
+        "\u81ea\u52a8 git \u63a8\u9001\u90e8\u7f72",
+        "\u591a\u79df\u6237",
+        "\u591a\u4e3b\u673a",
+        "PTY",
+        "\u84dd\u7eff\u96f6\u505c\u673a",
+        "\u5bb9\u5668\u5236\u54c1\u53d1\u5e03"
+      ],
+      "terminalRow": "| \u7ec8\u7aef | PTY | \u65e0\u7aef\u70b9 | \u8bf4\u660e\u4e0d\u53ef\u7528 | \u754c\u9762\u58f0\u660e\u6838\u5bf9 | |"
+    },
+    "httpApi": {
+      "CONTAINER \u8bf7\u6c42\u660e\u786e\u62d2\u7edd": true,
+      "\u4e00\u671f\u4ec5 LOCAL_PROCESS": true,
+      "\u4e0d\u662f\u5bb9\u5668\u5236\u54c1\u53d1\u5e03": true
+    },
+    "statementTable": [
+      {
+        "boundary": "\u4e0d\u76d1\u542c\u4ee3\u7801\u4ed3\u5e93\u3001\u4e0d\u63a5 webhook\u3001\u4e0d\u81ea\u52a8\u89e6\u53d1\u53d1\u5e03",
+        "capability": "\u81ea\u52a8 git \u63a8\u9001\u90e8\u7f72",
+        "currentCarrier": "\u53d1\u5e03\u7531\u4eba\u5de5\u63d0\u4ea4 DEPLOY \u4efb\u52a1\u89e6\u53d1\uff0cRunner \u6267\u884c\u5df2\u767b\u8bb0\u811a\u672c",
+        "status": "\u4e0d\u505a"
+      },
+      {
+        "boundary": "\u65e0\u79df\u6237\u5b9e\u4f53\u4e0e\u79df\u6237\u7ea7\u914d\u989d\uff1b\u8d26\u6237\u4e0d\u8de8\u7ec4\u7ec7\u590d\u7528",
+        "capability": "\u591a\u79df\u6237",
+        "currentCarrier": "\u5355\u7ec4\u7ec7\u90e8\u7f72\uff1b\u9694\u79bb\u7ef4\u5ea6\u4ec5\u4e3a\u9879\u76ee\u4e0e\u6210\u5458/\u80fd\u529b",
+        "status": "\u4e0d\u505a"
+      },
+      {
+        "boundary": "\u65e0\u8c03\u5ea6\u3001\u6f02\u79fb\u6536\u655b\u4e0e\u6eda\u52a8\u5347\u7ea7\uff1b\u591a Runner \u573a\u666f\u672a\u9a8c\u8bc1",
+        "capability": "\u591a\u4e3b\u673a",
+        "currentCarrier": "\u5355\u4e3b\u673a LOCAL_PROCESS \u53d1\u5e03\u3001\u5355 Runner \u5fc3\u8df3\u6ce8\u518c",
+        "status": "\u4e0d\u505a"
+      },
+      {
+        "boundary": "\u65e0\u4ea4\u4e92\u5f0f\u7ec8\u7aef\u4e0e\u81ea\u7531 shell\uff1b\u754c\u9762\u5982\u5b9e\u8bf4\u660e\u800c\u975e\u4f2a\u9020",
+        "capability": "PTY",
+        "currentCarrier": "\u53d7\u63a7\u811a\u672c\u6267\u884c + \u4efb\u52a1\u65e5\u5fd7\u6d41\uff08`GET /jobs/{id}/logs`\uff09",
+        "status": "\u4e0d\u505a"
+      },
+      {
+        "boundary": "\u63a5\u53d7\u5207\u6362\u671f\u77ed\u6682\u505c\u673a\uff08\u89c1\u300cLOCAL_PROCESS/\u77ed\u505c\u673a\u300d\uff09",
+        "capability": "\u84dd\u7eff\u96f6\u505c\u673a",
+        "currentCarrier": "\u5148\u6784\u5efa\u540e\u77ed\u505c\u5207\u6362 + \u5065\u5eb7\u95e8 + \u5931\u8d25\u6062\u590d\u539f\u5236\u54c1",
+        "status": "\u4e0d\u505a"
+      },
+      {
+        "boundary": "\u53d7\u63a7\u811a\u672c\u987b\u8bc4\u4f30 daemon \u6743\u9650\uff0c\u4e0d\u6784\u6210\u5bb9\u5668\u5236\u54c1\u53d1\u5e03/\u955c\u50cf\u56de\u6eda\u80fd\u529b",
+        "capability": "\u5bb9\u5668\u5236\u54c1\u53d1\u5e03",
+        "currentCarrier": "CONTAINER \u4ec5\u4e3a\u6269\u5c55\u679a\u4e3e\uff0c\u8c03\u7528\u660e\u786e\u62d2\u7edd\uff08400\uff09\uff1bcompose \u4ec5\u4f5c\u4e3a\u53d7\u63a7\u811a\u672c\u4fdd\u7559",
+        "status": "\u4e0d\u505a"
+      }
+    ],
+    "userGuide": {
+      "compose \u4ec5\u4f5c\u4e3a\u53d7\u63a7\u811a\u672c": true,
+      "\u4e0d\u63d0\u4f9b PTY/\u81ea\u7531 shell": true,
+      "\u65e0\u4ea4\u4e92\u5f0f\u7ec8\u7aef": true,
+      "\u9a71\u52a8\u4f1a\u88ab\u660e\u786e\u62d2\u7edd\uff08400\uff09": true
+    }
+  },
+  "evidenceChain": {
+    "p4ContainerRefusal": {
+      "passed": true,
+      "status": "passed",
+      "suitePresent": true,
+      "totals": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 17
+      }
+    },
+    "p5ScopeUiReview": {
+      "passed": true,
+      "status": "passed-automated"
+    },
+    "p706Limitations": {
+      "constraintsAllTrue": true,
+      "outOfScopeCount": 6,
+      "passed": true,
+      "status": "passed"
+    }
+  },
+  "externalAcceptance": null,
+  "frontendFace": {
+    "disclosures": [
+      {
+        "fragment": "\u975e\u4ea4\u4e92\u5f0f PTY",
+        "path": "src/components/TerminalDrawer.tsx",
+        "present": true
+      },
+      {
+        "fragment": "\u4ea4\u4e92\u5f0f\u7ec8\u7aef\u5728\u672c\u9636\u6bb5\u4e0d\u53ef\u7528",
+        "path": "src/components/ProjectDetailModal.tsx",
+        "present": true
+      },
+      {
+        "fragment": "\u540e\u7aef\u5951\u7ea6\u6ca1\u6709\u4ea4\u4e92\u5f0f\u7ec8\u7aef\u7aef\u70b9",
+        "path": "src/components/ProjectDetailModal.tsx",
+        "present": true
+      },
+      {
+        "fragment": "\u754c\u9762\u4e0d\u80fd\u4f20\u9012\u547d\u4ee4\u3001\u7aef\u53e3\u6216\u9a71\u52a8",
+        "path": "src/components/ProjectDetailModal.tsx",
+        "present": true
+      },
+      {
+        "fragment": "\u4e0d\u4f1a\u81ea\u52a8\u6267\u884c\u4efb\u4f55\u547d\u4ee4\u3001git \u63a8\u9001\u6216\u90e8\u7f72",
+        "path": "src/components/AiAssistantModal.tsx",
+        "present": true
+      }
+    ],
+    "sources": {
+      "filesScanned": 32,
+      "hits": []
+    }
+  },
+  "humanApproval": null,
+  "id": "P7-07",
+  "inputs": {
+    "backend/apphub-api/src/main/java/dev/apphub/api/execution/HealthCheckService.java": "f91909e19204a29c02b92cfff7b06c1e6b15e525fcdd7223d4bcee5e12d6eafa",
+    "backend/apphub-api/src/main/java/dev/apphub/api/project/DeploymentService.java": "2a74af0155dbc88fb3a1c8f8a84fa068e644c62203c652caa93b8c08b5900676",
+    "backend/apphub-api/src/main/java/dev/apphub/api/project/RollbackService.java": "607ed5dba097ce5e70fb946beb164de9a800b539731069a2f1c24726f33ea77d",
+    "backend/apphub-api/src/main/java/dev/apphub/api/project/TargetSettingsPolicy.java": "c2c72d100898ba69da9e37997b2384353801588908e9d9eba65c0a15a06ac07f",
+    "docs/acceptance.md": "35aedbc07416bbab8bf18ec228ced1d82be4b6cbb0b541182cfaacb902d425be",
+    "docs/contracts/http-api.md": "952c5d4b886caf4fbd9ab0c3c55d95ad327e7d7e595e5cb7d607a3be729f11ba",
+    "docs/contracts/openapi.yaml": "63548b75d2238a84c0c90fb829fa62df88f9fdb295941e38e69d7fed35d73d88",
+    "docs/cutover.md": "d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a",
+    "docs/evidence/P4/environment-driver-tests.json": "c94b45b2d5b699c63c77edca120d339908426cb9a4bee930e59488c6f2700c46",
+    "docs/evidence/P5/scope-ui-review.json": "f42e11077fae7b4b389d085b385bad549b3bc7be0bc87cae168a57684c6fac99",
+    "docs/evidence/P7/limitations-acknowledgement.json": "934c35f059aae92ad622988168490d541cdee1ea57c72b4735bb723a4c807b1d",
+    "docs/known-limitations.md": "9ad0a85cf47d1d464bd546cd7267bd8983b56995c5e14f421bad43b9f823db56",
+    "docs/manual/user-guide.md": "5c633abc3e5be9db8fa0c8213f78bd8cc55b32826efc75728b9defde7803181f",
+    "src/components/AiAssistantModal.tsx": "f945b6bd974472a814eb2f7909cecb6c15fbf62c576370c7fe7df049535bae72",
+    "src/components/ProjectDetailModal.tsx": "4fb8ab21cc8c55235348a79e974fab3693470cbae52acc52772d91752ecb868a",
+    "src/components/TerminalDrawer.tsx": "b5d0235919f819b6845e406ffec65394a867aa13d2d2153b6272878d3bc4d87f"
+  },
+  "overclaim": [],
+  "problems": [],
+  "recordedAtUtc": "2026-09-17T08:54:09Z",
+  "root": "/Users/dgjin/dgjinapp/apphub",
+  "status": "passed",
+  "traceability": {
+    "checkpointInAcceptance": true,
+    "checkpointInCutover": true,
+    "plannedEvidenceInAcceptance": true,
+    "plannedEvidenceInStatement": true
+  }
+}

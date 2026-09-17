@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="58" failures="0" errors="0" skipped="0">
+  <testsuite name="src/api/client.test.ts" timestamp="2026-09-15T02:02:09.786Z" tests="17" failures="0" errors="0" skipped="0" time="0.024570208">
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; fixes the browser to the same-origin /api/v1 prefix" time="0.007253083" />
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; GET goes to /api/v1 with credentials same-origin and no CSRF fetch" time="0.002638625" />
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; a write first reads /auth/csrf and attaches the returned header" time="0.001186042" />
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; caches the CSRF token across consecutive writes" time="0.001403125" />
+    <testcase classname="src/api/client.test.ts" name="base path and session cookie &gt; propagates If-Match and Idempotency-Key as explicit preconditions" time="0.00059375" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; maps a ProblemDetail body to ApiError with code, status and traceId" time="0.001716" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; retries a write exactly once when the CSRF token was rotated (403 INVALID_CSRF)" time="0.001175208" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; maps a transport failure to a network ApiError without touching the session" time="0.002685042" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; rejects an unparseable success body as a parse error" time="0.000945875" />
+    <testcase classname="src/api/client.test.ts" name="error mapping &gt; treats 204 / empty body as an empty success" time="0.000679084" />
+    <testcase classname="src/api/client.test.ts" name="401 session-expiry hook &gt; fires for a 401 outside /auth/**" time="0.00060525" />
+    <testcase classname="src/api/client.test.ts" name="401 session-expiry hook &gt; does not fire for a 401 on /auth/** (anonymous probing is normal)" time="0.000583583" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; skips undefined / null / empty query values but keeps zero" time="0.000405875" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; serializes provided query values in insertion order" time="0.000454334" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; formats If-Match values exactly like the server EntityTags.format" time="0.000445792" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; generates distinct non-empty idempotency keys" time="0.000603" />
+    <testcase classname="src/api/client.test.ts" name="query serialization and helpers &gt; describeError never invents success and names the real failure" time="0.000551125" />
+  </testsuite>
+  <testsuite name="src/api/endpoints.test.ts" timestamp="2026-09-15T02:02:09.787Z" tests="22" failures="0" errors="0" skipped="0" time="0.008386">
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; submit sends exactly {targetId, version, configVersionId} with If-Match and an idempotency key" time="0.002314792" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; rollback sends {releaseId} with the target If-Match and an idempotency key" time="0.000335958" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; healthCheck is a bodyless POST with an idempotency key" time="0.000449" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; createPlan posts the whitelist targets without a version" time="0.000282667" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; confirm posts the frozen planId + version with an idempotency key" time="0.000246292" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; read passes relativePath as a query parameter" time="0.000196416" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; write sends {relativePath, content} with the file If-Match" time="0.00020675" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runService posts to /runs with an idempotency key" time="0.000969625" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runCommand posts to /commands with an idempotency key" time="0.000551667" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs omits the cursor parameter on the first read" time="0.000240917" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs passes the cursor for continuation reads" time="0.000133083" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; auth.me is a GET on /auth/me" time="0.000096417" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setFavorite sends {favorite: true}" time="0.000104541" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setTags sends {tags} with the project If-Match" time="0.000127292" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; savePortal sends the portal input with the portal If-Match" time="0.00010125" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; archive is a POST with If-Match and no body" time="0.0001315" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; members is a GET on /projects/{id}/members" time="0.000078125" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; setMember sends exactly {userId, projectRole, capabilities} with the project If-Match" time="0.000101667" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; list carries the required relativePath query parameter" time="0.00008325" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; list is a paged GET on /roots" time="0.000078292" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; create sends exactly {name, path}" time="0.000088875" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; scan is a bodyless POST with an idempotency key" time="0.0006045" />
+  </testsuite>
+  <testsuite name="src/api/legacy-api-guard.test.ts" timestamp="2026-09-15T02:02:09.788Z" tests="8" failures="0" errors="0" skipped="0" time="0.007413084">
+    <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; no source file references the legacy Express dev server (port 3000)" time="0.002235291" />
+    <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; no quoted string requests a pre-migration /api path (only /api/v1 exists)" time="0.001800834" />
+    <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; fetch is called from exactly one module: src/api/client.ts" time="0.00081975" />
+    <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; client.ts builds relative /api/v1 paths only (no absolute URL escapes)" time="0.000195417" />
+    <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; the deleted legacy PathScannerModal stays deleted" time="0.000262833" />
+    <testcase classname="src/api/legacy-api-guard.test.ts" name="the browser only speaks /api/v1 &gt; no browser module imports the legacy express server" time="0.001332292" />
+    <testcase classname="src/api/legacy-api-guard.test.ts" name="the same-origin proxy is declared in vite.config.ts &gt; proxies '/api/v1' to the local Spring backend" time="0.00008675" />
+    <testcase classname="src/api/legacy-api-guard.test.ts" name="the same-origin proxy is declared in vite.config.ts &gt; keeps changeOrigin false and never proxies the legacy port" time="0.00008725" />
+  </testsuite>
+  <testsuite name="src/api/session.test.ts" timestamp="2026-09-15T02:02:09.789Z" tests="11" failures="0" errors="0" skipped="0" time="0.08274">
+    <testcase classname="src/api/session.test.ts" name="loadSession &gt; settles into anonymous on a 401 from /auth/me" time="0.011621875" />
+    <testcase classname="src/api/session.test.ts" name="loadSession &gt; settles into authenticated with the user payload on 200" time="0.001353417" />
+    <testcase classname="src/api/session.test.ts" name="loadSession &gt; settles into unavailable with the real transport reason when the backend is down" time="0.00119075" />
+    <testcase classname="src/api/session.test.ts" name="login / logout &gt; posts URL-encoded credentials and stores the session user" time="0.001545583" />
+    <testcase classname="src/api/session.test.ts" name="login / logout &gt; surfaces INVALID_CREDENTIALS and leaves the store untouched" time="0.002548708" />
+    <testcase classname="src/api/session.test.ts" name="login / logout &gt; logout ends in the anonymous state" time="0.00229175" />
+    <testcase classname="src/api/session.test.ts" name="login / logout &gt; logout still ends anonymous when the session was already gone (401)" time="0.002306625" />
+    <testcase classname="src/api/session.test.ts" name="expiry and the 401 hook &gt; markSessionExpired flips a loading session to expired with an honest message" time="0.001167625" />
+    <testcase classname="src/api/session.test.ts" name="expiry and the 401 hook &gt; markSessionExpired leaves an anonymous visitor anonymous" time="0.002014209" />
+    <testcase classname="src/api/session.test.ts" name="expiry and the 401 hook &gt; initSession wires the client hook: a later 401 flips authenticated -&gt; expired" time="0.054200458" />
+    <testcase classname="src/api/session.test.ts" name="expiry and the 401 hook &gt; notifies subscribers on every state transition" time="0.001837292" />
+  </testsuite>
+</testsuites>

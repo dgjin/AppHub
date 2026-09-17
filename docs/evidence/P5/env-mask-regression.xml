@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="52" failures="0" errors="0" skipped="0">
+  <testsuite name="src/api/configDraft.test.ts" timestamp="2026-09-15T02:48:36.478Z" tests="22" failures="0" errors="0" skipped="0" time="0.007428917">
+    <testcase classname="src/api/configDraft.test.ts" name="mask policy &gt; recognises all-stars and the server placeholder words" time="0.000729334" />
+    <testcase classname="src/api/configDraft.test.ts" name="mask policy &gt; does not classify real values as masks" time="0.000188667" />
+    <testcase classname="src/api/configDraft.test.ts" name="mask policy &gt; the display mask constant is bullets, not stars" time="0.000109041" />
+    <testcase classname="src/api/configDraft.test.ts" name="buildDraft &gt; lists fields and secrets sorted, with keep defaults and no dirt" time="0.00413175" />
+    <testcase classname="src/api/configDraft.test.ts" name="buildDraft &gt; a pristine draft has nothing to submit and says so" time="0.000162292" />
+    <testcase classname="src/api/configDraft.test.ts" name="buildDraft &gt; a null version is a valid first-creation draft with baseVersion 0" time="0.000062167" />
+    <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; sends only the changed field and keeps its numeric type" time="0.000156875" />
+    <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; keeps booleans boolean when the text still parses" time="0.000069542" />
+    <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; refuses a star mask as an ordinary value before any request exists" time="0.000206333" />
+    <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; refuses a placeholder word as an ordinary value" time="0.000086334" />
+    <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; deletes an existing field only via an explicit delete" time="0.000044625" />
+    <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; adds a new field and refuses a nameless or duplicating one" time="0.000126334" />
+    <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; refuses a name that is both an ordinary field and a secret reference" time="0.00004125" />
+    <testcase classname="src/api/configDraft.test.ts" name="ordinary fields &gt; refuses an invalid field name" time="0.000027583" />
+    <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; keep is omitted from the request entirely" time="0.000028709" />
+    <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; replace carries the exact target version id and never a value" time="0.000057125" />
+    <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; replace without a target is refused" time="0.000031416" />
+    <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; replace pointing back at the pinned version is a no-op, not a 409 request" time="0.000045458" />
+    <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; delete is an explicit delete operation" time="0.000030667" />
+    <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; a new reference (created by pointing at the current head) submits op:set" time="0.000034833" />
+    <testcase classname="src/api/configDraft.test.ts" name="secret references &gt; the whole request can never contain the display mask" time="0.0000735" />
+    <testcase classname="src/api/configDraft.test.ts" name="display helpers &gt; displayValue stringifies scalars without changing them" time="0.000035125" />
+  </testsuite>
+  <testsuite name="src/api/endpoints.test.ts" timestamp="2026-09-15T02:48:36.479Z" tests="25" failures="0" errors="0" skipped="0" time="0.009518167">
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; submit sends exactly {targetId, version, configVersionId} with If-Match and an idempotency key" time="0.00228325" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; rollback sends {releaseId} with the target If-Match and an idempotency key" time="0.000341708" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; healthCheck is a bodyless POST with an idempotency key" time="0.000223917" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; createPlan posts the whitelist targets without a version" time="0.0005015" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; confirm posts the frozen planId + version with an idempotency key" time="0.000402458" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; read passes relativePath as a query parameter" time="0.000298708" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; write sends {relativePath, content} with the file If-Match" time="0.00033575" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runService posts to /runs with an idempotency key" time="0.001084417" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runCommand posts to /commands with an idempotency key" time="0.000518667" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs omits the cursor parameter on the first read" time="0.000231208" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs passes the cursor for continuation reads" time="0.000133167" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; auth.me is a GET on /auth/me" time="0.000098667" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setFavorite sends {favorite: true}" time="0.000107333" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setTags sends {tags} with the project If-Match" time="0.000125166" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; savePortal sends the portal input with the portal If-Match" time="0.000104667" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; archive is a POST with If-Match and no body" time="0.000137792" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; members is a GET on /projects/{id}/members" time="0.000083792" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; setMember sends exactly {userId, projectRole, capabilities} with the project If-Match" time="0.000106791" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; list carries the required relativePath query parameter" time="0.000088125" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; get reads one exact immutable version by id" time="0.000073" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; create posts exactly the CAS body and never a mask" time="0.000847458" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; secrets list is a paged GET that only returns metadata" time="0.000239958" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; list is a paged GET on /roots" time="0.000107292" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; create sends exactly {name, path}" time="0.000116834" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; scan is a bodyless POST with an idempotency key" time="0.000107875" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.config.ConfigVersionHttpIntegrationTest" time="13.374" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="omittedKeysAreKeptAndSecretReferencesRequireTheirOwnCapability" classname="dev.apphub.api.config.ConfigVersionHttpIntegrationTest" time="2.326" />
+    <testcase name="invalidChangesAreRefusedWithoutPartialSaves" classname="dev.apphub.api.config.ConfigVersionHttpIntegrationTest" time="0.664" />
+    <testcase name="historyIsImmutableAndReadableWithoutRevealingSecrets" classname="dev.apphub.api.config.ConfigVersionHttpIntegrationTest" time="0.412" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.secret.SecretHttpIntegrationTest" time="10.081" tests="2" errors="0" skipped="0" failures="0">
+    <testcase name="onlySecretManageMayChangeValuesAndMasksAreNeverStored" classname="dev.apphub.api.secret.SecretHttpIntegrationTest" time="2.02" />
+    <testcase name="onlySecretRevealReturnsPlaintextAndTheAuditNeverCarriesIt" classname="dev.apphub.api.secret.SecretHttpIntegrationTest" time="1.283" />
+  </testsuite>
+</testsuites>

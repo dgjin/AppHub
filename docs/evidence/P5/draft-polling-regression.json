@@ -1,0 +1,22 @@
+{
+  "recordedAt": "2026-09-15T03:35:00.267047+00:00",
+  "environment": "macOS 27.0 (aarch64) / Node v22.23.1 / vitest 3.2.7 / jsdom 26.1.0 (react-dom 19 render tests)",
+  "selectedSuites": [
+    "src/api/draftGuard.test.ts",
+    "src/components/draft-protection.test.tsx",
+    "src/components/draft-protection-wiring.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "TEST-p504.xml",
+      "sha256": "d2c5473438d6eb1a971e5e4e456728c99783fa93990c21d185958307b872a204"
+    }
+  ],
+  "totals": {
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

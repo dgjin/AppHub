@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="21" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest" time="19.19" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="aWithdrawnAuthorizationRefusesTheSubmissionAndItsReplayUntilItIsRestored" classname="dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest" time="3.812" />
+    <testcase name="theStoredTargetEnvironmentSelectsWhichCapabilityTheSubmissionNeeds" classname="dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest" time="0.556" />
+    <testcase name="theRollbackSubmissionAppliesTheSameTargetLevelCapabilities" classname="dev.apphub.api.project.DeployAuthorizationRevocationHttpIntegrationTest" time="0.723" />
+  </testsuite>
+  <testsuite name="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="12.761" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="freeFormCommandsUnsupportedDriversAndUnapprovedReferencesAreRefused" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="4.881" />
+    <testcase name="theRegistryTagGuardsConcurrentEditsAndProtectedTargetsCannotBeRemoved" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="0.736" />
+    <testcase name="theLastTargetCanBeRemovedWithoutStoppingAnythingImplicitly" classname="dev.apphub.api.project.TargetRegistryHttpIntegrationTest" time="0.361" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.execution.HealthProbeTest" time="0.574" tests="9" errors="0" skipped="0" failures="0">
+    <testcase name="downWhenThePathAnswersOutside2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.11" />
+    <testcase name="downWhenTheAnswerTakesLongerThanTheRegisteredTimeout" classname="dev.apphub.core.execution.HealthProbeTest" time="0.305" />
+    <testcase name="downWhenNothingListensOnTheRegisteredPort" classname="dev.apphub.core.execution.HealthProbeTest" time="0.005" />
+    <testcase name="aRedirectIsNeverFollowedAndCountsAsNot2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.004" />
+    <testcase name="hostileRedirectLocationsAreNeverFollowedByTheProbe" classname="dev.apphub.core.execution.HealthProbeTest" time="0.011" />
+    <testcase name="upWhenTheRegisteredPathAnswersWith2xx" classname="dev.apphub.core.execution.HealthProbeTest" time="0.007" />
+    <testcase name="registrationAcceptsExactlyThePathsTheProbeCouldAttempt" classname="dev.apphub.core.execution.HealthProbeTest" time="0.007" />
+    <testcase name="unsafeOrUnusableProbeTargetsAreRefusedAsInvalid" classname="dev.apphub.core.execution.HealthProbeTest" time="0.001" />
+    <testcase name="everyRequestGoesToTheRegisteredLoopbackDestinationOnly" classname="dev.apphub.core.execution.HealthProbeTest" time="0.003" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="20.04" tests="6" errors="0" skipped="0" failures="0">
+    <testcase name="aCapabilityWithdrawnDuringTheBuildRefusesTheSwitchWithTheOldInstanceUntouched" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="6.215" />
+    <testcase name="aProductionTargetNeedsTheProductionCapabilitySpecifically" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="1.582" />
+    <testcase name="aDowngradedMembershipRefusesTheQueuedDeploy" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="0.514" />
+    <testcase name="aRevokedCapabilityRefusesTheQueuedDeployBeforeAnythingRuns" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="0.523" />
+    <testcase name="aDisabledAccountRefusesTheDeployAndAReEnabledOneRunsItForReal" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="1.629" />
+    <testcase name="aRevokedCapabilityRefusesTheRollbackWithTheRunningInstanceUntouched" classname="dev.apphub.runner.execution.RunnerAuthorizationRecheckMySqlTest" time="3.696" />
+  </testsuite>
+</testsuites>

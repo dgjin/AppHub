@@ -1,0 +1,66 @@
+{
+  "stage": "P2-06",
+  "purpose": "Records what the legacy system could not hand over and what may never be presented as verified history.",
+  "unrecoverable": [
+    {
+      "area": "activity history never read while the legacy service ran",
+      "reason": "/api/projects/activity fabricates and stores a baseline when the in-memory map is empty; the original value was never persisted and is gone",
+      "treatment": "imported records of this kind are archived as legacy-unverified; no fabricated substitute is written"
+    },
+    {
+      "area": "in-memory logs of projects that were not read before shutdown",
+      "reason": "logs lived only in process memory with no durable store",
+      "treatment": "recorded as missing; absence is reported, never padded"
+    },
+    {
+      "area": "runtime state of processes started by the legacy service",
+      "reason": "only a PID was ever recorded, and a PID is not a durable process identity",
+      "treatment": "archived as legacy-unverified; every legacy PID raises PID_REQUIRES_VERIFICATION and must be re-checked before any process action"
+    }
+  ],
+  "ambiguousRequiringManualConfirmation": [
+    {
+      "area": "legacy environments expressed as display abbreviations",
+      "examples": ["dev", "prod"],
+      "treatment": "mapped to DEVELOPMENT/PRODUCTION but reported as a WARNING so an operator confirms the intent"
+    },
+    {
+      "area": "legacy docker entries",
+      "treatment": "an unrecognised driver or environment is an ERROR (AMBIGUOUS_ENVIRONMENT) that blocks the batch; docker intent is never guessed into a CONTAINER release"
+    },
+    {
+      "area": "old global favorites",
+      "treatment": "written only for the explicitly designated favoritesOwnerId; never copied to every user, and refused when no valid owner is supplied"
+    },
+    {
+      "area": "legacy paths",
+      "treatment": "a package path never extends the approved OS root set; every source root must be explicitly mapped to an already-registered root"
+    }
+  ],
+  "neverPresentedAsVerified": [
+    {
+      "artifact": "legacy_records.verified",
+      "guarantee": "the column carries CHECK (verified = b'0'), so an import can never mark history as verified",
+      "verified_by": "backend/apphub-core/src/test/java/dev/apphub/core/ProjectSchemaMySqlTest.java and backend/apphub-api/src/test/java/dev/apphub/api/legacy/LegacyImportHttpIntegrationTest.java"
+    },
+    {
+      "artifact": "scripts discovered in legacy data",
+      "guarantee": "imported as archive rows only; no project_scripts or script_versions row is created, so they are not executable and not approved",
+      "verified_by": "LegacyImportHttpIntegrationTest.importArchivesUnverifiedHistoryOnlyAndReplaysIdempotently"
+    },
+    {
+      "artifact": "releases and health",
+      "guarantee": "the importer writes no releases, deployments or service instances at all",
+      "verified_by": "LegacyImportHttpIntegrationTest (counts and table checks)"
+    },
+    {
+      "artifact": "the raw export",
+      "guarantee": "tools/legacy-export.ts only reads; it never writes to the legacy system and never restarts it",
+      "verified_by": "tools/test_legacy_export.py"
+    }
+  ],
+  "notPerformed": {
+    "realLegacyExport": "requires explicit operator approval to read 127.0.0.1:3000; not executed in this stage",
+    "realLegacyImport": "no real package has been staged; only synthetic packages were imported in isolation"
+  }
+}

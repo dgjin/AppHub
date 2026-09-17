@@ -1,0 +1,58 @@
+{
+  "recordedAt": "2026-09-13T17:12:58.543946+00:00",
+  "status": "passed",
+  "scope": "P1 development isolation, not production privilege acceptance",
+  "dockerHost": "unix:///Users/dgjin/.colima/apphub/docker.sock",
+  "databaseImageId": "sha256:4d061d35d775d80e92dea32bed141509a917769da4b93efa5e0397407994eae7",
+  "databaseBindings": {
+    "3306/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "33306"
+      }
+    ]
+  },
+  "databaseHealth": "healthy",
+  "databaseVolumes": [
+    {
+      "Type": "volume",
+      "Name": "apphub-dev-mysql-data",
+      "Destination": "/var/lib/mysql"
+    }
+  ],
+  "databaseQueries": [
+    "8.4.11\tapphub_api@%\tapphub",
+    "1\t1",
+    "2\t1",
+    "3\t1",
+    "2",
+    "30"
+  ],
+  "listeners": [
+    "COMMAND   PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME",
+    "node    57179 dgjin   41u  IPv4 0x31d84969c843971f      0t0  TCP 127.0.0.1:3000 (LISTEN)",
+    "mysqld  79565 dgjin   21u  IPv6 0xcc1f74f66e9e6877      0t0  TCP *:3306 (LISTEN)",
+    "java    85145 dgjin   19u  IPv6 0x365d7db9d92066bd      0t0  TCP 127.0.0.1:8081 (LISTEN)"
+  ],
+  "apiCommand": "/Users/dgjin/dgjinapp/apphub/.tools/java21/bin/java -jar backend/apphub-api/target/apphub-api-0.1.0-SNAPSHOT.jar",
+  "apiConnections": [
+    "COMMAND   PID  USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME",
+    "java    85145 dgjin    9u  IPv6 0x57ba10011d32b35a      0t0  TCP 127.0.0.1:63892->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   10u  IPv6 0xd8b455f73ec611d0      0t0  TCP 127.0.0.1:63893->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   11u  IPv6 0x279a86efde7932cc      0t0  TCP 127.0.0.1:63894->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   12u  IPv6 0x8f98429042d624a1      0t0  TCP 127.0.0.1:63895->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   13u  IPv6 0x2e25ddeb2d61c30c      0t0  TCP 127.0.0.1:63896->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   14u  IPv6 0xae8fdf7d4ee59dc2      0t0  TCP 127.0.0.1:63897->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   15u  IPv6 0x1260be9c00b5c951      0t0  TCP 127.0.0.1:63898->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   16u  IPv6 0xea8ea6a338be4284      0t0  TCP 127.0.0.1:63899->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   17u  IPv6 0xb63af7433f3295eb      0t0  TCP 127.0.0.1:63900->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   18u  IPv6 0xd04b3b33f1be2d72      0t0  TCP 127.0.0.1:63901->127.0.0.1:33306 (ESTABLISHED)",
+    "java    85145 dgjin   19u  IPv6 0x365d7db9d92066bd      0t0  TCP 127.0.0.1:8081 (LISTEN)"
+  ],
+  "permissions": {
+    ".local": "0o700",
+    ".local/api.env": "0o600",
+    ".local/mysql.env": "0o600"
+  },
+  "protectedServices": "Old 3000 and shared 3306 were only observed, never connected to, stopped or changed by this collector"
+}

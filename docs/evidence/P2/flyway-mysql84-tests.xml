@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="30" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.core.ProjectSchemaMySqlTest" time="206.987" tests="14" errors="0" skipped="0" failures="0">
+    <testcase name="idempotencyDistinguishesRequesterScopeTypeAndKeyWithoutNullScanLoophole" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.944" />
+    <testcase name="allThreeVersionFamiliesEnforceOwnershipAndHeadsAndSecretRefsPinExactVersions" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.269" />
+    <testcase name="headCreationAndVersionAppendRollBackAtomicallyAndStaleCasLeavesNoVersion" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.053" />
+    <testcase name="concurrentHeadCasHasOneWinnerAndRechecksTheStalePredicateAfterTheLockWait" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.94" />
+    <testcase name="emptyV1ThroughV5HasExactInventoryStorageTriggersAndStandardCompositeParentKeys" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.29" />
+    <testcase name="immutableRowsRejectChangedAndUnchangedUpdatesAndDeletesAndReleasesFinalizeOnlyOnce" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.064" />
+    <testcase name="cleanupPlansAreConsumedOnceAndItemsMustBelongToTheSameProject" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="5.977" />
+    <testcase name="legacyRecordsStayUnverifiedAndHistoricalParentsUseRestrictNotCascade" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.018" />
+    <testcase name="upgradingV3PreservesUsersAuditAndSessionBytesAndIsIdempotent" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="5.864" />
+    <testcase name="jobsAcceptEveryValidTypeAndRejectNullAndUnrelatedReferenceCombinations" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.159" />
+    <testcase name="jobForeignKeysRejectWrongProjectRootIdentityAndFrozenInputs" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="6.222" />
+    <testcase name="leasesRequireOwnerDeadlineAndNonnegativeGenerations" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="5.887" />
+    <testcase name="deploymentGraphRejectsCrossProjectReferencesIncludingServicesWithoutTargets" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="5.992" />
+    <testcase name="deploymentGraphRejectsSameProjectWrongTargetReleaseConfigAndServiceJob" classname="dev.apphub.core.ProjectSchemaMySqlTest" time="126.262" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.SchemaMigratorMySqlTest" time="7.389" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="realDatabaseAuthenticationFailureDoesNotLogConnectionDataOrCredentials" classname="dev.apphub.core.SchemaMigratorMySqlTest" time="0.327" />
+    <testcase name="realCliMigratesAndValidatesWithoutStartingAnApplication" classname="dev.apphub.core.SchemaMigratorMySqlTest" time="1.653" />
+    <testcase name="realCliRejectsDestructiveCommandsAndApiCredentialFallback" classname="dev.apphub.core.SchemaMigratorMySqlTest" time="0.125" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="7.708" tests="10" errors="0" skipped="0" failures="0">
+    <testcase name="persistsSessionRevocationVersionAcrossReenableDemotionAndPasswordChanges" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.327" />
+    <testcase name="flywayCreatesTheSchemaThatHibernateValidatesAndCanBeRunAgain" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.066" />
+    <testcase name="auditAllowsAnonymousActorsButRequiresExistingProjectsAndPreservesHistory" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.056" />
+    <testcase name="administratorLockSerializesConcurrentDemotions" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.314" />
+    <testcase name="optimisticVersionPreventsLostAccountUpdates" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.041" />
+    <testcase name="successfulMutationAndAuditShareTheSameTransaction" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.023" />
+    <testcase name="sessionSchemaEnforcesUniqueIdsAttributeOwnershipAndLogoutCleanup" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.016" />
+    <testcase name="persistsDefaultsAndUtcMicrosecondsAndLooksUpUserIgnoringCase" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.028" />
+    <testcase name="databaseDefaultsSessionVersionToZeroAndRejectsNegativeOrNullValues" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.012" />
+    <testcase name="databaseRejectsCaseInsensitiveDuplicateUsernameAndNonCanonicalRoles" classname="dev.apphub.core.identity.IdentityAndAuditMySqlTest" time="0.015" />
+  </testsuite>
+  <testsuite name="dev.apphub.core.project.ProjectEntityMySqlTest" time="6.125" tests="3" errors="0" skipped="0" failures="0">
+    <testcase name="everyEditableAggregateIsMappedWithItsOptimisticLockColumn" classname="dev.apphub.core.project.ProjectEntityMySqlTest" time="0.005" />
+    <testcase name="everyMappedEntityBacksAnExistingTableWithGeneratedIdentityOrCompositeKey" classname="dev.apphub.core.project.ProjectEntityMySqlTest" time="0.003" />
+    <testcase name="hibernateValidatesEveryMappedBusinessEntityAgainstTheMigratedSchema" classname="dev.apphub.core.project.ProjectEntityMySqlTest" time="0.001" />
+  </testsuite>
+</testsuites>

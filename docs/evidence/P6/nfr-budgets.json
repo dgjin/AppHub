@@ -1,0 +1,132 @@
+{
+  "id": "P6-07-nfr-budgets",
+  "confirmedAtUtc": "2026-09-16",
+  "confirmation": "The target numbers were confirmed with the user before any load or boundary+1 testing, in the order the P6-07 gate requires. This file is the register; load-results.json carries the measured verdicts.",
+  "budgets": {
+    "load": {
+      "tier": "relaxed",
+      "concurrentUsers": 5,
+      "jobsPerUser": 2,
+      "queueLatencyP95Seconds": 60
+    },
+    "capacity": {
+      "jobLogMaxBytesPerJob": 52428800,
+      "artifactStoreQuotaBytes": 5368709120,
+      "diskUsedRatioAlert": 0.85,
+      "healthEvidenceFreshSeconds": 120
+    },
+    "disasterRecovery": {
+      "maintenanceWindowSeconds": 900,
+      "rpoSeconds": 86400,
+      "rtoSeconds": 900
+    }
+  },
+  "enforcement": [
+    {
+      "budget": "jobLogMaxBytesPerJob",
+      "value": 52428800,
+      "mechanism": "JobLogStore cap: a stream reaching the cap is cut at its byte limit and carries one truncation marker; later appends are discarded; an exact fill writes no marker until the next byte only adds it; a non-positive configuration falls back to the budget, never to unlimited",
+      "configuration": "APPHUB_RUNNER_LOG_MAX_BYTES (backend/apphub-runner/src/main/resources/application.yml, deploy/env/runner.env.template)",
+      "code": "backend/apphub-core/src/main/java/dev/apphub/core/execution/JobLogStore.java",
+      "observable": "readers see an incomplete stream with the marker, never a silently complete one"
+    },
+    {
+      "budget": "artifactStoreQuotaBytes",
+      "value": 5368709120,
+      "mechanism": "ArtifactStore quota: a publish that would push the tree past the quota is refused before any byte lands; an unmeasurable tree cannot be shown to stay inside the budget and is refused too",
+      "configuration": "APPHUB_RUNNER_ARTIFACT_QUOTA_BYTES (backend/apphub-runner/src/main/resources/application.yml, deploy/env/runner.env.template)",
+      "code": "backend/apphub-core/src/main/java/dev/apphub/core/release/ArtifactStore.java",
+      "observable": "409 ARTIFACT_QUOTA_EXCEEDED / 503 ARTIFACT_STORE_UNAVAILABLE, no partial entry"
+    },
+    {
+      "budget": "healthEvidenceFreshSeconds",
+      "value": 120,
+      "mechanism": "HealthProperties default window: stored probe evidence older than the window is presented as UNKNOWN by instance views, target views and the apphub_service_instances_health_unknown metric",
+      "configuration": "APPHUB_HEALTH_STALE_AFTER_SECONDS (backend/apphub-api/src/main/resources/application.yml, deploy/env/api.env.template)",
+      "code": "backend/apphub-api/src/main/java/dev/apphub/api/execution/HealthProperties.java",
+      "observable": "stale UP/DOWN degrades to UNKNOWN while the recorded measurement stays visible"
+    },
+    {
+      "budget": "diskUsedRatioAlert",
+      "value": 0.85,
+      "mechanism": "ApphubDiskPressure alert threshold, pinned verbatim by the monitoring static gate so the shipped rule cannot silently drift",
+      "configuration": "deploy/monitoring/apphub-alerts.yml",
+      "code": "tools/check-monitoring-config.py (CONFIRMED_BUDGETS)",
+      "observable": "drift fails the gate and its negative tests"
+    },
+    {
+      "budget": "backupAgeAlertSeconds",
+      "value": 93600,
+      "mechanism": "ApphubBackupStale alert threshold: the 24-hour RPO plus a two-hour grace, pinned verbatim by the monitoring static gate",
+      "configuration": "deploy/monitoring/apphub-alerts.yml",
+      "code": "tools/check-monitoring-config.py (CONFIRMED_BUDGETS)",
+      "observable": "drift fails the gate and its negative tests"
+    },
+    {
+      "budget": "queueLatencyP95Seconds",
+      "value": 60,
+      "mechanism": "Measured, not configured: tools/load-drill.py drives the isolated stack and computes queue latency from execution_jobs.created_at to started_at; the aged-queue alert at 1800s stays far above the p95 budget as the operator prompt",
+      "configuration": "n/a (measurement)",
+      "code": "tools/load-drill.py",
+      "observable": "load-results.json carries p50/p95/max and the gate verdict"
+    },
+    {
+      "budget": "rpoSeconds / rtoSeconds / maintenanceWindowSeconds",
+      "value": {
+        "rpoSeconds": 86400,
+        "rtoSeconds": 900,
+        "maintenanceWindowSeconds": 900
+      },
+      "mechanism": "Daily backup cadence keeps the RPO inside 24h; the P6-06 restore drill measured service resumption in 38s against the 15-minute RTO; the window budget bounds the in-place upgrade procedure",
+      "configuration": "docs/backup-restore.md (retention), deploy/bin/apphub-upgrade.sh",
+      "code": "tools/apphub-backup.py",
+      "observable": "ApphubBackupStale at 26h; docs/evidence/P6/restore-drill.json records achieved RPO 1s and RTO 38s"
+    }
+  ],
+  "boundaryTests": [
+    {
+      "budget": "jobLogMaxBytesPerJob",
+      "suite": "dev.apphub.core.execution.JobLogStoreTest",
+      "boundary": "the confirmed 50 MiB exactly is kept intact; one byte more writes only the marker (boundary+1); a crossing append keeps the head bytes plus one marker and later output is discarded"
+    },
+    {
+      "budget": "artifactStoreQuotaBytes",
+      "suite": "dev.apphub.core.release.ArtifactStoreTest",
+      "boundary": "with a 1000-byte quota, 600+400 exactly fills and is accepted; one further byte is refused with no landed bytes; an unmeasurable store refuses to claim the quota (503)"
+    },
+    {
+      "budget": "healthEvidenceFreshSeconds",
+      "suite": "dev.apphub.api.execution.HealthCheckHttpIntegrationTest, dev.apphub.api.execution.HealthPropertiesTest",
+      "boundary": "58s inside the 60s configured window stays UP, 62s past it degrades to UNKNOWN; the default is 120s and a non-positive window falls back to it"
+    },
+    {
+      "budget": "diskUsedRatioAlert",
+      "suite": "deploy/monitoring/tests/apphub-thresholds.test.yml (promtool test rules)",
+      "boundary": "0.85 does not fire; 0.851 fires (boundary+1)"
+    },
+    {
+      "budget": "backupAgeAlertSeconds",
+      "suite": "deploy/monitoring/tests/apphub-thresholds.test.yml (promtool test rules)",
+      "boundary": "93600 does not fire; 93601 fires (boundary+1)"
+    },
+    {
+      "budget": "queueLatencyP95Seconds",
+      "suite": "tools/load-drill.py boundary+1 phase",
+      "boundary": "6 concurrent users x 2 jobs (one past the confirmed 5) must complete with zero errors; the latency record has no budget assertion at boundary+1"
+    }
+  ],
+  "verification": [
+    "env JAVA_HOME=$PWD/.tools/java21 ./backend/mvnw -B -ntp -f backend/pom.xml -pl apphub-core test -Dtest='JobLogStoreTest,ArtifactStoreTest'",
+    "env JAVA_HOME=$PWD/.tools/java21 ./backend/mvnw -B -ntp -f backend/pom.xml -pl apphub-api -am test -Dtest='HealthCheckHttpIntegrationTest,HealthPropertiesTest'",
+    ".tools/monitoring/prometheus-3.0.1.darwin-arm64/promtool test rules deploy/monitoring/tests/apphub-thresholds.test.yml",
+    "python3 -B tools/test_check_monitoring_config.py",
+    "python3 tools/check-deploy-config.py",
+    "python3 tools/load-drill.py (records docs/evidence/P6/load-results.json)"
+  ],
+  "notes": [
+    "The operations observation window (apphub.operations.staleness-seconds, 60s) is separate from the health evidence window and unchanged by P6-07.",
+    "The artifact quota is exact for the single-runner deployment; concurrent runners may transiently overshoot, which is documented in ArtifactStore.",
+    "Log and artifact budgets refuse growth, they never delete: reclamation stays a manual, documented procedure (docs/deployment.md).",
+    "Runbook thresholds in docs/operations.md and docs/backup-restore.md now reference these confirmed numbers."
+  ]
+}

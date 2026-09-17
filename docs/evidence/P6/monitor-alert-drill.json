@@ -1,0 +1,876 @@
+{
+  "checks": [
+    {
+      "detail": "sha256 709a34e7723a8985e6e2fde10d2bc679f23e4a85732e0e88475a1e45b118cbc7",
+      "name": "binary pin prometheus",
+      "result": "passed"
+    },
+    {
+      "detail": "sha256 2ecbe2c70b97b502006e038134b2cb71435eac05957f51d0e2b6381cb73abef6",
+      "name": "binary pin promtool",
+      "result": "passed"
+    },
+    {
+      "detail": "sha256 f8a3adfe1793e86faa7a3c19a5c98097f196f2479ff245e3d9411e24c03e5c2d",
+      "name": "binary pin alertmanager",
+      "result": "passed"
+    },
+    {
+      "detail": "sha256 44f9a7cf0f42a67c87e046edaa6bff6324b7970cb923f47f10863e7cc288ea57",
+      "name": "binary pin amtool",
+      "result": "passed"
+    },
+    {
+      "detail": "/Users/dgjin/dgjinapp/apphub/.tools/java21/bin/java: openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+      "name": "the api and runner jars need java 21+",
+      "result": "passed"
+    },
+    {
+      "detail": "/Users/dgjin/dgjinapp/apphub/.local/monitor-drill/backups",
+      "name": "backup directory starts empty",
+      "result": "passed"
+    },
+    {
+      "detail": "",
+      "name": "apphub-alerts.yml drill copy byte-identical",
+      "result": "passed"
+    },
+    {
+      "detail": "",
+      "name": "alertmanager.yml drill copy byte-identical",
+      "result": "passed"
+    },
+    {
+      "detail": "Checking /Users/dgjin/dgjinapp/apphub/.local/monitor-drill/drill-config/prometheus.yml",
+      "name": "promtool check config",
+      "result": "passed"
+    },
+    {
+      "detail": "Checking /Users/dgjin/dgjinapp/apphub/.local/monitor-drill/drill-config/apphub-alerts.yml",
+      "name": "promtool check rules",
+      "result": "passed"
+    },
+    {
+      "detail": "Checking '/Users/dgjin/dgjinapp/apphub/.local/monitor-drill/drill-config/alertmanager.yml'  SUCCESS",
+      "name": "amtool check-config",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 0.0",
+      "name": "backup-before: apphub_backup_present == 0.0",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 0",
+      "name": "prometheus sees apphub_backup_present == 0",
+      "result": "passed"
+    },
+    {
+      "detail": "85505 bytes, exit 0",
+      "name": "backup produced non-empty dump",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 1.0",
+      "name": "backup-after: apphub_backup_present == 1.0",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 0.0",
+      "name": "backup-after: apphub_backup_age_seconds is real",
+      "result": "passed"
+    },
+    {
+      "detail": "answered in 13ms; db_up=1.0",
+      "name": "database-outage-early: scrape answered inside the wait window",
+      "result": "passed"
+    },
+    {
+      "detail": "",
+      "name": "database-outage-early: prometheus still reports the target up",
+      "result": "passed"
+    },
+    {
+      "detail": "observed NaN",
+      "name": "database-outage-aged: apphub_jobs_queued == NaN",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 1.0",
+      "name": "database-outage-aged: apphub_backup_present == 1.0",
+      "result": "passed"
+    },
+    {
+      "detail": "up samples ['1', '1', '1', '1', '1', '1', '1', '1']",
+      "name": "prometheus never lost the api target during the outage",
+      "result": "passed"
+    },
+    {
+      "detail": "observed exited",
+      "name": "mysql container reports exited",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 1.0",
+      "name": "database-recovered: apphub_db_up == 1.0",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 1.0",
+      "name": "database-recovered: apphub_observation_fresh == 1.0",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 0.0",
+      "name": "database-recovered: apphub_jobs_queued == 0.0",
+      "result": "passed"
+    },
+    {
+      "detail": "observed 1.0",
+      "name": "database-recovered: apphub_backup_present == 1.0",
+      "result": "passed"
+    },
+    {
+      "detail": "69 JSON lines",
+      "name": "api log has the ECS startup line",
+      "result": "passed"
+    },
+    {
+      "detail": "{\"environment\": \"production\", \"name\": \"apphub-api\", \"node\": {}, \"version\": \"0.1.0-SNAPSHOT\"}",
+      "name": "api startup line names the service",
+      "result": "passed"
+    },
+    {
+      "detail": "",
+      "name": "api startup line carries service.environment=production",
+      "result": "passed"
+    },
+    {
+      "detail": "",
+      "name": "api startup line carries ecs.version",
+      "result": "passed"
+    },
+    {
+      "detail": "",
+      "name": "api log carries the snapshot-failure warning",
+      "result": "passed"
+    },
+    {
+      "detail": "",
+      "name": "api log carries the snapshot-recovered line",
+      "result": "passed"
+    },
+    {
+      "detail": "32944e1b-1de3-4a69-a7b0-e203b23d0653 (a collector scrape)",
+      "name": "the snapshot-failure warning carries the triggering request's traceId",
+      "result": "passed"
+    },
+    {
+      "detail": "exit code 0",
+      "name": "runner one-shot exited cleanly",
+      "result": "passed"
+    },
+    {
+      "detail": "20 JSON lines, exit 0",
+      "name": "runner log has the reconcile line",
+      "result": "passed"
+    },
+    {
+      "detail": "{\"environment\": \"production\", \"name\": \"apphub-runner\", \"node\": {}, \"version\": \"0.1.0-SNAPSHOT\"}",
+      "name": "runner line names the runner service",
+      "result": "passed"
+    },
+    {
+      "detail": "",
+      "name": "runner line carries service.environment=production",
+      "result": "passed"
+    }
+  ],
+  "configuration": {
+    "alertRulesHash": "3b118d6c9a93bcba9aecac5ea631ea3745744cad40795e0b547bae2fc8e991bf",
+    "alertmanagerConfigHash": "b80dd8b9dbbb3ee3b0a42bfec45e8589110d3fe4573a3353a90ef05b2a9fefc1",
+    "dockerServer": "29.2.1",
+    "jars": {
+      "apphub-api": {
+        "file": "backend/apphub-api/target/apphub-api-0.1.0-SNAPSHOT.jar",
+        "sha256": "ff6aa815e2adb2559b1624d3cff4c36e5f09cc500b5235e9131d6ac50e9178af"
+      },
+      "apphub-runner": {
+        "file": "backend/apphub-runner/target/apphub-runner-0.1.0-SNAPSHOT.jar",
+        "sha256": "5fcc7d0a79ee5f1e7d09702f36643173c1a79c22885dbd4733dfb445d54b6f87"
+      }
+    },
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18 LTS",
+    "prometheusCopyDiff": [
+      "@@ -2,7 +2,7 @@",
+      " # /etc/apphub/monitoring/prometheus.yml. Keep apphub-alerts.yml in the same directory:",
+      " # rule_files are resolved relative to this file.",
+      " #",
+      "-# The API binds 127.0.0.1:8081 only and nginx answers /actuator/ with 404 by design, so",
+      "+# The API binds 127.0.0.1:8091 only and nginx answers /actuator/ with 404 by design, so",
+      " # the collector scrapes the API directly on loopback and never through the TLS front. The",
+      " # metrics endpoint is peer-restricted (apphub.security.metrics-allow); a collector on this",
+      " # host is the default allowed peer, a remote collector must be named explicitly.",
+      "@@ -29,4 +29,4 @@",
+      "   - job_name: apphub-api",
+      "     metrics_path: /actuator/prometheus",
+      "     static_configs:",
+      "-      - targets: [\"127.0.0.1:8081\"]",
+      "+      - targets: [\"127.0.0.1:8091\"]"
+    ],
+    "shippedConfig": {
+      "alertmanager.yml": "b80dd8b9dbbb3ee3b0a42bfec45e8589110d3fe4573a3353a90ef05b2a9fefc1",
+      "apphub-alerts.yml": "3b118d6c9a93bcba9aecac5ea631ea3745744cad40795e0b547bae2fc8e991bf",
+      "prometheus.yml": "39832367769f9321006710d8884c8518f05cc0e5668f49ce8747930399def162"
+    },
+    "staticValidation": {
+      "amtool check-config": {
+        "exitCode": 0,
+        "output": [
+          "Checking '/Users/dgjin/dgjinapp/apphub/.local/monitor-drill/drill-config/alertmanager.yml'  SUCCESS",
+          "Found:",
+          " - global config",
+          " - route"
+        ]
+      },
+      "promtool check config": {
+        "exitCode": 0,
+        "output": [
+          "Checking /Users/dgjin/dgjinapp/apphub/.local/monitor-drill/drill-config/prometheus.yml",
+          "  SUCCESS: 1 rule files found",
+          " SUCCESS: /Users/dgjin/dgjinapp/apphub/.local/monitor-drill/drill-config/prometheus.yml is valid prometheus config file syntax",
+          ""
+        ]
+      },
+      "promtool check rules": {
+        "exitCode": 0,
+        "output": [
+          "Checking /Users/dgjin/dgjinapp/apphub/.local/monitor-drill/drill-config/apphub-alerts.yml",
+          "  SUCCESS: 15 rules found"
+        ]
+      }
+    }
+  },
+  "date": "2026-09-16",
+  "deliveries": [
+    {
+      "commonAnnotations": {
+        "description": "The backup directory is configured but holds no backup file: the backup job has never run or is deleting as fast as it writes. There is nothing to restore from.",
+        "runbook": "docs/operations.md#apphubbackupmissing",
+        "summary": "No backup exists in the configured backup directory."
+      },
+      "groupKey": "{}/{severity=\"critical\"}:{alertname=\"ApphubBackupMissing\"}",
+      "receivedAlerts": [
+        "ApphubBackupMissing:firing"
+      ],
+      "status": "firing"
+    },
+    {
+      "commonAnnotations": {
+        "description": "The backup directory is configured but holds no backup file: the backup job has never run or is deleting as fast as it writes. There is nothing to restore from.",
+        "runbook": "docs/operations.md#apphubbackupmissing",
+        "summary": "No backup exists in the configured backup directory."
+      },
+      "groupKey": "{}/{severity=\"critical\"}:{alertname=\"ApphubBackupMissing\"}",
+      "receivedAlerts": [
+        "ApphubBackupMissing:resolved"
+      ],
+      "status": "resolved"
+    },
+    {
+      "commonAnnotations": {
+        "description": "The observation behind the apphub_* gauges is older than the staleness window, so all of them report NaN instead of the last value that stopped being true. The cause is the observation source itself: a database read or refresh that stopped completing.",
+        "runbook": "docs/operations.md#apphubobservationstale",
+        "summary": "Operational readings are no longer current; every value is unknown."
+      },
+      "groupKey": "{}/{severity=\"critical\"}:{alertname=\"ApphubObservationStale\"}",
+      "receivedAlerts": [
+        "ApphubObservationStale:firing"
+      ],
+      "status": "firing"
+    },
+    {
+      "commonAnnotations": {
+        "description": "The latest observation attempt failed to reach MySQL. The gauges keep their last successful reading until they go stale; every write through the API is failing meanwhile.",
+        "runbook": "docs/operations.md#apphubdatabaseunreachable",
+        "summary": "The API cannot reach its database."
+      },
+      "groupKey": "{}/{severity=\"critical\"}:{alertname=\"ApphubDatabaseUnreachable\"}",
+      "receivedAlerts": [
+        "ApphubDatabaseUnreachable:firing"
+      ],
+      "status": "firing"
+    },
+    {
+      "commonAnnotations": {
+        "description": "The observation behind the apphub_* gauges is older than the staleness window, so all of them report NaN instead of the last value that stopped being true. The cause is the observation source itself: a database read or refresh that stopped completing.",
+        "runbook": "docs/operations.md#apphubobservationstale",
+        "summary": "Operational readings are no longer current; every value is unknown."
+      },
+      "groupKey": "{}/{severity=\"critical\"}:{alertname=\"ApphubObservationStale\"}",
+      "receivedAlerts": [
+        "ApphubObservationStale:resolved"
+      ],
+      "status": "resolved"
+    },
+    {
+      "commonAnnotations": {
+        "description": "The latest observation attempt failed to reach MySQL. The gauges keep their last successful reading until they go stale; every write through the API is failing meanwhile.",
+        "runbook": "docs/operations.md#apphubdatabaseunreachable",
+        "summary": "The API cannot reach its database."
+      },
+      "groupKey": "{}/{severity=\"critical\"}:{alertname=\"ApphubDatabaseUnreachable\"}",
+      "receivedAlerts": [
+        "ApphubDatabaseUnreachable:resolved"
+      ],
+      "status": "resolved"
+    }
+  ],
+  "isolation": {
+    "devStack": {
+      "api:8081": "listening",
+      "mysql:33306": "listening",
+      "web:5174": "free"
+    },
+    "ports": {
+      "alertmanager": 9093,
+      "api": 8091,
+      "mysql": 33308,
+      "prometheus": 9090,
+      "webhook": 9095
+    }
+  },
+  "notCovered": [
+    "Production Linux host deployment of Prometheus/Alertmanager (P6-03 decision: docs and configuration first, machine work deferred).",
+    "Real pager/email/chat egress: the drill receives on the loopback relay the shipped config names; carrier-side delivery is a deployment substitution.",
+    "Threshold calibration: the shipped thresholds are conservative starting values until P6-07.",
+    "Backup content/retention policy: P6-05/P6-06; this drill covered the backup-age signal only."
+  ],
+  "phases": {
+    "backup-missing": {
+      "firing": {
+        "delivery": {
+          "alertname": "ApphubBackupMissing",
+          "endsAt": "0001-01-01T00:00:00Z",
+          "fingerprint": "253236903db64600",
+          "receiver": "apphub-ops",
+          "runbook": "docs/operations.md#apphubbackupmissing",
+          "severity": "critical",
+          "startsAt": "2026-09-16T00:19:45.369Z",
+          "status": "firing",
+          "summary": "No backup exists in the configured backup directory."
+        },
+        "prometheusValue": "0",
+        "scrape": {
+          "apphub_backup_age_seconds": "NaN",
+          "apphub_backup_present": "0.0",
+          "apphub_db_up": "1.0",
+          "apphub_jobs_expired_leases": "0.0",
+          "apphub_jobs_oldest_queued_age_seconds": "0.0",
+          "apphub_jobs_queued": "0.0",
+          "apphub_observation_age_seconds": "2.0",
+          "apphub_observation_fresh": "1.0",
+          "apphub_runners_registered": "0.0",
+          "apphub_service_instances_health_unknown": "0.0",
+          "at": "2026-09-16T00:17:40Z",
+          "elapsedMs": 5,
+          "traceId": "bffd8b1b-d89a-4c32-9f04-5988c89f9db6"
+        }
+      },
+      "recovery": {
+        "delivery": {
+          "alertname": "ApphubBackupMissing",
+          "endsAt": "2026-09-16T00:20:45.369Z",
+          "fingerprint": "253236903db64600",
+          "receiver": "apphub-ops",
+          "runbook": "docs/operations.md#apphubbackupmissing",
+          "severity": "critical",
+          "startsAt": "2026-09-16T00:19:45.369Z",
+          "status": "resolved",
+          "summary": "No backup exists in the configured backup directory."
+        },
+        "scrape": {
+          "apphub_backup_age_seconds": "0.0",
+          "apphub_backup_present": "1.0",
+          "apphub_db_up": "1.0",
+          "apphub_jobs_expired_leases": "0.0",
+          "apphub_jobs_oldest_queued_age_seconds": "0.0",
+          "apphub_jobs_queued": "0.0",
+          "apphub_observation_age_seconds": "0.0",
+          "apphub_observation_fresh": "1.0",
+          "apphub_runners_registered": "0.0",
+          "apphub_service_instances_health_unknown": "0.0",
+          "at": "2026-09-16T00:20:15Z",
+          "elapsedMs": 8,
+          "traceId": "b68ccb78-6075-4061-9f47-b9f47329c5b5"
+        }
+      },
+      "response": {
+        "action": "consistent-point dump into the configured backup directory with checksum",
+        "evidence": {
+          "backupBytes": 85505,
+          "backupFile": ".local/monitor-drill/backups/apphub-drill-20260916T002015Z.sql",
+          "backupSha256": "f33dab6ee060c55e3f64dcd9620658f0ae1256e329c9494089e728366dbe8237",
+          "checksumFile": ".local/monitor-drill/backups/apphub-drill-20260916T002015Z.sql.sha256",
+          "mysqldumpExitCode": 0,
+          "mysqldumpStderr": ""
+        },
+        "runbook": "docs/operations.md#apphubbackupmissing"
+      },
+      "runbook": "docs/operations.md#apphubbackupmissing",
+      "signal": "apphub_backup_present"
+    },
+    "database-then-observation": {
+      "firing": {
+        "agedScrape": {
+          "apphub_backup_age_seconds": "336.0",
+          "apphub_backup_present": "1.0",
+          "apphub_db_up": "0.0",
+          "apphub_jobs_expired_leases": "NaN",
+          "apphub_jobs_oldest_queued_age_seconds": "NaN",
+          "apphub_jobs_queued": "NaN",
+          "apphub_observation_age_seconds": "63.0",
+          "apphub_observation_fresh": "0.0",
+          "apphub_runners_registered": "NaN",
+          "apphub_service_instances_health_unknown": "NaN",
+          "at": "2026-09-16T00:26:11Z",
+          "elapsedMs": 7,
+          "traceId": "24889322-de24-4f6f-b9c4-c6a59a229a14"
+        },
+        "databaseDelivery": {
+          "alertname": "ApphubDatabaseUnreachable",
+          "endsAt": "0001-01-01T00:00:00Z",
+          "fingerprint": "beff5890ec0ca577",
+          "receiver": "apphub-ops",
+          "runbook": "docs/operations.md#apphubdatabaseunreachable",
+          "severity": "critical",
+          "startsAt": "2026-09-16T00:28:21.67Z",
+          "status": "firing",
+          "summary": "The API cannot reach its database."
+        },
+        "earlyScrape": {
+          "apphub_backup_age_seconds": "291.0",
+          "apphub_backup_present": "1.0",
+          "apphub_db_up": "1.0",
+          "apphub_jobs_expired_leases": "0.0",
+          "apphub_jobs_oldest_queued_age_seconds": "0.0",
+          "apphub_jobs_queued": "0.0",
+          "apphub_observation_age_seconds": "28.0",
+          "apphub_observation_fresh": "1.0",
+          "apphub_runners_registered": "0.0",
+          "apphub_service_instances_health_unknown": "0.0",
+          "at": "2026-09-16T00:25:36Z",
+          "elapsedMs": 13,
+          "traceId": "f9ad422c-4aea-4577-8975-684ac2062f9b"
+        },
+        "observationDelivery": {
+          "alertname": "ApphubObservationStale",
+          "endsAt": "0001-01-01T00:00:00Z",
+          "fingerprint": "9f0a7391bb0f465f",
+          "receiver": "apphub-ops",
+          "runbook": "docs/operations.md#apphubobservationstale",
+          "severity": "critical",
+          "startsAt": "2026-09-16T00:27:51.67Z",
+          "status": "firing",
+          "summary": "Operational readings are no longer current; every value is unknown."
+        },
+        "unreachableScrape": {
+          "apphub_backup_age_seconds": "336.0",
+          "apphub_backup_present": "1.0",
+          "apphub_db_up": "0.0",
+          "apphub_jobs_expired_leases": "0.0",
+          "apphub_jobs_oldest_queued_age_seconds": "0.0",
+          "apphub_jobs_queued": "0.0",
+          "apphub_observation_age_seconds": "48.0",
+          "apphub_observation_fresh": "1.0",
+          "apphub_runners_registered": "0.0",
+          "apphub_service_instances_health_unknown": "0.0",
+          "at": "2026-09-16T00:25:56Z",
+          "elapsedMs": 9,
+          "traceId": "a1732fbc-5f36-4bc7-b437-1ef330499737"
+        }
+      },
+      "recovery": {
+        "databaseDelivery": {
+          "alertname": "ApphubDatabaseUnreachable",
+          "endsAt": "2026-09-16T00:29:21.67Z",
+          "fingerprint": "beff5890ec0ca577",
+          "receiver": "apphub-ops",
+          "runbook": "docs/operations.md#apphubdatabaseunreachable",
+          "severity": "critical",
+          "startsAt": "2026-09-16T00:28:21.67Z",
+          "status": "resolved",
+          "summary": "The API cannot reach its database."
+        },
+        "observationDelivery": {
+          "alertname": "ApphubObservationStale",
+          "endsAt": "2026-09-16T00:29:21.67Z",
+          "fingerprint": "9f0a7391bb0f465f",
+          "receiver": "apphub-ops",
+          "runbook": "docs/operations.md#apphubobservationstale",
+          "severity": "critical",
+          "startsAt": "2026-09-16T00:27:51.67Z",
+          "status": "resolved",
+          "summary": "Operational readings are no longer current; every value is unknown."
+        },
+        "scrape": {
+          "apphub_backup_age_seconds": "522.0",
+          "apphub_backup_present": "1.0",
+          "apphub_db_up": "1.0",
+          "apphub_jobs_expired_leases": "0.0",
+          "apphub_jobs_oldest_queued_age_seconds": "0.0",
+          "apphub_jobs_queued": "0.0",
+          "apphub_observation_age_seconds": "0.0",
+          "apphub_observation_fresh": "1.0",
+          "apphub_runners_registered": "0.0",
+          "apphub_service_instances_health_unknown": "0.0",
+          "at": "2026-09-16T00:28:59Z",
+          "elapsedMs": 4,
+          "traceId": "0cceb74c-72a4-42bb-a90d-907959a0654c"
+        }
+      },
+      "response": {
+        "action": "confirmed the database really is down (container state + refused TCP connect)",
+        "evidence": {
+          "connectError": "ConnectionRefusedError: [Errno 61] Connection refused",
+          "containerState": "exited"
+        },
+        "runbook": [
+          "docs/operations.md#apphubdatabaseunreachable",
+          "docs/operations.md#apphubobservationstale"
+        ]
+      },
+      "runbook": [
+        "docs/operations.md#apphubdatabaseunreachable",
+        "docs/operations.md#apphubobservationstale"
+      ],
+      "signals": [
+        "apphub_db_up",
+        "apphub_observation_fresh"
+      ]
+    }
+  },
+  "rawEvidence": {
+    "directory": ".local/monitor-drill",
+    "files": [
+      "alertmanager.log",
+      "alertmanager.pid",
+      "api-expe.log",
+      "api.log",
+      "api.pid",
+      "creds.env",
+      "drill-console.log",
+      "first-run-failed-console.log",
+      "first-run-failed-evidence.json",
+      "prometheus-config.diff",
+      "prometheus.log",
+      "prometheus.pid",
+      "red-test-first-run.xml",
+      "runner.log",
+      "webhook-received.jsonl"
+    ],
+    "webhookStream": ".local/monitor-drill/webhook-received.jsonl"
+  },
+  "scrapes": {
+    "backup-after": {
+      "apphub_backup_age_seconds": "0.0",
+      "apphub_backup_present": "1.0",
+      "apphub_db_up": "1.0",
+      "apphub_jobs_expired_leases": "0.0",
+      "apphub_jobs_oldest_queued_age_seconds": "0.0",
+      "apphub_jobs_queued": "0.0",
+      "apphub_observation_age_seconds": "0.0",
+      "apphub_observation_fresh": "1.0",
+      "apphub_runners_registered": "0.0",
+      "apphub_service_instances_health_unknown": "0.0",
+      "at": "2026-09-16T00:20:15Z",
+      "elapsedMs": 8,
+      "traceId": "b68ccb78-6075-4061-9f47-b9f47329c5b5"
+    },
+    "backup-before": {
+      "apphub_backup_age_seconds": "NaN",
+      "apphub_backup_present": "0.0",
+      "apphub_db_up": "1.0",
+      "apphub_jobs_expired_leases": "0.0",
+      "apphub_jobs_oldest_queued_age_seconds": "0.0",
+      "apphub_jobs_queued": "0.0",
+      "apphub_observation_age_seconds": "2.0",
+      "apphub_observation_fresh": "1.0",
+      "apphub_runners_registered": "0.0",
+      "apphub_service_instances_health_unknown": "0.0",
+      "at": "2026-09-16T00:17:40Z",
+      "elapsedMs": 5,
+      "traceId": "bffd8b1b-d89a-4c32-9f04-5988c89f9db6"
+    },
+    "database-outage-aged": {
+      "apphub_backup_age_seconds": "336.0",
+      "apphub_backup_present": "1.0",
+      "apphub_db_up": "0.0",
+      "apphub_jobs_expired_leases": "NaN",
+      "apphub_jobs_oldest_queued_age_seconds": "NaN",
+      "apphub_jobs_queued": "NaN",
+      "apphub_observation_age_seconds": "63.0",
+      "apphub_observation_fresh": "0.0",
+      "apphub_runners_registered": "NaN",
+      "apphub_service_instances_health_unknown": "NaN",
+      "at": "2026-09-16T00:26:11Z",
+      "elapsedMs": 7,
+      "traceId": "24889322-de24-4f6f-b9c4-c6a59a229a14"
+    },
+    "database-outage-early": {
+      "apphub_backup_age_seconds": "291.0",
+      "apphub_backup_present": "1.0",
+      "apphub_db_up": "1.0",
+      "apphub_jobs_expired_leases": "0.0",
+      "apphub_jobs_oldest_queued_age_seconds": "0.0",
+      "apphub_jobs_queued": "0.0",
+      "apphub_observation_age_seconds": "28.0",
+      "apphub_observation_fresh": "1.0",
+      "apphub_runners_registered": "0.0",
+      "apphub_service_instances_health_unknown": "0.0",
+      "at": "2026-09-16T00:25:36Z",
+      "elapsedMs": 13,
+      "traceId": "f9ad422c-4aea-4577-8975-684ac2062f9b"
+    },
+    "database-outage-polling": {
+      "apphub_backup_age_seconds": "336.0",
+      "apphub_backup_present": "1.0",
+      "apphub_db_up": "0.0",
+      "apphub_jobs_expired_leases": "0.0",
+      "apphub_jobs_oldest_queued_age_seconds": "0.0",
+      "apphub_jobs_queued": "0.0",
+      "apphub_observation_age_seconds": "48.0",
+      "apphub_observation_fresh": "1.0",
+      "apphub_runners_registered": "0.0",
+      "apphub_service_instances_health_unknown": "0.0",
+      "at": "2026-09-16T00:25:56Z",
+      "elapsedMs": 9,
+      "traceId": "a1732fbc-5f36-4bc7-b437-1ef330499737"
+    },
+    "database-recovered": {
+      "apphub_backup_age_seconds": "522.0",
+      "apphub_backup_present": "1.0",
+      "apphub_db_up": "1.0",
+      "apphub_jobs_expired_leases": "0.0",
+      "apphub_jobs_oldest_queued_age_seconds": "0.0",
+      "apphub_jobs_queued": "0.0",
+      "apphub_observation_age_seconds": "0.0",
+      "apphub_observation_fresh": "1.0",
+      "apphub_runners_registered": "0.0",
+      "apphub_service_instances_health_unknown": "0.0",
+      "at": "2026-09-16T00:28:59Z",
+      "elapsedMs": 4,
+      "traceId": "0cceb74c-72a4-42bb-a90d-907959a0654c"
+    }
+  },
+  "status": "passed",
+  "structuredLogs": {
+    "api": {
+      "failureTraceId": "32944e1b-1de3-4a69-a7b0-e203b23d0653",
+      "failureTraceIdWasDrillScrape": false,
+      "jsonLines": 69,
+      "levels": {
+        "ERROR": 3,
+        "INFO": 37,
+        "WARN": 29
+      },
+      "snapshotFailureSample": {
+        "@timestamp": "2026-09-16T00:25:52.556448Z",
+        "ecs": {
+          "version": "8.11"
+        },
+        "error": {
+          "message": "Failed to obtain JDBC Connection",
+          "type": "org.springframework.jdbc.CannotGetJdbcConnectionException"
+        },
+        "log": {
+          "level": "WARN",
+          "logger": "dev.apphub.api.operations.OperationsSnapshotService"
+        },
+        "message": "Operations snapshot: the database read failed; readings stay at their last successful observation and go unknown when stale.",
+        "process": {
+          "pid": 37875,
+          "thread": {
+            "name": "operations-snapshot-refresh"
+          }
+        },
+        "service": {
+          "environment": "production",
+          "name": "apphub-api",
+          "node": {},
+          "version": "0.1.0-SNAPSHOT"
+        },
+        "traceId": "32944e1b-1de3-4a69-a7b0-e203b23d0653"
+      },
+      "snapshotRecoveredSample": {
+        "@timestamp": "2026-09-16T00:28:58.076957Z",
+        "ecs": {
+          "version": "8.11"
+        },
+        "log": {
+          "level": "INFO",
+          "logger": "dev.apphub.api.operations.OperationsSnapshotService"
+        },
+        "message": "Operations snapshot: the database read recovered.",
+        "process": {
+          "pid": 37875,
+          "thread": {
+            "name": "operations-snapshot-refresh"
+          }
+        },
+        "service": {
+          "environment": "production",
+          "name": "apphub-api",
+          "node": {},
+          "version": "0.1.0-SNAPSHOT"
+        },
+        "traceId": "db5736d5-81a0-4b66-baec-182223cc415e"
+      },
+      "startupSample": {
+        "@timestamp": "2026-09-16T00:17:18.208316Z",
+        "ecs": {
+          "version": "8.11"
+        },
+        "log": {
+          "level": "INFO",
+          "logger": "dev.apphub.api.AppHubApiApplication"
+        },
+        "message": "Starting AppHubApiApplication v0.1.0-SNAPSHOT using Java 21.0.12.1 with PID 37875 (/Users/dgjin/dgjinapp/apphub/backend/apphub-api/target/apphub-api-0.1.0-SNAPSHOT.jar started by dgjin in /Users/dgjin/dgjinapp/apphub)",
+        "process": {
+          "pid": 37875,
+          "thread": {
+            "name": "main"
+          }
+        },
+        "service": {
+          "environment": "production",
+          "name": "apphub-api",
+          "node": {},
+          "version": "0.1.0-SNAPSHOT"
+        },
+        "tags": [
+          "COMMONS-LOGGING"
+        ]
+      }
+    },
+    "runner": {
+      "exitCode": 0,
+      "jsonLines": 20,
+      "reconcileSample": {
+        "@timestamp": "2026-09-16T00:33:56.124511Z",
+        "ecs": {
+          "version": "8.11"
+        },
+        "log": {
+          "level": "INFO",
+          "logger": "dev.apphub.runner.RunnerStartup"
+        },
+        "message": "Runner drill-runner reconciled 0 expired lease(s) before claiming work.",
+        "process": {
+          "pid": 41899,
+          "thread": {
+            "name": "main"
+          }
+        },
+        "service": {
+          "environment": "production",
+          "name": "apphub-runner",
+          "node": {},
+          "version": "0.1.0-SNAPSHOT"
+        }
+      }
+    }
+  },
+  "summary": {
+    "checks": 37,
+    "deliveries": [
+      "ApphubBackupMissing:firing",
+      "ApphubBackupMissing:resolved",
+      "ApphubDatabaseUnreachable:firing",
+      "ApphubObservationStale:firing",
+      "ApphubDatabaseUnreachable:resolved",
+      "ApphubObservationStale:resolved"
+    ],
+    "note": "The shipped alertmanager.yml routes to the loopback relay 127.0.0.1:9095; this drill is that relay. Real pager/chat egress is a deployment-side substitution and stays out of scope (see notCovered).",
+    "passed": 37
+  },
+  "ticket": "P6-04",
+  "timeline": [
+    {
+      "at": "2026-09-16T00:17:11Z",
+      "detail": "mysql:8.4 on 127.0.0.1:33308",
+      "event": "mysql container started"
+    },
+    {
+      "at": "2026-09-16T00:17:22Z",
+      "detail": "127.0.0.1:8091, flyway overridden on for the empty drill schema",
+      "event": "apphub-api ready (production profile)"
+    },
+    {
+      "at": "2026-09-16T00:17:22Z",
+      "detail": "127.0.0.1:9095/apphub-alerts",
+      "event": "webhook receiver listening"
+    },
+    {
+      "at": "2026-09-16T00:17:40Z",
+      "detail": "up{job=apphub-api} == 1",
+      "event": "prometheus scraping apphub-api"
+    },
+    {
+      "at": "2026-09-16T00:20:15Z",
+      "detail": "2026-09-16T00:19:45.369Z",
+      "event": "backup-missing: ApphubBackupMissing firing delivered"
+    },
+    {
+      "at": "2026-09-16T00:20:15Z",
+      "detail": "apphub-drill-20260916T002015Z.sql (85505 bytes)",
+      "event": "runbook action: consistent backup written"
+    },
+    {
+      "at": "2026-09-16T00:25:16Z",
+      "detail": "2026-09-16T00:19:45.369Z",
+      "event": "backup-missing: ApphubBackupMissing resolved delivered"
+    },
+    {
+      "at": "2026-09-16T00:25:18Z",
+      "detail": "container state exited",
+      "event": "mysql stopped (fault injected)"
+    },
+    {
+      "at": "2026-09-16T00:25:56Z",
+      "detail": "40s after the stop",
+      "event": "apphub_db_up reports the refusal"
+    },
+    {
+      "at": "2026-09-16T00:28:56Z",
+      "detail": "2026-09-16T00:28:21.67Z",
+      "event": "database-outage: ApphubDatabaseUnreachable firing delivered"
+    },
+    {
+      "at": "2026-09-16T00:28:56Z",
+      "detail": "2026-09-16T00:27:51.67Z",
+      "event": "database-outage: ApphubObservationStale firing delivered"
+    },
+    {
+      "at": "2026-09-16T00:28:58Z",
+      "detail": "recovery action",
+      "event": "mysql restarted"
+    },
+    {
+      "at": "2026-09-16T00:28:59Z",
+      "detail": "2s after the restart",
+      "event": "recovery confirmed"
+    },
+    {
+      "at": "2026-09-16T00:33:54Z",
+      "detail": "2026-09-16T00:28:21.67Z",
+      "event": "database-outage: ApphubDatabaseUnreachable resolved delivered"
+    },
+    {
+      "at": "2026-09-16T00:33:54Z",
+      "detail": "2026-09-16T00:27:51.67Z",
+      "event": "database-outage: ApphubObservationStale resolved delivered"
+    }
+  ],
+  "title": "Monitoring and alerting: alert delivery, handling steps and recovery confirmation exercised with real Prometheus and Alertmanager"
+}

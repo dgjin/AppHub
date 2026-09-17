@@ -1,0 +1,6 @@
+{
+  "name": "AppHub",
+  "description": "AppHub 统一开发平台：整合本地多语言项目自动化管理、CI/CD 部署流水线发布、健康探针监控与多业务统一应用门户中心。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

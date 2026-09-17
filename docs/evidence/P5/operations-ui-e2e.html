@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P5-05 · 运维 UI 端到端走查报告</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif; margin: 0; background: #0f1117; color: #d8dee9; }
+  main { max-width: 1160px; margin: 0 auto; padding: 32px 24px 96px; }
+  h1 { font-size: 1.55rem; margin: 0 0 4px; }
+  h2 { font-size: 1.12rem; margin-top: 2.4rem; border-bottom: 1px solid #2a3040; padding-bottom: .35rem; }
+  h3 { font-size: .98rem; margin-top: 1.4rem; color: #b9c3d1;}
+  p, li { line-height: 1.6; font-size: .92rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .84rem; margin: 10px 0 18px; }
+  th, td { border: 1px solid #2a3040; padding: 6px 9px; text-align: left; vertical-align: top; }
+  th { background: #171b26; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .84em; color: #9fd0ff; word-break: break-all; }
+  .hash { font-size: .7rem; color: #7f8b9d; }
+  .meta { color: #8b95a7; font-size: .84rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px;}
+  .gallery figure { margin: 0; background: #151924; border: 1px solid #2a3040; border-radius: 10px; padding: 8px; }
+  .gallery img { width: 100%; border-radius: 6px; display: block; background: #000; }
+  .gallery figcaption { font-size: .76rem; margin-top: 7px; color: #9aa5b5; line-height: 1.45; }
+  .badge { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .72rem; border: 1px solid; margin-right: 4px; white-space: nowrap;}
+  .ok { color: #7ee2a8; border-color: #2f6f4f; background: #12251b; }
+  .warn { color: #ffd479; border-color: #6f5a22; background: #251f10; }
+  .bad { color: #ff9d9d; border-color: #6f2a2a; background: #251012; }
+  .note { color: #9aa5b5; font-size: .85rem; }
+  blockquote { border-left: 3px solid #33405a; margin: 8px 0; padding: 2px 14px; color: #aab6c6; font-size: .88rem;}
+</style>
+</head>
+<body>
+<main>
+<h1>P5-05 · 运维 UI 端到端走查报告</h1>
+<p class="meta">
+stage: <code>P5-05</code> · status: <span class="badge ok">passed-automated</span> · recordedAt: <code>2026-09-15T12:05:00+00:00</code><br>
+executor: Qoder automated walkthrough（三轮浏览器子代理在真实 dev 栈上执行，非人类复核）<br>
+workspace: <code>/Users/dgjin/dgjinapp/apphub</code> · 结构化走查记录: <a href="p505-e2e-walkthrough.json">p505-e2e-walkthrough.json</a>
+</p>
+
+<blockquote>
+<b>passed-automated 的含义</b>：本阶段主面已具备真实环境自动化走查证据，<b>不是</b>人类审批、上线授权或外部验收。人类审批与外部验收保持 null，正式切换与旧服务退役必须另行获得用户明确授权。
+</blockquote>
+
+<h2>1. 范围与结论</h2>
+<p>门禁条件（<code>docs/acceptance.md</code> P5-05）：任务、服务、日志、健康、部署/回滚/清理 UI 显示真实阶段/错误/UNKNOWN；单次命令终端仅触发受控任务，不宣称 PTY；敏感操作确认与审计关联可验证。</p>
+<ul>
+  <li>以上主面已在真实 dev 栈（隔离 MySQL 8.4 + 重建后的 API jar + Vite dev server）中逐面走查，共 <b>3 轮</b>子代理执行、<b>25 张</b>截图归档（<code>shots/p505-*</code>，含 <span class="badge ok">视图面</span> 与 viewer 负路径）。</li>
+  <li>走查发现并修复 <b>2 个真实前端缺陷</b>（均以运行时证据定位）：日志页签缺少所选任务的存储态面板（承诺的 traceId/审计关联无载体）；toast 与弹窗遮罩同为 <code>z-50</code> 且弹窗 DOM 在后，弹窗内提交的反馈被遮罩盖住。两处修复均有源码级守护用例与新截图验证。</li>
+  <li><b>审计关联三方核验通过</b>：截图 traceId ↔ <code>execution_jobs</code> ↔ <code>audit_events</code> 逐项一致（清理确认 <code>4f0759a5…</code>；回滚 <code>1878c725…</code>；7 条健康检查任务/审计一一对应）。</li>
+  <li><b>诚实状态面</b>：UNKNOWN 任务显示 <code>RUNNER_TYPE_UNSUPPORTED</code> 冻结解释（无副作用声明）；QUEUED 显示真实队列态；409 PROJECT_BUSY 显示服务端原文与错误 traceId；终端明确声明非 PTY、受保护类别拒绝并指向专用流程。</li>
+</ul>
+
+<h2>2. 环境与数据来源（诚实声明）</h2>
+<table>
+<tr><th>项目</th><th>值</th></tr>
+<tr><td>隔离数据库</td><td>MySQL 8.4 于 <code>127.0.0.1:33306</code>（colima profile <code>apphub</code>，容器 <code>apphub-dev-mysql</code>）；未触碰共享 <code>:3306</code></td></tr>
+<tr><td>API 进程</td><td><code>127.0.0.1:8081</code>（pid 3965，P5-05 实现后重建的 jar；env <code>.local/api-runtime.env</code>，状态目录 <code>.local/api-state/</code>）；未触碰旧服务 <code>127.0.0.1:3000</code></td></tr>
+<tr><td>前端</td><td>Vite dev server <code>localhost:5174</code>，同源代理 <code>/api/v1 → 127.0.0.1:8081</code>（遗留的 5173 IPv6-only 监听未触碰）</td></tr>
+<tr><td>走查账户</td><td><code>admin</code>（app_users #1，ADMIN）与 <code>e2e-viewer</code>（app_users #4，项目 #1 的 OPERATOR，无部署能力）；凭据仅存于 <code>.local/api.env</code> / <code>.local/e2e-viewer.env</code>，不写入证据</td></tr>
+</table>
+<h3>夹具披露（直写开发库 <code>.local/p505-e2e/seed-ui-fixtures.py</code>，UI 未改动任何夹具行）</h3>
+<ul>
+  <li><code>execution_jobs #4</code>（CLEANUP / UNKNOWN / <code>RUNNER_TYPE_UNSUPPORTED</code> / traceId <code>p505-fixture-cleanup-frozen</code>）：镜像 Runner 领取未实现类型时的冻结语义，用于在 UI 呈现真实 UNKNOWN 形态而非模拟态。</li>
+  <li><code>service_instances #2</code>（STOPPED / health UNKNOWN）：呈现"已停止、尚未检查"的概览面板。</li>
+  <li><code>execution_jobs #3</code>（DEPLOY / SUCCEEDED / traceId <code>p505-e2e-history</code>）+ <code>deployments #2</code> + release #1（<code>e2e-p505</code>）：部署历史与日志页签默认选中的真实行。</li>
+  <li>其余全部数据——清理计划 #3、任务 #5–#13、deployment #1/#3、审计行 #136–#149——均为走查期间经真实 <code>/api/v1</code> 产生的副作用，<b>未伪装、未回滚</b>（含下述缺陷副作用序列）。</li>
+</ul>
+
+<h2>3. 走查轮次与修复清单</h2>
+<h3>轮次 A — admin 全流程（修复前基线）</h3>
+<p>登录 → 概览实例面板 → 日志页签任务列表 → 清理冻结计划 → 清理确认 → 二次清理 409 → 回滚双步提交 → 健康检查 → 发布双步取消 → 终端页签说明 → 终端抽屉拒绝 → 部署管理视图。发现缺陷 #1 并定点核实：</p>
+<blockquote>日志页签点击任务行仅固定日志来源，无任何存储态面板——而部署历史的注释与页签文案（"任务记录里的 traceId 可用于关联审计条目"）承诺了该关联；DOM 扫描确认 traceId/详情面板完全缺失。</blockquote>
+
+<h3>轮次 B — 修复后补拍（admin）</h3>
+<p>验证缺陷 #1 修复（任务 #3 默认面板、任务 #4 UNKNOWN 面板与 traceId）；同时以运行时探针（<code>document.elementFromPoint</code>）证明缺陷 #2：弹窗内提交健康检查后 toast 中心点命中的是遮罩层——即反馈不可见。该轮重试产生任务 <b>#8–#12</b>（真实副作用与审计行，如实保留）。</p>
+
+<h3>轮次 C — toast 修复验证 + viewer 负路径</h3>
+<p>弹窗内再次提交健康检查（任务 <b>#13</b>），toast 在遮罩之上可见（缺陷 #2 修复生效）；随后以 <code>e2e-viewer</code> 走查负路径：项目范围（12 行任务列表，无 root 扫描）、回滚 403（toast+红框双呈现）、清理 403（仅红框）、成员 403（诚实面板）。</p>
+
+<h3>修复清单（全部落在源码层，未放宽任何断言）</h3>
+<table>
+<tr><th>#</th><th>缺陷</th><th>修复</th><th>验证</th></tr>
+<tr>
+<td>1</td>
+<td>日志页签无任务存储态面板，traceId/审计关联无载体</td>
+<td><code>src/components/ProjectDetailModal.tsx</code>：引入共享 <code>JobStatusPanel</code>，在日志块上方渲染 <code>{selectedJobId && &lt;JobStatusPanel jobId={selectedJobId} /&gt;}</code>，与清理控制台同源；守护用例 <code>src/components/task-log-wiring.test.ts</code>（3 项，源码级）</td>
+<td>轮次 B 截图 <code>p505-03</code>（#4 UNKNOWN + traceId <code>p505-fixture-cleanup-frozen</code>）、<code>p505-14</code>（#6 + traceId <code>1878c725…</code>）；vitest 全绿</td>
+</tr>
+<tr>
+<td>2</td>
+<td>toast 与弹窗遮罩同层（<code>z-50</code>）且弹窗 DOM 在后，弹窗内提交的反馈被遮盖</td>
+<td><code>src/App.tsx</code>：toast 容器提升至 <code>z-[60]</code>（含原因注释）；守护用例 <code>src/components/overlay-layers.test.ts</code> 解析两处 z 值并断言 toast &gt; modal</td>
+<td>轮次 C 截图 <code>p505-11b</code>（任务 #13 的 toast 在遮罩之上可见）；vitest 全绿</td>
+</tr>
+</table>
+
+<h2>4. 逐面证据</h2>
+<table>
+<tr><th>面</th><th>观察（真实阶段/错误/UNKNOWN）</th><th>截图</th></tr>
+<tr><td>概览 · 运行实例</td><td>实例 #2 显示 STOPPED / 尚未检查（health UNKNOWN），非伪造值</td><td><code>p505-01</code></td></tr>
+<tr><td>日志页签 · 任务列表</td><td>真实任务行 + 默认选中 #3 SUCCEEDED（含 traceId <code>p505-e2e-history</code> 面板与空日志态）</td><td><code>p505-02</code>, <code>p505-02b</code>, <code>p505-13</code>, <code>p505-13c</code></td></tr>
+<tr><td>日志页签 · UNKNOWN 任务</td><td>#4 显示 UNKNOWN 存储态 + <code>RUNNER_TYPE_UNSUPPORTED</code> 冻结解释（"没有任何实际副作用发生"）+ traceId</td><td><code>p505-03</code></td></tr>
+<tr><td>日志页签 · 回滚任务</td><td>#6 ROLLBACK 详情含 traceId <code>1878c725…</code>（与审计 #138 同值）</td><td><code>p505-14</code></td></tr>
+<tr><td>清理缓存</td><td>冻结计划预览（plan #3、<code>sha256:fa2ee9…</code>、78 B、前置条件）→ 确认生成任务 #5 QUEUED + traceId；二次尝试真实 409 <code>PROJECT_BUSY</code>（成因即 #5 自身）</td><td><code>p505-06</code>, <code>p505-07</code>, <code>p505-08</code></td></tr>
+<tr><td>部署 / 回滚</td><td>部署历史 #2 SUCCEEDED / #1 CANCELLED；回滚双步确认 → 提交成功 toast（目标 1、release 1、任务 6、QUEUED）+ 历史新行；发布双步取消不产生任务</td><td><code>p505-05</code>, <code>p505-09</code>, <code>p505-10</code>, <code>p505-12</code></td></tr>
+<tr><td>健康检查</td><td>目标卡片提交（任务 #7）；修复后提交（任务 #13）toast 可见</td><td><code>p505-11</code>, <code>p505-11b</code></td></tr>
+<tr><td>终端</td><td>页签与抽屉均声明"受控任务、非交互式 PTY"；控制台拒绝受保护类别（deploy-build / DEPLOY）并指向专用流程</td><td><code>p505-15</code>, <code>p505-16</code>, <code>p505-17a</code></td></tr>
+<tr><td>部署管理视图</td><td>NAV 视图渲染真实目标与状态，与应用内部署页签同源</td><td><code>p505-18</code></td></tr>
+<tr><td>viewer 负路径</td><td>任务范围收窄（无 root 扫描行、审计入口 ADMIN-only）；回滚 403（toast+红框）；清理 403（红框）；成员 403 诚实面板</td><td><code>p505-v01</code>–<code>v04</code>, <code>v02b</code></td></tr>
+</table>
+
+<h2>5. 审计关联核验（截图 ↔ DB ↔ 审计）</h2>
+<table>
+<tr><th>操作</th><th>截图 traceId</th><th>execution_jobs</th><th>audit_events</th></tr>
+<tr><td>清理确认</td><td><code>4f0759a5-5978-4b24-9a2c-d5713ee62f1d</code></td><td>#5 CLEANUP QUEUED</td><td>#137 CLEANUP_CONFIRM（plan 3）</td></tr>
+<tr><td>回滚提交</td><td><code>1878c725-2c43-4bf4-b838-e1e365b6adb2</code></td><td>#6 ROLLBACK QUEUED</td><td>#138 ROLLBACK_QUEUE（target 1）</td></tr>
+<tr><td>健康检查 ×7</td><td>7 条 traceId（#7–#13）</td><td>#7–#13 HEALTH_CHECK QUEUED</td><td>#139/141/142/143/145/146/147 一一对应</td></tr>
+<tr><td>清理计划创建</td><td>—</td><td>cleanup_plans #3</td><td>#136 CLEANUP_PLAN_CREATE</td></tr>
+<tr><td>viewer 登录</td><td>—</td><td>—</td><td>#149 AUTH_LOGIN（actor #4）</td></tr>
+</table>
+<p class="note">核验时点 <code>2026-09-15T12:01Z</code>；查询经 <code>docker --context colima-apphub exec apphub-dev-mysql mysql -uapphub_api apphub</code>。deployments 现存 3 行：#1 DEPLOY CANCELLED（job 2）、#2 DEPLOY SUCCEEDED（job 3 / release 1）、#3 ROLLBACK QUEUED（job 6）——与部署历史截图一致。</p>
+
+<h2>6. 自动化回归证据</h2>
+<table>
+<tr><th>证据</th><th>结果</th><th>说明</th></tr>
+<tr><td><a href="p505-vitest-full.xml">p505-vitest-full.xml</a> <span class="hash">sha256 f48881a9…806494</span></td><td><span class="badge ok">119/119 passed</span></td><td>10 套件全量前端回归（含本次两处修复的守护用例 <code>overlay-layers</code> / <code>task-log-wiring</code>）；<code>tsc --noEmit</code> 退出码 0；摘要 <a href="p505-vitest-full.json">p505-vitest-full.json</a></td></tr>
+<tr><td><a href="operations-query-api-tests.xml">operations-query-api-tests.xml</a></td><td><span class="badge ok">5/5 passed</span></td><td>JobQueryHttpIntegrationTest（成员范围/root 扫描 ADMIN/404 语义）+ DeploymentQueryHttpIntegrationTest（历史嵌入 Release/provenance）</td></tr>
+<tr><td><a href="macos-full-tests.xml">macos-full-tests.xml</a> <span class="hash">sha256 fd3c40a5…421016</span></td><td><span class="badge ok">12,767 passed</span></td><td>P5-05 收尾后端全量回归复跑（core 12,619 / API 87 / Runner 61，0 失败/0 错误/0 跳过，<code>BUILD SUCCESS</code>，7:44 min）；含上表 5 项，50 份原始报告 SHA-256 记于同名 <code>.json</code>；契约与工具回归同批通过（tools 119 项 OK、<code>check-openapi.py</code> PASS、Redocly lint 有效）</td></tr>
+<tr><td><a href="operations-query-ui-tests.xml">operations-query-ui-tests.xml</a></td><td><span class="badge ok">49/49 passed</span></td><td>P5-05 实现期的定向前端用例（jobs/deployments 契约、任务面板、双步确认）</td></tr>
+</table>
+
+<h2>7. 诚实披露与未覆盖</h2>
+<ul>
+  <li><b>Runner 无独立驱动进程</b>：非 Web 应用启动即 reconcile 后退出，任务 #5–#13 停留 QUEUED；UI 如实渲染该存储态（队列真实存在、只是未被消费）。CLEANUP/ROLLBACK/HEALTH_CHECK 的"执行面"因此不在本轮走查范围内。</li>
+  <li><b>健康检查重试序列（#8–#12）</b>：由缺陷 #2 引起（提交成功但反馈不可见→重试），每笔均为真实副作用与审计行；序列如实保留，未作修饰。#13 为修复验证提交。</li>
+  <li><b>终端控制台成功路径未覆盖</b>：契约无脚本创建端点，且现有脚本（deploy-build / deploy-start）均属受保护类别，控制台仅接受 GENERAL 脚本；已覆盖的是拒绝路径（<code>p505-17a</code>）与非 PTY 声明。</li>
+  <li>14:32–14:36 归档的 8 张旧截图由重建前的 jar 产生（全为失败态），已从证据目录移除并备份至 <code>.local/p505-deprecated-backup/</code>；本报告全部截图来自当前构建。</li>
+  <li><code>p505-02</code> 与放弃的独立空日志态截图字节相同（截图工具重复帧），空日志态由 <code>p505-02</code> 同框承载，不作伪变体。</li>
+  <li>fullPage 截图对 fixed 元素（导航栏/toast）存在重复渲染伪影，属截图工具行为，非产品缺陷。</li>
+  <li>viewer 清理 403 仅红框、回滚 403 为 toast+红框——呈现差异按现状接受，未改 UI。</li>
+  <li>未覆盖：终端成功提交；任务"执行面"（见上）；服务启停操作（仅只读展示）；跨浏览器渲染；多任务下 2s 轮询的负载测量。</li>
+  <li>全程未触碰旧服务 <code>:3000</code> 与共享 MySQL <code>:3306</code>。</li>
+</ul>
+
+<h2>8. 截图画廊（25 张，SHA-256 见 JSON）</h2>
+<div class="gallery">
+<figure><img src="shots/p505-01-overview-instances.png" alt=""><figcaption>p505-01 概览：实例 #2 STOPPED / 尚未检查</figcaption></figure>
+<figure><img src="shots/p505-02-jobs-list.png" alt=""><figcaption>p505-02 日志页签：任务列表 + #3 选中 + 空日志态</figcaption></figure>
+<figure><img src="shots/p505-02b-jobs-default-panel.png" alt=""><figcaption>p505-02b 修复后：#3 默认面板（traceId p505-e2e-history）</figcaption></figure>
+<figure><img src="shots/p505-03-job-cleanup-unknown.png" alt=""><figcaption>p505-03 修复后：#4 UNKNOWN 面板 + 冻结解释 + traceId</figcaption></figure>
+<figure><img src="shots/p505-05-deploy-history.png" alt=""><figcaption>p505-05 部署历史：#2 SUCCEEDED / #1 CANCELLED</figcaption></figure>
+<figure><img src="shots/p505-06-cleanup-frozen-plan.png" alt=""><figcaption>p505-06 清理：冻结计划 #3 预览</figcaption></figure>
+<figure><img src="shots/p505-07-cleanup-confirmed.png" alt=""><figcaption>p505-07 清理确认：任务 #5 QUEUED + traceId 4f0759a5…</figcaption></figure>
+<figure><img src="shots/p505-08-cleanup-409-busy.png" alt=""><figcaption>p505-08 二次清理：真实 409 PROJECT_BUSY</figcaption></figure>
+<figure><img src="shots/p505-09-rollback-step2.png" alt=""><figcaption>p505-09 回滚：第二步确认面板</figcaption></figure>
+<figure><img src="shots/p505-10-rollback-submitted.png" alt=""><figcaption>p505-10 回滚提交成功：任务 6 QUEUED + 历史新行</figcaption></figure>
+<figure><img src="shots/p505-11-health-check-submitted.png" alt=""><figcaption>p505-11 健康检查提交（任务 #7）</figcaption></figure>
+<figure><img src="shots/p505-11b-toast-over-modal.png" alt=""><figcaption>p505-11b 修复验证：toast 在遮罩之上（任务 #13）</figcaption></figure>
+<figure><img src="shots/p505-12-deploy-step2-cancelled.png" alt=""><figcaption>p505-12 发布双步取消：零任务产生</figcaption></figure>
+<figure><img src="shots/p505-13-jobs-all-rows.png" alt=""><figcaption>p505-13 日志页签：完整任务列表</figcaption></figure>
+<figure><img src="shots/p505-13c-jobs-scrolled.png" alt=""><figcaption>p505-13c 任务列表滚动到底</figcaption></figure>
+<figure><img src="shots/p505-14-job-rollback-detail.png" alt=""><figcaption>p505-14 #6 ROLLBACK 详情（traceId 1878c725…）</figcaption></figure>
+<figure><img src="shots/p505-15-terminal-tab-note.png" alt=""><figcaption>p505-15 终端页签：非 PTY 声明</figcaption></figure>
+<figure><img src="shots/p505-16-terminal-drawer.png" alt=""><figcaption>p505-16 终端抽屉：受控任务控制台</figcaption></figure>
+<figure><img src="shots/p505-17a-terminal-refused.png" alt=""><figcaption>p505-17a 控制台拒绝：受保护类别（DEPLOY）</figcaption></figure>
+<figure><img src="shots/p505-18-deployment-manager.png" alt=""><figcaption>p505-18 部署管理视图</figcaption></figure>
+<figure><img src="shots/p505-v01-viewer-jobs-scope.png" alt=""><figcaption>p505-v01 viewer：任务范围收窄 + 审计 ADMIN-only</figcaption></figure>
+<figure><img src="shots/p505-v02-viewer-rollback-403.png" alt=""><figcaption>p505-v02 viewer 回滚 403：toast 呈现</figcaption></figure>
+<figure><img src="shots/p505-v02b-viewer-rollback-403-redbox.png" alt=""><figcaption>p505-v02b viewer 回滚 403：红框呈现</figcaption></figure>
+<figure><img src="shots/p505-v03-viewer-cleanup-403.png" alt=""><figcaption>p505-v03 viewer 清理 403：仅红框</figcaption></figure>
+<figure><img src="shots/p505-v04-viewer-members-403.png" alt=""><figcaption>p505-v04 viewer 成员 403：诚实面板</figcaption></figure>
+</div>
+
+<h2>9. 代码校验哈希（uiCodeChecksums）</h2>
+<p class="meta">与 <code>p505-e2e-walkthrough.json</code> 一致；两处修复后的文件与守护用例：</p>
+<ul>
+<li><code>src/App.tsx</code> <span class="hash">196509240bfcafd2441e4ae180936860fbf18a66ee51dab2d19ce238aba1dfb4</span></li>
+<li><code>src/components/ProjectDetailModal.tsx</code> <span class="hash">ec78937486510e2168fb8947f0d16e6927336279aa6b97fa4afa7f7ef9a9b28d</span></li>
+<li><code>src/components/JobStatusPanel.tsx</code> <span class="hash">a7c031da2d45716453ec128cd6221831a072b75a54a56da6af06f0b64340cd83</span></li>
+<li><code>src/components/TerminalDrawer.tsx</code> <span class="hash">b5d0235919f819b6845e406ffec65394a867aa13d2d2153b6272878d3bc4d87f</span></li>
+<li><code>src/components/DeploymentManagerView.tsx</code> <span class="hash">e0f8529581fb539c8bcd09c458f79d64ad73aae8d068c156f645f95e17641833</span></li>
+<li><code>src/components/CleanCacheModal.tsx</code> <span class="hash">26c6c2885efd656f651168e4863f819c3515e6c1bf761ef1c389299c74f25e1b</span></li>
+<li><code>src/components/Navbar.tsx</code> <span class="hash">16ef2e2c9d9fe49561559f553e5dc0bbd362b65abafbdaee1bf6f1f28819a6d8</span></li>
+<li><code>src/components/overlay-layers.test.ts</code> <span class="hash">832f39be7f1927200c539bebc713661aa52f573c42a255b86532531a684ec987</span></li>
+<li><code>src/components/task-log-wiring.test.ts</code> <span class="hash">f806dca286cf9b1498a5d268a234c48605ed6570205380bc76cac3e152d2313f</span></li>
+</ul>
+</main>
+</body>
+</html>

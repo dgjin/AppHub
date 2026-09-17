@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-09-14T01:27:25.332215+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.api.execution.JobLogHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.execution.JobLogHttpIntegrationTest.xml",
+      "sha256": "58e45f27fa5ffcf388daa22189f32f58dc297115a02752b6b306cf7c84b3e50c"
+    }
+  ],
+  "totals": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

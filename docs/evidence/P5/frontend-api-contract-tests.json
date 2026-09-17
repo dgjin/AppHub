@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-09-14T16:48:15.783012+00:00",
+  "environment": "macOS 27.0 (aarch64) / Node v22.23.1 / vitest 3.2.7 / jsdom 26.1.0",
+  "selectedSuites": [
+    "src/api/client.test.ts",
+    "src/api/endpoints.test.ts",
+    "src/api/session.test.ts",
+    "src/api/legacy-api-guard.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "TEST-frontend-api-contract.xml",
+      "sha256": "3f7e804aadabcd4c3d638657b81dfdb7d0da1bc63a4131bbbc287409c0766f3e"
+    }
+  ],
+  "totals": {
+    "tests": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

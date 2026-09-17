@@ -1,0 +1,75 @@
+{
+  "acceptanceId": "P0-01",
+  "status": "implementation-reviewed",
+  "scope": "Document design review only; not implementation or external acceptance",
+  "executor": "Qoder automated implementation review",
+  "reviewedAt": "2026-09-13T15:30:42Z",
+  "humanApproval": null,
+  "externalAcceptance": null,
+  "method": "Read all four authorized baseline documents; compare technology, component, environment, trust and scope constraints; execute read-only Python document assertions.",
+  "documents": ["docs/architecture.md", "docs/acceptance.md", "docs/contracts/http-api.md", "docs/contracts/data-model.md"],
+  "baselineComparisons": [
+    {"expected": "Retain React/Vite", "observed": "architecture sections 1/2, acceptance P0-01/P5-01 retain src frontend", "result": "document-aligned"},
+    {"expected": "Java 21 target, Spring Boot 4.0.8, MySQL 8.4 LTS", "observed": "architecture section 1 and acceptance P1-01/P1-02/P2-02 retain fixed versions; host runtime does not replace Linux validation", "result": "document-aligned"},
+    {"expected": "Exactly three Maven modules, JPA/Flyway and independent Runner", "observed": "architecture section 2 names core/api/runner; Runner cannot migrate schema or manage accounts", "result": "document-aligned"},
+    {"expected": "Loopback API and same-origin proxy", "observed": "architecture section 1 and HTTP common rules retain 127.0.0.1:8081 and /api/v1; existing 3000/3306 protected", "result": "document-aligned"},
+    {"expected": "Display environments separated from API/DB and execution driver", "observed": "All four documents map dev/staging/prod to DEVELOPMENT/STAGING/PRODUCTION; LOCAL_PROCESS/CONTAINER is independent", "result": "document-aligned"},
+    {"expected": "No scope expansion or P1 implementation in this review", "observed": "Version/plan tables support existing baseline capabilities; AppUser interface retained; no source edit or database command issued by this review", "result": "review-scope-limited"}
+  ],
+  "documentAssertions": {
+    "executedAt": "2026-09-13T15:29:36.786821+00:00",
+    "tool": "python3 via Bash, inline read-only pathlib/re/json assertions",
+    "exitCode": 0,
+    "scope": "Text presence, uniqueness and formatting assertions; not behavioral tests or formal OpenAPI/SQL validation",
+    "assertionCount": 23,
+    "matrixRows": 63,
+    "httpMethodPathPairs": 60,
+    "checks": {
+      "environment_mapping_all_four": true,
+      "session_limits_all_four": true,
+      "live_revocation_all_four": true,
+      "architecture_table_names": true,
+      "project_hash_and_job_index": true,
+      "script_endpoints_and_ids": true,
+      "file_secret_separation": true,
+      "cleanup_two_step": true,
+      "version_pinning_composite_fk": true,
+      "active_release_pointer_retained": true,
+      "p1_p2_authorization_separation": true,
+      "matrix_63_unique_ids": true,
+      "all_future_stages_pending": true,
+      "seven_p0_evidence_paths": true,
+      "every_requirement_has_evidence": true,
+      "original_p1_contract_gate_preserved": true,
+      "all_eight_adrs_and_status": true,
+      "legacy_risk_sources_listed": true,
+      "environment_facts_and_limits": true,
+      "no_false_acceptance": true,
+      "no_trailing_whitespace": true,
+      "closed_code_fences": true,
+      "unique_method_path_pairs": true
+    },
+    "reproduction": [
+      "Read the four documents as UTF-8 with Python pathlib; assert each contains dev/staging/prod, DEVELOPMENT/STAGING/PRODUCTION, 30 分钟, 8 小时, and 实时撤销 or 实时撤权.",
+      "Compare architecture table names against data-model rows for app_users/project_scripts/user_favorites/script_versions/secret_versions/config_version_secret_refs/cleanup_plans; assert (root_id,path_hash) and (status,created_at,id) in both, and available_at absent.",
+      "Inspect HTTP method/path rows for script CRUD/versions, scriptId/parameters-only runs/commands, separated files/config-versions/secrets, and two-step cleanup; reject the former {command,timeoutSeconds} payload. Check composite FK and immutable clauses in data-model plus active_release_id in all four documents.",
+      "Parse acceptance rows matching ^\\| P[0-7]-\\d{2} \\|; assert 63 unique IDs, seven P0 evidence references, every row has an E/Pn path, and all P1-P7 rows pending; verify P1 framework/P2 real project API integration and unchanged OpenAPI controller-test requirement.",
+      "Assert ADR-01 through ADR-08 and accepted by implementation baseline; verify legacy source ranges, current environment caveats and null human/external approval language. Check no trailing whitespace and even Markdown code fences; expand HTTP comma-separated methods and assert 60 unique method/path pairs."
+    ]
+  },
+  "sourceBoundaryObservations": {
+    "method": "SHA-256 of sorted relative-path/hash JSON for server.ts plus src/backend .ts/.tsx/.java/.xml/.sql and mvnw, excluding target directories; read-only, not a full repository snapshot",
+    "before": {"observedAt": "2026-09-13T15:07:17.163037+00:00", "fileCount": 62, "manifestSha256": "9f126cce7ef46a67c8f123ae548cd5ff6083825824b9e6e74453d5dec64e726c"},
+    "after": {"observedAt": "2026-09-13T15:30:07.538672+00:00", "fileCount": 72, "manifestSha256": "a1a24ac5fea4b40eca1e410290b761801f2b65b31b2d77f72b5d1d3be9732443"},
+    "wholeSelectionUnchanged": false,
+    "finding": "Source selection changed concurrently outside this review's edits; no attribution or implementation acceptance inferred. Do not claim the entire workspace remained unchanged. Existing docs/evidence/P1 was observed and left untouched.",
+    "selectedHashesUnchangedAtBothObservations": {
+      "server.ts": "7ef2fe364df7ebcdccd1ad550da2d205d940818df48e91e29deeefd73c9e7ddf",
+      "src/App.tsx": "b67ad65eab89abb61b244815d17529f7e06bf2b4afc363824b1da5adb674fc4e",
+      "src/components/ProjectDetailModal.tsx": "5d8e032ef97d36fe480bcf9d8645047d1ec5d366ecca474d6e92ba6fbd8e75c2",
+      "backend/apphub-core/src/main/java/dev/apphub/core/identity/AppUser.java": "021c9ddd2eb4fa024c36b82d03b04727d82d6a10987f2497b4f97ea891f27720"
+    }
+  },
+  "notExecuted": ["Maven/frontend build", "application tests", "OpenAPI lint", "SQL/Flyway validation", "database start or connection", "Linux runtime test", "external/human approval"],
+  "checksumManifest": "docs/evidence/index.json"
+}

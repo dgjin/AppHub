@@ -1,0 +1,31 @@
+table,migration,entity_class,hibernate_validate,constraint_tests
+SPRING_SESSION,V2,none,no-entity,p2-02 ProjectSchemaMySqlTest
+SPRING_SESSION_ATTRIBUTES,V2,none,no-entity,p2-02 ProjectSchemaMySqlTest
+app_users,V1,AppUser,yes,p2-01 entity + p1 identity tests
+audit_events,V1,AuditEvent,yes,p2-01 entity + p1 identity tests
+cleanup_plan_items,V4,CleanupPlanItem,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+cleanup_plans,V4,CleanupPlan,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+config_version_secret_refs,V4,ConfigVersionSecretRef,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+config_versions,V4,ConfigVersion,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+deployment_targets,V4,DeploymentTarget,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+deployments,V4,Deployment,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+execution_jobs,V4,ExecutionJob,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+legacy_imports,V4,LegacyImport,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+legacy_project_mappings,V4,LegacyProjectMapping,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+legacy_records,V4,LegacyRecord,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+portal_configs,V4,PortalConfig,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+project_configs,V4,ProjectConfig,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+project_member_capabilities,V4,ProjectMemberCapability,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+project_members,V4,ProjectMember,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+project_roots,V4,ProjectRoot,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+project_scripts,V4,ProjectScript,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+project_secrets,V4,ProjectSecret,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+project_tags,V4,ProjectTag,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+projects,V4,Project,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+releases,V4,Release,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+runner_instances,V4,RunnerInstance,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+script_versions,V4,ScriptVersion,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+secret_versions,V4,SecretVersion,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+service_instances,V4,ServiceInstance,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+tags,V4,Tag,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest
+user_favorites,V4,UserFavorite,yes,p2-01 entity test + p2-02 ProjectSchemaMySqlTest

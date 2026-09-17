@@ -1,0 +1,7 @@
+== negative case A: truncated surefire dir vs real expectations ==
+REFUSING CI PASS: expected 55 surefire reports, found 1
+exit=1
+
+== negative case B: needs JSON with a failed required job ==
+REFUSING CI PASS: required jobs did not succeed: frontend=failure, e2e=skipped
+exit=1

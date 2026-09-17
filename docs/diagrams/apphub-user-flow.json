@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "mode": "flowchart",
+  "template_type": "flowchart",
+  "style": 1,
+  "quality_profile": "showcase",
+  "width": 1200,
+  "height": 900,
+  "title": "apphub 用户操作流程图",
+  "subtitle": "20 个操作步骤按执行顺序串联 · 琥珀色判定节点失败时走红色分支",
+  "containers": [
+    { "id": "col1", "x": 40, "y": 120, "width": 250, "height": 636, "label": "① 进入平台 · STEP 01–05" },
+    { "id": "col2", "x": 330, "y": 120, "width": 250, "height": 636, "label": "② 登记与脚本 · STEP 06–10" },
+    { "id": "col3", "x": 620, "y": 120, "width": 250, "height": 636, "label": "③ 配置与部署 · STEP 11–15" },
+    { "id": "col4", "x": 910, "y": 120, "width": 250, "height": 636, "label": "④ 验收与门户 · STEP 16–20" }
+  ],
+  "nodes": [
+    { "id": "u01", "kind": "rect", "x": 60, "y": 150, "width": 210, "height": 64, "type_label": "STEP 01", "label": "打开平台", "sublabel": "浏览器访问，未登录跳转登录页", "fill": "#eff6ff", "stroke": "#3b82f6", "flat": true },
+    { "id": "u02", "kind": "rect", "x": 60, "y": 280, "width": 210, "height": 64, "type_label": "STEP 02", "label": "输入账号密码", "sublabel": "登录表单提交账号与密码", "fill": "#eff6ff", "stroke": "#3b82f6", "flat": true },
+    { "id": "u03", "kind": "rect", "x": 60, "y": 410, "width": 210, "height": 64, "type_label": "STEP 03", "label": "登录校验", "sublabel": "密码策略校验，失败提示重试", "fill": "#fffbeb", "stroke": "#d97706", "flat": true },
+    { "id": "u04", "kind": "rect", "x": 60, "y": 540, "width": 210, "height": 64, "type_label": "STEP 04", "label": "进入工作台", "sublabel": "按角色加载项目列表与门户", "fill": "#eff6ff", "stroke": "#3b82f6", "flat": true },
+    { "id": "u05", "kind": "rect", "x": 60, "y": 670, "width": 210, "height": 64, "type_label": "STEP 05", "label": "选择目标项目", "sublabel": "在列表中打开待操作项目", "fill": "#eff6ff", "stroke": "#3b82f6", "flat": true },
+
+    { "id": "u06", "kind": "rect", "x": 350, "y": 670, "width": 210, "height": 64, "type_label": "STEP 06", "label": "登记项目根目录", "sublabel": "ADMIN 提交扫描根，须在白名单内", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "u07", "kind": "rect", "x": 350, "y": 540, "width": 210, "height": 64, "type_label": "STEP 07", "label": "触发扫描", "sublabel": "对根目录发起扫描，202 受理", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "u08", "kind": "rect", "x": 350, "y": 410, "width": 210, "height": 64, "type_label": "STEP 08", "label": "扫描任务排队", "sublabel": "当前无执行者，任务保持 QUEUED", "fill": "#fef2f2", "stroke": "#dc2626", "flat": true },
+    { "id": "u09", "kind": "rect", "x": 350, "y": 280, "width": 210, "height": 64, "type_label": "STEP 09", "label": "注册脚本", "sublabel": "注册脚本定义与首版内容", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "u10", "kind": "rect", "x": 350, "y": 150, "width": 210, "height": 64, "type_label": "STEP 10", "label": "追加脚本版本", "sublabel": "版本追加，历史版本不可变", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+
+    { "id": "u11", "kind": "rect", "x": 640, "y": 150, "width": 210, "height": 64, "type_label": "STEP 11", "label": "编辑配置", "sublabel": "强 If-Match 编辑，冲突需重载", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "u12", "kind": "rect", "x": 640, "y": 280, "width": 210, "height": 64, "type_label": "STEP 12", "label": "保存配置版本", "sublabel": "保存后冻结为不可变版本", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "u13", "kind": "rect", "x": 640, "y": 410, "width": 210, "height": 64, "type_label": "STEP 13", "label": "登记部署目标", "sublabel": "最多 3 个目标，环境唯一", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "u14", "kind": "rect", "x": 640, "y": 540, "width": 210, "height": 64, "type_label": "STEP 14", "label": "提交部署", "sublabel": "幂等提交，目标复检后入队", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "u15", "kind": "rect", "x": 640, "y": 670, "width": 210, "height": 64, "type_label": "STEP 15", "label": "观察执行日志", "sublabel": "任务状态与实时日志输出", "fill": "#eff6ff", "stroke": "#3b82f6", "flat": true },
+
+    { "id": "u16", "kind": "rect", "x": 930, "y": 670, "width": 210, "height": 64, "type_label": "STEP 16", "label": "健康探测", "sublabel": "停旧启新后探测，失败即回退", "fill": "#fffbeb", "stroke": "#d97706", "flat": true },
+    { "id": "u17", "kind": "rect", "x": 930, "y": 540, "width": 210, "height": 64, "type_label": "STEP 17", "label": "激活生效", "sublabel": "CAS 写入当前激活发布版本", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "u18", "kind": "rect", "x": 930, "y": 410, "width": 210, "height": 64, "type_label": "STEP 18", "label": "发布回滚", "sublabel": "按需回退到保留版本", "fill": "#f0fdfa", "stroke": "#14b8a6", "flat": true },
+    { "id": "u19", "kind": "rect", "x": 930, "y": 280, "width": 210, "height": 64, "type_label": "STEP 19", "label": "配置门户", "sublabel": "按成员设置门户可见性", "fill": "#faf5ff", "stroke": "#8b5cf6", "flat": true },
+    { "id": "u20", "kind": "rect", "x": 930, "y": 150, "width": 210, "height": 64, "type_label": "STEP 20", "label": "门户查看", "sublabel": "成员查看应用目录与导引", "fill": "#eff6ff", "stroke": "#3b82f6", "flat": true }
+  ],
+  "arrows": [
+    { "id": "m01", "source": "u01", "target": "u02", "source_port": "bottom", "target_port": "top", "flow": "control" },
+    { "id": "m02", "source": "u02", "target": "u03", "source_port": "bottom", "target_port": "top", "flow": "control" },
+    { "id": "m03", "source": "u03", "target": "u04", "source_port": "bottom", "target_port": "top", "flow": "control", "label": "成功" },
+    { "id": "b01", "source": "u03", "target": "u02", "source_port": "right", "target_port": "right", "flow": "feedback", "label": "重试" },
+    { "id": "m04", "source": "u04", "target": "u05", "source_port": "bottom", "target_port": "top", "flow": "control" },
+    { "id": "m05", "source": "u05", "target": "u06", "source_port": "right", "target_port": "left", "flow": "control" },
+
+    { "id": "m06", "source": "u06", "target": "u07", "source_port": "top", "target_port": "bottom", "flow": "control" },
+    { "id": "m07", "source": "u07", "target": "u08", "source_port": "top", "target_port": "bottom", "flow": "control" },
+    { "id": "m08", "source": "u08", "target": "u09", "source_port": "top", "target_port": "bottom", "flow": "control" },
+    { "id": "m09", "source": "u09", "target": "u10", "source_port": "top", "target_port": "bottom", "flow": "control" },
+    { "id": "m10", "source": "u10", "target": "u11", "source_port": "right", "target_port": "left", "flow": "control" },
+
+    { "id": "m11", "source": "u11", "target": "u12", "source_port": "bottom", "target_port": "top", "flow": "control" },
+    { "id": "m12", "source": "u12", "target": "u13", "source_port": "bottom", "target_port": "top", "flow": "control" },
+    { "id": "m13", "source": "u13", "target": "u14", "source_port": "bottom", "target_port": "top", "flow": "control" },
+    { "id": "m14", "source": "u14", "target": "u15", "source_port": "bottom", "target_port": "top", "flow": "control" },
+    { "id": "m15", "source": "u15", "target": "u16", "source_port": "right", "target_port": "left", "flow": "control" },
+
+    { "id": "m16", "source": "u16", "target": "u17", "source_port": "top", "target_port": "bottom", "flow": "control", "label": "成功" },
+    { "id": "b02", "source": "u16", "target": "u18", "source_port": "right", "target_port": "right", "flow": "feedback", "label": "回退" },
+    { "id": "m17", "source": "u17", "target": "u18", "source_port": "top", "target_port": "bottom", "flow": "control" },
+    { "id": "m18", "source": "u18", "target": "u19", "source_port": "top", "target_port": "bottom", "flow": "control" },
+    { "id": "m19", "source": "u19", "target": "u20", "source_port": "top", "target_port": "bottom", "flow": "control" }
+  ],
+  "legend_orientation": "horizontal",
+  "legend_x": 48,
+  "legend_y": 806,
+  "legend_locked": true,
+  "legend": [
+    { "flow": "control", "label": "主线操作步骤" },
+    { "flow": "feedback", "label": "失败重试 / 回退分支" }
+  ],
+  "footer": "Style 1 · Flat Icon · 操作说明依据 apphub API 契约与前端操作入口整理",
+  "footer_x": 48,
+  "footer_y": 856
+}

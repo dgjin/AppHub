@@ -1,0 +1,926 @@
+{
+  "awaitingHumanConfirmation": {
+    "excludedEntries": [
+      {
+        "exportedPayload": {
+          "environment": "docker",
+          "id": "dep-2",
+          "status": "SUCCEEDED"
+        },
+        "reason": "environment 'docker' cannot be mapped automatically: the importer blocks the whole batch (AMBIGUOUS_ENVIRONMENT) instead of guessing, so this entry is excluded and awaits human confirmation",
+        "sourceRecordId": "dep-2"
+      }
+    ],
+    "note": "the docker-flavoured dep-2 is excluded and not imported: a docker deployment needs a human decision, and no guess is made in its place"
+  },
+  "checks": [
+    {
+      "detail": "docs/cutover.md sha256 d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a",
+      "name": "the cutover plan is the frozen revision (sha256 pin)",
+      "passed": true
+    },
+    {
+      "detail": "sourceDigest 007e49f470ece5416f92e319ef13b08a774a1dd37aadf6ef2d87a451b58ef71a; deployments seen 2; stand-in GETs 2",
+      "name": "the planning export is read-only (GET only) and complete",
+      "passed": true
+    },
+    {
+      "detail": "digest sha256:f8fcf266117daeb7d64b051b54086205cf13d87fd4fe2b9056db72ea516dd54e; records ['PROJECT', 'SCRIPT', 'DEPLOYMENT', 'FAVORITE']",
+      "name": "the planning package stages the four archive records and previews valid",
+      "passed": true
+    },
+    {
+      "detail": "batch #1 stopped at 2:dep-1 with {'favorites': 0, 'legacyRecords': 1, 'projects': 1, 'rejected': 0, 'scripts': 1}",
+      "name": "the bounded first batch is PARTIAL at checkpoint 2:dep-1",
+      "passed": true
+    },
+    {
+      "detail": "counts {'favorites': 1, 'legacyRecords': 1, 'projects': 1, 'rejected': 0, 'scripts': 1}",
+      "name": "the resumed batch completes SUCCEEDED with the cumulative counts",
+      "passed": true
+    },
+    {
+      "detail": "replay of batch #1 returned SUCCEEDED without a new batch",
+      "name": "the replay returns the stored batch unchanged (idempotent)",
+      "passed": true
+    },
+    {
+      "detail": "same digest with a different request -> 409 CONFLICT; wrong digest -> 409 DIGEST_MISMATCH; unknown package -> 404 PACKAGE_NOT_FOUND; traversal in packageId -> 400 INVALID_REQUEST",
+      "name": "every fail-closed negative answers its exact status and code",
+      "passed": true
+    },
+    {
+      "detail": "dep-2 (environment 'docker'): preview valid=false, import FAILED with rejected=1; the batch is fail-closed, never a guess",
+      "name": "the docker-flavoured entry fails closed: preview invalid, import FAILED, nothing written",
+      "passed": true
+    },
+    {
+      "detail": "write attempts 0 -> 2 at 2026-09-17T02:18:38Z",
+      "name": "the freeze marker holds: both write probes refused 423 and recorded",
+      "passed": true
+    },
+    {
+      "detail": "deployments 3 items; write attempts still 2 after the export",
+      "name": "the window-final export is read-only and sees the legacy-side advance",
+      "passed": true
+    },
+    {
+      "detail": "added ['dep-3']; endpoints changed ['/api/deployments', '/api/system/info']",
+      "name": "the deployment delta between the two exports is exactly +dep-3",
+      "passed": true
+    },
+    {
+      "detail": "prior mappings are read only from the batch with the same digest; the minimal form is recorded as a finding, the real delta carries the project record",
+      "name": "the bare delta record is blocked (UNRESOLVED_PROJECT): a delta must carry its project",
+      "passed": true
+    },
+    {
+      "detail": "batch #3: {'favorites': 0, 'legacyRecords': 1, 'projects': 1, 'rejected': 0, 'scripts': 0}; warnings ['ABBREVIATED_ENVIRONMENT']",
+      "name": "the delta import succeeds, replays to the same batch and warns on the abbreviation",
+      "passed": true
+    },
+    {
+      "detail": "dep-1 archived with pid 4242 in production; the warning list carries PID_REQUIRES_VERIFICATION",
+      "name": "the legacy PID is archived unverified and flagged for re-verification",
+      "passed": true
+    },
+    {
+      "detail": "#1 SUCCEEDED f8fcf266117d...; #2 FAILED 5fe77dc34561...; #3 SUCCEEDED bf438050642c...",
+      "name": "the database holds three batches with the exact digests and statuses",
+      "passed": true
+    },
+    {
+      "detail": "3 records, 3 unverified",
+      "name": "every archived record is legacy-unverified (verified=false)",
+      "passed": true
+    },
+    {
+      "detail": "mappings [{'importId': '1', 'projectId': '1', 'sourceProjectId': 'proj-1'}, {'importId': '3', 'projectId': '1', 'sourceProjectId': 'proj-1'}]; favorites [{'projectName': 'P7-03 Import Fixture', 'projectRelativePath': 'p703-import-fixture', 'username': 'p703-owner'}]",
+      "name": "the mappings resolve to the fixture project and the favorite belongs to the designated owner",
+      "passed": true
+    },
+    {
+      "detail": "4 LEGACY_IMPORT events over 3 batches; both replays wrote no audit",
+      "name": "the audit trail covers every import call and stays silent on replay",
+      "passed": true
+    },
+    {
+      "detail": "deployments 0, execution_jobs 0, service_instances 0, project_scripts 0",
+      "name": "no execution residue on the isolated stack",
+      "passed": true
+    },
+    {
+      "detail": "gap areas: project inventory; favorites and tags; portal configuration; script definitions; file contents",
+      "name": "the unrecoverable items are recorded from the export manifest",
+      "passed": true
+    },
+    {
+      "detail": "dep-2 (docker) is listed with its exported payload and excluded; no archive record for it exists",
+      "name": "the excluded entry awaits human confirmation and was never imported",
+      "passed": true
+    },
+    {
+      "detail": "no value from the throwaway creds.env appears in this record",
+      "name": "credential scan over this record",
+      "passed": true
+    }
+  ],
+  "confirmedBeforeExecution": {
+    "notAuthorization": "this rehearsal is not a production freeze, export or import authorization; producing the real E/P7/final-import-reconciliation.json inside a maintenance window still needs the approval matrix in cutover.md",
+    "scope": "loopback stand-ins only: the legacy side is a stand-in stub and every package is staged locally for this run",
+    "source": "user authorization in this session (isolated rehearsal only)"
+  },
+  "environment": {
+    "api": "127.0.0.1:8093 (apphub-api jar, Flyway disabled)",
+    "apiJar": "apphub-api-0.1.0-SNAPSHOT.jar",
+    "boundary": "loopback only; the real legacy service (127.0.0.1:3000), the development stack (127.0.0.1:33306/:8081/:5174) and the shared MySQL (127.0.0.1:3306) are never contacted",
+    "engine": "29.2.1",
+    "importPackageDirectory": ".local/p703-import/shared/imports",
+    "legacy": "127.0.0.1:9199 (stand-in stub, never the real service)",
+    "mysql": "127.0.0.1:33313 -> 3306 (apphub-p703-mysql)",
+    "stateDirectory": ".local/p703-import"
+  },
+  "id": "P7-03",
+  "reconciliation": {
+    "atUtc": "2026-09-17T02:18:39Z",
+    "audit": [
+      {
+        "batchTargetId": "1",
+        "details": "projects=1; scripts=1; rejected=0",
+        "outcome": "PARTIAL"
+      },
+      {
+        "batchTargetId": "1",
+        "details": "projects=1; scripts=1; rejected=0",
+        "outcome": "SUCCEEDED"
+      },
+      {
+        "batchTargetId": "2",
+        "details": "projects=1; scripts=0; rejected=1",
+        "outcome": "FAILED"
+      },
+      {
+        "batchTargetId": "3",
+        "details": "projects=1; scripts=0; rejected=0",
+        "outcome": "SUCCEEDED"
+      }
+    ],
+    "batches": [
+      {
+        "id": "1",
+        "sourceDigest": "f8fcf266117daeb7d64b051b54086205cf13d87fd4fe2b9056db72ea516dd54e",
+        "status": "SUCCEEDED"
+      },
+      {
+        "id": "2",
+        "sourceDigest": "5fe77dc3456135ff779ddbc07f4fb537aad532d705659214542e20f3124c65f1",
+        "status": "FAILED"
+      },
+      {
+        "id": "3",
+        "sourceDigest": "bf438050642c1958b4ac54385bb90cce245997e247bebfcefcdca7cd5e62bd37",
+        "status": "SUCCEEDED"
+      }
+    ],
+    "counts": {
+      "auditLegacyImportEvents": 4,
+      "deployments": 0,
+      "executionJobs": 0,
+      "legacyImports": 3,
+      "legacyProjectMappings": 2,
+      "legacyRecords": 3,
+      "legacyRecordsUnverified": 3,
+      "orphanMappings": 0,
+      "projectScripts": 0,
+      "serviceInstances": 0,
+      "userFavorites": 1
+    },
+    "dep1ArchivedEnvironment": "production",
+    "dep1ArchivedPid": "4242",
+    "favorites": [
+      {
+        "projectName": "P7-03 Import Fixture",
+        "projectRelativePath": "p703-import-fixture",
+        "username": "p703-owner"
+      }
+    ],
+    "mappings": [
+      {
+        "importId": "1",
+        "projectId": "1",
+        "sourceProjectId": "proj-1"
+      },
+      {
+        "importId": "3",
+        "projectId": "1",
+        "sourceProjectId": "proj-1"
+      }
+    ],
+    "records": [
+      {
+        "importId": "1",
+        "kind": "SCRIPT",
+        "sourceRecordId": "script-1",
+        "verified": false
+      },
+      {
+        "importId": "1",
+        "kind": "DEPLOYMENT",
+        "sourceRecordId": "dep-1",
+        "verified": false
+      },
+      {
+        "importId": "3",
+        "kind": "DEPLOYMENT",
+        "sourceRecordId": "dep-3",
+        "verified": false
+      }
+    ]
+  },
+  "recordedAtUtc": "2026-09-17T03:54:37Z",
+  "references": {
+    "cutoverAbortAndRecovery": {
+      "path": "docs/evidence/P7/cutover-abort-and-recovery.json",
+      "sha256": "c86ae96fbc1926e29b83885b187fe0ba186e33692ca24b1ae446cfbe1f4059f0"
+    },
+    "cutoverChecklist": {
+      "path": "docs/cutover.md",
+      "sha256": "d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a"
+    },
+    "importDryRun": {
+      "path": "docs/evidence/P2/import-dry-run.json",
+      "sha256": "a19df705592cd12d2fbe3c95fa33473d361c58331254b51c5df3ae29dfae2d41"
+    },
+    "readOnlyReconciliation": {
+      "path": "docs/evidence/P2/read-only-reconciliation.json",
+      "sha256": "54664342d60f64ce53aadf08ee2de94e72dbebc49a61951573f7b90a27155554"
+    },
+    "reproduce": "env JAVA_HOME=$PWD/.tools/java21 PATH=$PWD/.tools/java21/bin:$PATH python3 tools/final-import-drill.py run (isolated loopback only; run 'down' afterwards)",
+    "steps": [
+      "drill.json",
+      "reconciliation.json",
+      "seed.json",
+      "up.json"
+    ],
+    "trialObservation": {
+      "path": "docs/evidence/P7/trial-observation.json",
+      "sha256": "a48b6aa234b7638e8b99ad9a658468bd0edd44c61dbd136eced0ce0256ff0a55"
+    }
+  },
+  "scenario": {
+    "delta": {
+      "deployments": {
+        "addedIds": [
+          "dep-3"
+        ],
+        "changedIds": [],
+        "removedIds": [],
+        "untouchedIds": [
+          "dep-1",
+          "dep-2"
+        ]
+      },
+      "endpoints": {
+        "changedEndpoints": {
+          "/api/deployments": {
+            "bytesAfter": 210,
+            "bytesBefore": 147,
+            "contentChanged": true,
+            "itemCountAfter": 3,
+            "itemCountBefore": 2,
+            "sha256After": "2fb9040848c9a4640a6c7ea21d438464dadaeb79a15079ac4b13414e234afd81",
+            "sha256Before": "10d9ab97905f9f81b5311714e0a215d7870485fefb6128f993b893bddebf4830"
+          },
+          "/api/system/info": {
+            "bytesAfter": 167,
+            "bytesBefore": 167,
+            "contentChanged": true,
+            "itemCountAfter": null,
+            "itemCountBefore": null,
+            "sha256After": "7d62e940da7f7e0e4c6549a578d48d3df50d64b082396ff9e40c92caca1740eb",
+            "sha256Before": "db72bf0cadc2cab1bcea18f719e77c801acfae9028b0486055316c13848b19aa"
+          }
+        },
+        "unchangedEndpoints": []
+      }
+    },
+    "deltaImport": {
+      "batchId": "3",
+      "replay": {
+        "counts": {
+          "favorites": 0,
+          "legacyRecords": 1,
+          "projects": 1,
+          "rejected": 0,
+          "scripts": 0
+        },
+        "createdAt": "2026-09-17T02:18:38.401291Z",
+        "id": "3",
+        "issues": [
+          {
+            "code": "ABBREVIATED_ENVIRONMENT",
+            "message": "A display abbreviation was mapped to PRODUCTION.",
+            "recordId": "dep-3",
+            "severity": "WARNING"
+          }
+        ],
+        "nextCheckpoint": null,
+        "sourceDigest": "sha256:bf438050642c1958b4ac54385bb90cce245997e247bebfcefcdca7cd5e62bd37",
+        "status": "SUCCEEDED"
+      },
+      "result": {
+        "counts": {
+          "favorites": 0,
+          "legacyRecords": 1,
+          "projects": 1,
+          "rejected": 0,
+          "scripts": 0
+        },
+        "createdAt": "2026-09-17T02:18:38.401291Z",
+        "id": "3",
+        "issues": [
+          {
+            "code": "ABBREVIATED_ENVIRONMENT",
+            "message": "A display abbreviation was mapped to PRODUCTION.",
+            "recordId": "dep-3",
+            "severity": "WARNING"
+          }
+        ],
+        "nextCheckpoint": null,
+        "sourceDigest": "sha256:bf438050642c1958b4ac54385bb90cce245997e247bebfcefcdca7cd5e62bd37",
+        "status": "SUCCEEDED"
+      },
+      "warnings": [
+        "ABBREVIATED_ENVIRONMENT"
+      ]
+    },
+    "deltaPackage": {
+      "id": "p703-window-delta",
+      "recordCount": 2,
+      "records": [
+        {
+          "kind": "PROJECT",
+          "relativePath": "p703-import-fixture",
+          "sourceProjectId": "proj-1",
+          "sourceRecordId": "proj-1",
+          "sourceRoot": "/legacy/p703-workspace"
+        },
+        {
+          "environment": "prod",
+          "kind": "DEPLOYMENT",
+          "sourceProjectId": "proj-1",
+          "sourceRecordId": "dep-3",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "sourceDigest": "sha256:bf438050642c1958b4ac54385bb90cce245997e247bebfcefcdca7cd5e62bd37",
+      "stagedPath": ".local/p703-import/shared/imports/p703-window-delta.json"
+    },
+    "excluded": [
+      {
+        "exportedPayload": {
+          "environment": "docker",
+          "id": "dep-2",
+          "status": "SUCCEEDED"
+        },
+        "reason": "environment 'docker' cannot be mapped automatically: the importer blocks the whole batch (AMBIGUOUS_ENVIRONMENT) instead of guessing, so this entry is excluded and awaits human confirmation",
+        "sourceRecordId": "dep-2"
+      }
+    ],
+    "freeze": {
+      "atUtc": "2026-09-17T02:18:38Z",
+      "legacyStateAdvanced": "v2 (+dep-3 before the freeze)",
+      "note": "the stand-in models the frozen write face; freezing the real legacy service requires the approved maintenance window and is not performed by this drill",
+      "probes": [
+        {
+          "answer": {
+            "code": "WRITE_FACE_FROZEN",
+            "note": "the legacy write face is closed; this write attempt is recorded by the stand-in monitor"
+          },
+          "atUtc": "2026-09-17T02:18:38Z",
+          "code": "WRITE_FACE_FROZEN",
+          "label": "self test after the freeze marker",
+          "method": "POST",
+          "path": "/api/projects/favorite",
+          "redactedFields": [],
+          "requestBody": {
+            "path": "/Users/dgjin/dgjinapp/apphub/.local/p703-import/workspace"
+          },
+          "status": 423
+        },
+        {
+          "answer": {
+            "code": "WRITE_FACE_FROZEN",
+            "note": "the legacy write face is closed; this write attempt is recorded by the stand-in monitor"
+          },
+          "atUtc": "2026-09-17T02:18:38Z",
+          "code": "WRITE_FACE_FROZEN",
+          "label": "simulated double write attempt",
+          "method": "POST",
+          "path": "/api/projects/stop",
+          "redactedFields": [],
+          "requestBody": {
+            "path": "/Users/dgjin/dgjinapp/apphub/.local/p703-import/workspace"
+          },
+          "status": 423
+        }
+      ],
+      "writeAttempts": {
+        "after": 2,
+        "before": 0
+      }
+    },
+    "minimalDeltaFinding": {
+      "id": "p703-delta-minimal",
+      "note": "prior mappings are read only from the batch with the same digest, so a bare dep-3 record blocks with UNRESOLVED_PROJECT; the delta package must carry its project record",
+      "preview": {
+        "counts": {
+          "favorites": 0,
+          "legacyRecords": 0,
+          "projects": 0,
+          "rejected": 1,
+          "scripts": 0
+        },
+        "issues": [
+          {
+            "code": "ABBREVIATED_ENVIRONMENT",
+            "message": "A display abbreviation was mapped to PRODUCTION.",
+            "recordId": "dep-3",
+            "severity": "WARNING"
+          },
+          {
+            "code": "UNRESOLVED_PROJECT",
+            "message": "The record references a project that is not mapped in this import.",
+            "recordId": "dep-3",
+            "severity": "ERROR"
+          }
+        ],
+        "sourceDigest": "sha256:08b95b72fa8ab3a639e2619cfdd530bde83edf7e5a44ec3a7889e89f1cf8bfd5",
+        "valid": false
+      }
+    },
+    "negativePackage": {
+      "id": "p703-plan-negative",
+      "preview": {
+        "counts": {
+          "favorites": 0,
+          "legacyRecords": 0,
+          "projects": 1,
+          "rejected": 1,
+          "scripts": 0
+        },
+        "issues": [
+          {
+            "code": "AMBIGUOUS_ENVIRONMENT",
+            "message": "The environment needs manual confirmation before it can be mapped.",
+            "recordId": "dep-2",
+            "severity": "ERROR"
+          }
+        ],
+        "sourceDigest": "sha256:5fe77dc3456135ff779ddbc07f4fb537aad532d705659214542e20f3124c65f1",
+        "valid": false
+      },
+      "records": [
+        {
+          "kind": "PROJECT",
+          "relativePath": "p703-import-fixture",
+          "sourceProjectId": "proj-1",
+          "sourceRecordId": "proj-1",
+          "sourceRoot": "/legacy/p703-workspace"
+        },
+        {
+          "environment": "docker",
+          "kind": "DEPLOYMENT",
+          "sourceProjectId": "proj-1",
+          "sourceRecordId": "dep-2",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "result": {
+        "counts": {
+          "favorites": 0,
+          "legacyRecords": 0,
+          "projects": 1,
+          "rejected": 1,
+          "scripts": 0
+        },
+        "createdAt": "2026-09-17T02:18:38.247607Z",
+        "id": "2",
+        "issues": [
+          {
+            "code": "AMBIGUOUS_ENVIRONMENT",
+            "message": "The environment needs manual confirmation before it can be mapped.",
+            "recordId": "dep-2",
+            "severity": "ERROR"
+          }
+        ],
+        "nextCheckpoint": null,
+        "sourceDigest": "sha256:5fe77dc3456135ff779ddbc07f4fb537aad532d705659214542e20f3124c65f1",
+        "status": "FAILED"
+      }
+    },
+    "negatives": [
+      {
+        "code": "CONFLICT",
+        "detail": "The package digest was already imported for a different request.",
+        "label": "same digest with a different request",
+        "status": 409
+      },
+      {
+        "code": "DIGEST_MISMATCH",
+        "detail": "The staged package digest does not match the supplied sourceDigest.",
+        "label": "wrong digest",
+        "status": 409
+      },
+      {
+        "code": "PACKAGE_NOT_FOUND",
+        "detail": "The import package was not found.",
+        "label": "unknown package",
+        "status": 404
+      },
+      {
+        "code": "INVALID_REQUEST",
+        "detail": "Request validation failed.",
+        "label": "traversal in packageId",
+        "status": 400
+      }
+    ],
+    "planImport": {
+      "batchId": "1",
+      "first": {
+        "counts": {
+          "favorites": 0,
+          "legacyRecords": 1,
+          "projects": 1,
+          "rejected": 0,
+          "scripts": 1
+        },
+        "createdAt": "2026-09-17T02:18:37.868816Z",
+        "id": "1",
+        "issues": [
+          {
+            "code": "PID_REQUIRES_VERIFICATION",
+            "message": "A legacy PID is archived as unverified and must be re-checked before any process action.",
+            "recordId": "dep-1",
+            "severity": "WARNING"
+          }
+        ],
+        "nextCheckpoint": "2:dep-1",
+        "sourceDigest": "sha256:f8fcf266117daeb7d64b051b54086205cf13d87fd4fe2b9056db72ea516dd54e",
+        "status": "PARTIAL"
+      },
+      "replay": {
+        "counts": {
+          "favorites": 1,
+          "legacyRecords": 1,
+          "projects": 1,
+          "rejected": 0,
+          "scripts": 1
+        },
+        "createdAt": "2026-09-17T02:18:37.868816Z",
+        "id": "1",
+        "issues": [
+          {
+            "code": "PID_REQUIRES_VERIFICATION",
+            "message": "A legacy PID is archived as unverified and must be re-checked before any process action.",
+            "recordId": "dep-1",
+            "severity": "WARNING"
+          }
+        ],
+        "nextCheckpoint": null,
+        "sourceDigest": "sha256:f8fcf266117daeb7d64b051b54086205cf13d87fd4fe2b9056db72ea516dd54e",
+        "status": "SUCCEEDED"
+      },
+      "resumed": {
+        "counts": {
+          "favorites": 1,
+          "legacyRecords": 1,
+          "projects": 1,
+          "rejected": 0,
+          "scripts": 1
+        },
+        "createdAt": "2026-09-17T02:18:37.868816Z",
+        "id": "1",
+        "issues": [
+          {
+            "code": "PID_REQUIRES_VERIFICATION",
+            "message": "A legacy PID is archived as unverified and must be re-checked before any process action.",
+            "recordId": "dep-1",
+            "severity": "WARNING"
+          }
+        ],
+        "nextCheckpoint": null,
+        "sourceDigest": "sha256:f8fcf266117daeb7d64b051b54086205cf13d87fd4fe2b9056db72ea516dd54e",
+        "status": "SUCCEEDED"
+      },
+      "warnings": [
+        "PID_REQUIRES_VERIFICATION"
+      ]
+    },
+    "planPackage": {
+      "id": "p703-plan-export",
+      "preview": {
+        "counts": {
+          "favorites": 1,
+          "legacyRecords": 1,
+          "projects": 1,
+          "rejected": 0,
+          "scripts": 1
+        },
+        "issues": [
+          {
+            "code": "PID_REQUIRES_VERIFICATION",
+            "message": "A legacy PID is archived as unverified and must be re-checked before any process action.",
+            "recordId": "dep-1",
+            "severity": "WARNING"
+          }
+        ],
+        "sourceDigest": "sha256:f8fcf266117daeb7d64b051b54086205cf13d87fd4fe2b9056db72ea516dd54e",
+        "valid": true
+      },
+      "recordCount": 4,
+      "records": [
+        {
+          "kind": "PROJECT",
+          "relativePath": "p703-import-fixture",
+          "sourceProjectId": "proj-1",
+          "sourceRecordId": "proj-1",
+          "sourceRoot": "/legacy/p703-workspace"
+        },
+        {
+          "command": "echo p703",
+          "kind": "SCRIPT",
+          "name": "p703-fixture-script",
+          "sourceProjectId": "proj-1",
+          "sourceRecordId": "script-1"
+        },
+        {
+          "environment": "production",
+          "kind": "DEPLOYMENT",
+          "pid": 4242,
+          "sourceProjectId": "proj-1",
+          "sourceRecordId": "dep-1",
+          "status": "SUCCEEDED"
+        },
+        {
+          "kind": "FAVORITE",
+          "sourceProjectId": "proj-1",
+          "sourceRecordId": "fav-1"
+        }
+      ],
+      "sourceDigest": "sha256:f8fcf266117daeb7d64b051b54086205cf13d87fd4fe2b9056db72ea516dd54e",
+      "stagedPath": ".local/p703-import/shared/imports/p703-plan-export.json"
+    },
+    "planningExport": {
+      "atUtc": "2026-09-17T02:18:37Z",
+      "endpoints": [
+        {
+          "bytes": 167,
+          "itemCount": null,
+          "path": "/api/system/info",
+          "sha256": "db72bf0cadc2cab1bcea18f719e77c801acfae9028b0486055316c13848b19aa",
+          "status": 200,
+          "topLevelKeys": [
+            "note",
+            "system",
+            "targetDir",
+            "uptimeSeconds",
+            "version"
+          ]
+        },
+        {
+          "bytes": 147,
+          "itemCount": 2,
+          "path": "/api/deployments",
+          "sha256": "10d9ab97905f9f81b5311714e0a215d7870485fefb6128f993b893bddebf4830",
+          "status": 200,
+          "topLevelKeys": []
+        }
+      ],
+      "files": [
+        ".local/p703-import/exports/planning/legacy-export.json",
+        ".local/p703-import/exports/planning/legacy-export-manifest.json"
+      ],
+      "gaps": [
+        {
+          "area": "project inventory",
+          "reason": "only reachable through /api/projects, which rescans and may seed"
+        },
+        {
+          "area": "favorites and tags",
+          "reason": "stored in mutable maps with no side-effect-free read route"
+        },
+        {
+          "area": "portal configuration",
+          "reason": "only readable as part of the side-effecting project scan"
+        },
+        {
+          "area": "script definitions",
+          "reason": "derived during the side-effecting project scan"
+        },
+        {
+          "area": "file contents",
+          "reason": "the only route returns arbitrary paths including .env secrets"
+        }
+      ],
+      "label": "planning export",
+      "manifestSha256": "7b07f1882cd23912b960e87b45529727628b277c4b7444880acf51240e418612",
+      "methodsUsed": [
+        "GET"
+      ],
+      "payloadSha256": "9dd6488a2312bf6fddadad44674e88e3012c1410ea98a6b0697fa364ed27fa5d",
+      "refusedPathCount": 16,
+      "sourceDigest": "007e49f470ece5416f92e319ef13b08a774a1dd37aadf6ef2d87a451b58ef71a",
+      "standInGetRequests": 2,
+      "standInWriteAttempts": 0
+    },
+    "reconciliation": {
+      "atUtc": "2026-09-17T02:18:39Z",
+      "audit": [
+        {
+          "batchTargetId": "1",
+          "details": "projects=1; scripts=1; rejected=0",
+          "outcome": "PARTIAL"
+        },
+        {
+          "batchTargetId": "1",
+          "details": "projects=1; scripts=1; rejected=0",
+          "outcome": "SUCCEEDED"
+        },
+        {
+          "batchTargetId": "2",
+          "details": "projects=1; scripts=0; rejected=1",
+          "outcome": "FAILED"
+        },
+        {
+          "batchTargetId": "3",
+          "details": "projects=1; scripts=0; rejected=0",
+          "outcome": "SUCCEEDED"
+        }
+      ],
+      "batches": [
+        {
+          "id": "1",
+          "sourceDigest": "f8fcf266117daeb7d64b051b54086205cf13d87fd4fe2b9056db72ea516dd54e",
+          "status": "SUCCEEDED"
+        },
+        {
+          "id": "2",
+          "sourceDigest": "5fe77dc3456135ff779ddbc07f4fb537aad532d705659214542e20f3124c65f1",
+          "status": "FAILED"
+        },
+        {
+          "id": "3",
+          "sourceDigest": "bf438050642c1958b4ac54385bb90cce245997e247bebfcefcdca7cd5e62bd37",
+          "status": "SUCCEEDED"
+        }
+      ],
+      "counts": {
+        "auditLegacyImportEvents": 4,
+        "deployments": 0,
+        "executionJobs": 0,
+        "legacyImports": 3,
+        "legacyProjectMappings": 2,
+        "legacyRecords": 3,
+        "legacyRecordsUnverified": 3,
+        "orphanMappings": 0,
+        "projectScripts": 0,
+        "serviceInstances": 0,
+        "userFavorites": 1
+      },
+      "dep1ArchivedEnvironment": "production",
+      "dep1ArchivedPid": "4242",
+      "favorites": [
+        {
+          "projectName": "P7-03 Import Fixture",
+          "projectRelativePath": "p703-import-fixture",
+          "username": "p703-owner"
+        }
+      ],
+      "mappings": [
+        {
+          "importId": "1",
+          "projectId": "1",
+          "sourceProjectId": "proj-1"
+        },
+        {
+          "importId": "3",
+          "projectId": "1",
+          "sourceProjectId": "proj-1"
+        }
+      ],
+      "records": [
+        {
+          "importId": "1",
+          "kind": "SCRIPT",
+          "sourceRecordId": "script-1",
+          "verified": false
+        },
+        {
+          "importId": "1",
+          "kind": "DEPLOYMENT",
+          "sourceRecordId": "dep-1",
+          "verified": false
+        },
+        {
+          "importId": "3",
+          "kind": "DEPLOYMENT",
+          "sourceRecordId": "dep-3",
+          "verified": false
+        }
+      ]
+    },
+    "windowFinalExport": {
+      "atUtc": "2026-09-17T02:18:38Z",
+      "endpoints": [
+        {
+          "bytes": 167,
+          "itemCount": null,
+          "path": "/api/system/info",
+          "sha256": "7d62e940da7f7e0e4c6549a578d48d3df50d64b082396ff9e40c92caca1740eb",
+          "status": 200,
+          "topLevelKeys": [
+            "note",
+            "system",
+            "targetDir",
+            "uptimeSeconds",
+            "version"
+          ]
+        },
+        {
+          "bytes": 210,
+          "itemCount": 3,
+          "path": "/api/deployments",
+          "sha256": "2fb9040848c9a4640a6c7ea21d438464dadaeb79a15079ac4b13414e234afd81",
+          "status": 200,
+          "topLevelKeys": []
+        }
+      ],
+      "files": [
+        ".local/p703-import/exports/window-final/legacy-export.json",
+        ".local/p703-import/exports/window-final/legacy-export-manifest.json"
+      ],
+      "gaps": [
+        {
+          "area": "project inventory",
+          "reason": "only reachable through /api/projects, which rescans and may seed"
+        },
+        {
+          "area": "favorites and tags",
+          "reason": "stored in mutable maps with no side-effect-free read route"
+        },
+        {
+          "area": "portal configuration",
+          "reason": "only readable as part of the side-effecting project scan"
+        },
+        {
+          "area": "script definitions",
+          "reason": "derived during the side-effecting project scan"
+        },
+        {
+          "area": "file contents",
+          "reason": "the only route returns arbitrary paths including .env secrets"
+        }
+      ],
+      "label": "window-final export",
+      "manifestSha256": "144ecb93c36147ebecb210c18b9c581274a64cd9c759d260a2a77e738967685d",
+      "methodsUsed": [
+        "GET"
+      ],
+      "payloadSha256": "f6a77c3ab41e82464959dd9098bcd752dbb23ce329e8f378efff8d7b3c7ce2ca",
+      "refusedPathCount": 16,
+      "sourceDigest": "8141bfd3f21ba8f5fa7f52c0952dc9a3591feee629610e494942751798fda4cb",
+      "standInGetRequests": 2,
+      "standInWriteAttempts": 2
+    }
+  },
+  "title": "final import and delta reconciliation rehearsal (isolated)",
+  "unrecoverable": {
+    "exportGaps": [
+      {
+        "area": "project inventory",
+        "reason": "only reachable through /api/projects, which rescans and may seed"
+      },
+      {
+        "area": "favorites and tags",
+        "reason": "stored in mutable maps with no side-effect-free read route"
+      },
+      {
+        "area": "portal configuration",
+        "reason": "only readable as part of the side-effecting project scan"
+      },
+      {
+        "area": "script definitions",
+        "reason": "derived during the side-effecting project scan"
+      },
+      {
+        "area": "file contents",
+        "reason": "the only route returns arbitrary paths including .env secrets"
+      }
+    ],
+    "inMemoryHistory": "the legacy service's in-memory history (uptime, transient state) is visible only in the exports and never restorable",
+    "note": "the export tool's gap areas are recorded here instead of being assumed empty",
+    "refusedRouteCount": 16
+  },
+  "verdict": "pass"
+}

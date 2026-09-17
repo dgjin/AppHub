@@ -1,0 +1,974 @@
+{
+  "activeTarget": {
+    "afterSample": {
+      "atUtc": "2026-09-17T02:34:20Z",
+      "business": {
+        "app_users": {
+          "rows": 2,
+          "versionSum": 0
+        },
+        "cleanup_plan_items": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "cleanup_plans": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_version_secret_refs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployment_targets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployments": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "execution_jobs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_imports": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_project_mappings": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_records": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "portal_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_member_capabilities": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_members": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_roots": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_scripts": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_secrets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "projects": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "releases": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "script_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "secret_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "service_instances": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 1,
+          "versionSum": 0
+        }
+      },
+      "diagnostic": {
+        "SPRING_SESSION": {
+          "rows": 5,
+          "versionSum": 1789612460504
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 9,
+          "versionSum": 0
+        },
+        "audit_events": {
+          "rows": 7,
+          "versionSum": 7
+        },
+        "runner_instances": {
+          "rows": 0,
+          "versionSum": 0
+        }
+      }
+    },
+    "atUtc": "2026-09-17T02:34:20Z",
+    "audit": {
+      "actorId": "2",
+      "afterId": 5,
+      "matches": true,
+      "rows": [
+        {
+          "action": "AUTH_LOGIN",
+          "details": "Local authentication succeeded.",
+          "id": "6",
+          "outcome": "SUCCESS",
+          "targetId": "2",
+          "targetType": "USER",
+          "traceId": "2716a432-ff4a-4ea9-807d-c1e01b7e3065"
+        },
+        {
+          "action": "PROJECT_TAGS",
+          "details": "Replaced project tags.",
+          "id": "7",
+          "outcome": "SUCCESS",
+          "targetId": "1",
+          "targetType": "PROJECT",
+          "traceId": "a6c17e97-b065-41b2-a3fa-247548428919"
+        }
+      ]
+    },
+    "auditBaseline": {
+      "maxId": 5,
+      "note": "captured before the operator's login row, so the window is provably complete"
+    },
+    "favoriteFlagNote": "the favorite flag emits no audit row in the current implementation; the window is exactly the login and the PROJECT_TAGS change",
+    "login": {
+      "status": 200,
+      "upstream": "new",
+      "username": "p705-operator"
+    },
+    "operator": {
+      "loggedInThrough": "entrance",
+      "userId": "2",
+      "username": "p705-operator"
+    },
+    "readBack": {
+      "isFavorite": true,
+      "tags": [
+        "p705-single-writer"
+      ],
+      "upstream": "new"
+    },
+    "reads": [
+      {
+        "label": "project list",
+        "method": "GET",
+        "path": "/api/v1/projects?size=50&sort=name&direction=asc",
+        "status": 200,
+        "upstream": "new"
+      },
+      {
+        "label": "project detail",
+        "method": "GET",
+        "path": "/api/v1/projects/1",
+        "status": 200,
+        "upstream": "new"
+      }
+    ],
+    "store": {
+      "favoriteRowsInDb": 1,
+      "tagsInDb": "p705-single-writer"
+    },
+    "writeEffects": {
+      "project_tags": {
+        "rows": 1,
+        "versionSum": 0
+      },
+      "tags": {
+        "rows": 1,
+        "versionSum": 0
+      },
+      "user_favorites": {
+        "rows": 1,
+        "versionSum": 0
+      }
+    },
+    "writes": [
+      {
+        "etagAfter": "\"1\"",
+        "ifMatch": "\"1\"",
+        "kind": "tags",
+        "method": "PUT",
+        "path": "/api/v1/projects/1/tags",
+        "request": {
+          "tags": [
+            "p705-single-writer"
+          ]
+        },
+        "status": 200,
+        "tagsAfter": [
+          "p705-single-writer"
+        ],
+        "tagsBefore": [],
+        "upstream": "new"
+      },
+      {
+        "favoriteAfter": true,
+        "kind": "favorite",
+        "method": "PUT",
+        "path": "/api/v1/projects/1/favorite",
+        "request": {
+          "favorite": true
+        },
+        "status": 200,
+        "upstream": "new"
+      }
+    ],
+    "writesLanded": true
+  },
+  "awaitingHumanConfirmation": [
+    "the single-writer release decision (GO) is a human approval; this record only verifies the technical guarantees",
+    "in production the old write access is isolated through the approved operational action; the rehearsal proves only the stand-in's closed face and its monitor",
+    "retirement / stopping the old service requires its own explicit approval and is not executed here"
+  ],
+  "checks": [
+    {
+      "detail": "29.2.1; 127.0.0.1:33314 -> 3306 (apphub-p705-mysql); api 127.0.0.1:8094, entrance 127.0.0.1:8095 (stand-in proxy), legacy 127.0.0.1:9200 (stand-in stub, never the real service); ownership tool lsof /usr/sbin/lsof",
+      "name": "isolated rehearsal stack on the container engine (mysql:8.4, throwaway loopback ports)",
+      "passed": true
+    },
+    {
+      "detail": "new-api :8094 -> pid 50775 (java) [every listener matches the expected owner (the recorded apphub-api process (api.pid))]; entrance :8095 -> pid 50724 (Python) [every listener matches the expected owner (this rehearsal process (entrance stand-in proxy))]; legacy :9200 -> pid 50724 (Python) [every listener matches the expected owner (this rehearsal process (legacy stand-in))]; database :33314 -> pid 33269 (ssh) [the engine publishes the database port on loopback only and no application process of this inventory owns it]",
+      "name": "process ownership, item by item: every listener belongs to the expected process (lsof; the database port via the engine's loopback-only mapping)",
+      "passed": true
+    },
+    {
+      "detail": "direct csrf 200; through the entrance 200/new; mysql ping exit 0; legacy read 200 identity legacy-stand-in",
+      "name": "health: the new system, the entrance, the database and the old read surface answer their probes",
+      "passed": true
+    },
+    {
+      "detail": "26 business tables identical; liveness-only delta recorded separately: {'SPRING_SESSION': {'rows': 2, 'versionSum': 477}, 'SPRING_SESSION_ATTRIBUTES': {'rows': 2, 'versionSum': 0}}",
+      "name": "the health/read probe batch itself wrote nothing (business watermark identical; liveness-only delta recorded separately)",
+      "passed": true
+    },
+    {
+      "detail": "pre-cutover probe 200 from 'legacy' (legacy identity); 2026-09-17T02:34:19Z legacy -> new (P7-05 post-cutover single-writer inventory rehearsal (single authorized switch leg)); at the end upstream new",
+      "name": "the entrance performed exactly one switch leg and actively serves the new stack",
+      "passed": true
+    },
+    {
+      "detail": "login p705-operator through the entrance served by 'new'; project list 200; project detail 200",
+      "name": "reads through the entrance are served by the new stack",
+      "passed": true
+    },
+    {
+      "detail": "tags [] -> ['p705-single-writer'] (If-Match \"1\"); favorite -> True; read-back through the entrance matches",
+      "name": "the operator's writes through the entrance are served by the new stack",
+      "passed": true
+    },
+    {
+      "detail": "store tags p705-single-writer; favorite rows 1; watermark effects {'project_tags': {'rows': 1, 'versionSum': 0}, 'tags': {'rows': 1, 'versionSum': 0}, 'user_favorites': {'rows': 1, 'versionSum': 0}}; the old side holds no copy",
+      "name": "the post-cutover writes exist in the new system's store only",
+      "passed": true
+    },
+    {
+      "detail": "actor 2 since id 5: #6 AUTH_LOGIN SUCCESS (USER 2); #7 PROJECT_TAGS SUCCESS (PROJECT 1)",
+      "name": "the audit trail carries the post-cutover window, actor-attributed",
+      "passed": true
+    },
+    {
+      "detail": "self-test 423 recorded (0 -> 1); window attempts stayed at 1; probes POST 423, PUT 423, PATCH 423, DELETE 423",
+      "name": "the old unauthenticated write face is isolated: monitor proven live, entrance window silent, every write probe refused 423 and recorded",
+      "passed": true
+    },
+    {
+      "detail": "every single-writer guarantee is verified; the release decision itself still belongs to the human approval matrix",
+      "name": "the release decision is fail-closed and allowed here: every guarantee verified (无法保证则不放行的正例)",
+      "passed": true
+    },
+    {
+      "detail": "7 rows; all guarantees as verified live -> allowed (0 unmet); guarantee removed: processOwnershipVerified -> refused (1 unmet); guarantee removed: healthAllGreen -> refused (1 unmet); guarantee removed: entranceServesNew -> refused (1 unmet); guarantee removed: writesLandedInNewSystem -> refused (1 unmet); guarantee removed: auditTrailPresent -> refused (1 unmet); guarantee removed: legacyWriteFaceClosed -> refused (1 unmet)",
+      "name": "the fail-closed matrix: removing any single guarantee flips the decision to refused",
+      "passed": true
+    },
+    {
+      "detail": "the old service is not stopped, retired or decommissioned by this rehearsal; retirement requires its own explicit approval (退役/停止旧服务另需明确批准)",
+      "name": "retirement/stopping the old service is not executed and recorded as needing its own approval",
+      "passed": true
+    },
+    {
+      "detail": "steps ['active-target.json', 'health.json', 'inventory.json', 'isolation.json', 'monitor.json', 'ownership.json', 'pre-cutover.json', 'seed.json', 'up.json']",
+      "name": "the phase records stay separate steps (one-command reproducible rehearsal)",
+      "passed": true
+    },
+    {
+      "detail": "docs/cutover.md sha256 d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a",
+      "name": "the cutover plan is still the frozen revision (sha256 pin)",
+      "passed": true
+    },
+    {
+      "detail": "loopback ports named in this record: [8094, 8095, 9200, 33314] (the rehearsal's own: [8094, 8095, 9200, 33314])",
+      "name": "the record names no connection beyond the rehearsal's own loopback stand-ins",
+      "passed": true
+    },
+    {
+      "detail": "no value from the throwaway creds.env appears in this record",
+      "name": "credential scan over this record",
+      "passed": true
+    }
+  ],
+  "confirmedBeforeExecution": {
+    "notAuthorization": "this rehearsal is not a production post-cutover verification, not a write-isolation approval and not a retirement approval; the approval matrix in cutover.md stays as it is",
+    "rehearsed": "seed, monitor self-test, one authorized switch leg, then the four-dimension inventory (ownership, health, active target, audit) and the legacy write-face probes",
+    "scope": "loopback stand-ins only: the entrance is a stand-in proxy and the old side a stand-in stub; the real legacy service on host port 3000, the development stack on host ports 33306/8081/5174 and the shared MySQL on host port 3306 are never contacted",
+    "source": "user authorization in this session (isolated rehearsal only)"
+  },
+  "counterfactual": {
+    "boundary": "cutover.md: 同一时间只允许一个系统接受写入 (one writer at a time)",
+    "legacyAcceptedWrites": 0,
+    "legacyHoldsCopy": false,
+    "legacyRefusedAttempts": 5,
+    "statement": "the post-cutover writes of this rehearsal exist only in the new system's store; the old side recorded zero accepted writes across the whole entrance window and refused every direct write probe 423 - had the old write face been open, the same attempts would have created a second writer and diverged the two stores",
+    "writeEffects": {
+      "project_tags": {
+        "rows": 1,
+        "versionSum": 0
+      },
+      "tags": {
+        "rows": 1,
+        "versionSum": 0
+      },
+      "user_favorites": {
+        "rows": 1,
+        "versionSum": 0
+      }
+    }
+  },
+  "cutover": {
+    "atUtc": "2026-09-17T02:34:19Z",
+    "from": "legacy",
+    "reason": "P7-05 post-cutover single-writer inventory rehearsal (single authorized switch leg)",
+    "to": "new"
+  },
+  "environment": {
+    "api": "127.0.0.1:8094",
+    "boundary": "loopback only; host ports 3000 (real legacy service), 33306/8081/5174 (development stack) and 3306 (shared MySQL) are never contacted",
+    "engine": "29.2.1",
+    "entrance": "127.0.0.1:8095 (stand-in proxy: legacy -> new switch rehearsed as one control call)",
+    "legacy": "127.0.0.1:9200 (stand-in stub, never the real service)",
+    "mysql": "127.0.0.1:33314 -> 3306 (apphub-p705-mysql)",
+    "seed": {
+      "memberships": [
+        {
+          "capabilities": [],
+          "role": "MAINTAINER",
+          "userId": "2"
+        }
+      ],
+      "operator": "p705-operator",
+      "operatorUserId": "2",
+      "projectId": "1"
+    },
+    "stateDirectory": ".local/p705-inventory"
+  },
+  "externalAcceptance": null,
+  "gate": "acceptance.md P7-05 / cutover.md G9: confirm the new system as the only write entrance and verify process ownership / health / active target / audit item by item; the old write access must be isolated under its own approval and the release is refused when any guarantee cannot be established (无法保证则不放行); stopping/retiring the old service needs its own explicit approval",
+  "health": {
+    "after": {
+      "atUtc": "2026-09-17T02:34:19Z",
+      "business": {
+        "app_users": {
+          "rows": 2,
+          "versionSum": 0
+        },
+        "cleanup_plan_items": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "cleanup_plans": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_version_secret_refs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployment_targets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployments": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "execution_jobs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_imports": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_project_mappings": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_records": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "portal_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_member_capabilities": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_members": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_roots": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_scripts": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_secrets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "projects": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "releases": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "script_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "secret_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "service_instances": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 0,
+          "versionSum": 0
+        }
+      },
+      "diagnostic": {
+        "SPRING_SESSION": {
+          "rows": 4,
+          "versionSum": 1789612459656
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 6,
+          "versionSum": 0
+        },
+        "audit_events": {
+          "rows": 5,
+          "versionSum": 5
+        },
+        "runner_instances": {
+          "rows": 0,
+          "versionSum": 0
+        }
+      }
+    },
+    "allGreen": true,
+    "atUtc": "2026-09-17T02:34:19Z",
+    "before": {
+      "atUtc": "2026-09-17T02:34:19Z",
+      "business": {
+        "app_users": {
+          "rows": 2,
+          "versionSum": 0
+        },
+        "cleanup_plan_items": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "cleanup_plans": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_version_secret_refs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "config_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployment_targets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "deployments": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "execution_jobs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_imports": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_project_mappings": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "legacy_records": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "portal_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_configs": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_member_capabilities": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_members": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_roots": {
+          "rows": 1,
+          "versionSum": 0
+        },
+        "project_scripts": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_secrets": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "project_tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "projects": {
+          "rows": 1,
+          "versionSum": 1
+        },
+        "releases": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "script_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "secret_versions": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "service_instances": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "tags": {
+          "rows": 0,
+          "versionSum": 0
+        },
+        "user_favorites": {
+          "rows": 0,
+          "versionSum": 0
+        }
+      },
+      "diagnostic": {
+        "SPRING_SESSION": {
+          "rows": 2,
+          "versionSum": 1789612459179
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 4,
+          "versionSum": 0
+        },
+        "audit_events": {
+          "rows": 5,
+          "versionSum": 5
+        },
+        "runner_instances": {
+          "rows": 0,
+          "versionSum": 0
+        }
+      }
+    },
+    "direct": {
+      "status": 200,
+      "url": "http://127.0.0.1:8094/api/v1/auth/csrf"
+    },
+    "legacyRead": {
+      "identity": "legacy-stand-in",
+      "status": 200
+    },
+    "mysql": {
+      "exitCode": 0,
+      "ping": true
+    },
+    "throughEntrance": {
+      "body": {
+        "headerName": "X-CSRF-TOKEN",
+        "token": "[redacted]"
+      },
+      "redactedFields": [
+        "token"
+      ],
+      "status": 200,
+      "upstream": "new",
+      "url": "http://127.0.0.1:8095/api/v1/auth/csrf"
+    },
+    "zeroWrites": {
+      "businessEqual": true,
+      "changed": {},
+      "diagnosticDelta": {
+        "SPRING_SESSION": {
+          "rows": 2,
+          "versionSum": 477
+        },
+        "SPRING_SESSION_ATTRIBUTES": {
+          "rows": 2,
+          "versionSum": 0
+        }
+      }
+    }
+  },
+  "humanApproval": null,
+  "id": "P7-05",
+  "isolation": {
+    "atUtc": "2026-09-17T02:34:20Z",
+    "attemptsAfterProbes": 5,
+    "attemptsFile": [
+      {
+        "atUtc": "2026-09-17T02:34:19Z",
+        "method": "POST",
+        "path": "/api/__p705-monitor-self-test__"
+      },
+      {
+        "atUtc": "2026-09-17T02:34:20Z",
+        "method": "POST",
+        "path": "/api/projects"
+      },
+      {
+        "atUtc": "2026-09-17T02:34:20Z",
+        "method": "PUT",
+        "path": "/api/projects/1/tags"
+      },
+      {
+        "atUtc": "2026-09-17T02:34:20Z",
+        "method": "PATCH",
+        "path": "/api/projects/1"
+      },
+      {
+        "atUtc": "2026-09-17T02:34:20Z",
+        "method": "DELETE",
+        "path": "/api/projects/1"
+      }
+    ],
+    "attemptsFileMethods": [
+      "POST",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE"
+    ],
+    "expectedAfterProbes": 5,
+    "monitor": {
+      "after": 1,
+      "atUtc": "2026-09-17T02:34:19Z",
+      "before": 0,
+      "probeCode": "WRITE_FACE_FROZEN",
+      "probeStatus": 423,
+      "works": true
+    },
+    "probes": [
+      {
+        "code": "WRITE_FACE_FROZEN",
+        "method": "POST",
+        "path": "/api/projects",
+        "status": 423
+      },
+      {
+        "code": "WRITE_FACE_FROZEN",
+        "method": "PUT",
+        "path": "/api/projects/1/tags",
+        "status": 423
+      },
+      {
+        "code": "WRITE_FACE_FROZEN",
+        "method": "PATCH",
+        "path": "/api/projects/1",
+        "status": 423
+      },
+      {
+        "code": "WRITE_FACE_FROZEN",
+        "method": "DELETE",
+        "path": "/api/projects/1",
+        "status": 423
+      }
+    ],
+    "refusedAll": true,
+    "windowSilent": true,
+    "windowWriteAttempts": 1
+  },
+  "monitor": {
+    "after": 1,
+    "atUtc": "2026-09-17T02:34:19Z",
+    "before": 0,
+    "probeCode": "WRITE_FACE_FROZEN",
+    "probeStatus": 423,
+    "works": true
+  },
+  "ownership": {
+    "apiPid": 50775,
+    "checkedAtUtc": "2026-09-17T02:34:19Z",
+    "items": [
+      {
+        "commandLine": "/Users/dgjin/dgjinapp/apphub/.tools/java21/bin/java -jar /Users/dgjin/dgjinapp/apphub/backend/apphub-api/target/apphub-api-0.1.0-SNAPSHOT.jar",
+        "corroborated": true,
+        "expectedOwner": "the recorded apphub-api process (api.pid)",
+        "expectedPids": [
+          50775
+        ],
+        "item": "new-api",
+        "listeners": [
+          {
+            "command": "java",
+            "pid": 50775
+          }
+        ],
+        "port": 8094,
+        "reason": "every listener matches the expected owner (the recorded apphub-api process (api.pid))",
+        "verified": true
+      },
+      {
+        "expectedOwner": "this rehearsal process (entrance stand-in proxy)",
+        "expectedPids": [
+          50724
+        ],
+        "item": "entrance",
+        "listeners": [
+          {
+            "command": "Python",
+            "pid": 50724
+          }
+        ],
+        "port": 8095,
+        "reason": "every listener matches the expected owner (this rehearsal process (entrance stand-in proxy))",
+        "verified": true
+      },
+      {
+        "expectedOwner": "this rehearsal process (legacy stand-in)",
+        "expectedPids": [
+          50724
+        ],
+        "item": "legacy",
+        "listeners": [
+          {
+            "command": "Python",
+            "pid": 50724
+          }
+        ],
+        "port": 9200,
+        "reason": "every listener matches the expected owner (this rehearsal process (legacy stand-in))",
+        "verified": true
+      },
+      {
+        "containerMapping": "3306/tcp -> 127.0.0.1:33314",
+        "containerRunning": true,
+        "expectedOwner": "the container engine publishing apphub-p705-mysql on loopback only",
+        "item": "database",
+        "listeners": [
+          {
+            "command": "ssh",
+            "pid": 33269
+          }
+        ],
+        "port": 33314,
+        "reason": "the engine publishes the database port on loopback only and no application process of this inventory owns it",
+        "verified": true
+      }
+    ],
+    "lsof": {
+      "available": true,
+      "path": "/usr/sbin/lsof"
+    },
+    "rehearsalPid": 50724,
+    "verified": true
+  },
+  "preCutover": {
+    "atUtc": "2026-09-17T02:34:19Z",
+    "entranceState": {
+      "requests": {
+        "legacy": 0,
+        "new": 0
+      },
+      "switches": [],
+      "upstream": "legacy"
+    },
+    "probe": {
+      "body": {
+        "note": "loopback stand-in for the old system; not the real legacy service",
+        "path": "/",
+        "system": "legacy-stand-in"
+      },
+      "redactedFields": [],
+      "status": 200,
+      "upstream": "legacy",
+      "url": "http://127.0.0.1:8095/"
+    },
+    "servesLegacy": true
+  },
+  "recordedAtUtc": "2026-09-17T03:54:40Z",
+  "references": {
+    "abortRecoveryRehearsal": {
+      "path": "docs/evidence/P7/cutover-abort-and-recovery.json",
+      "sha256": "c86ae96fbc1926e29b83885b187fe0ba186e33692ca24b1ae446cfbe1f4059f0"
+    },
+    "cutoverChecklist": {
+      "path": "docs/cutover.md",
+      "sha256": "d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a"
+    },
+    "reproduce": "env JAVA_HOME=$PWD/.tools/java21 PATH=$PWD/.tools/java21/bin:$PATH python3 tools/single-writer-inventory.py run (isolated loopback only; run 'down' afterwards)",
+    "steps": [
+      "active-target.json",
+      "health.json",
+      "inventory.json",
+      "isolation.json",
+      "monitor.json",
+      "ownership.json",
+      "pre-cutover.json",
+      "seed.json",
+      "up.json"
+    ]
+  },
+  "releaseDecision": {
+    "allowed": true,
+    "reason": "every single-writer guarantee is verified; the release decision itself still belongs to the human approval matrix",
+    "unmet": []
+  },
+  "releaseFacts": {
+    "auditTrailPresent": true,
+    "entranceServesNew": true,
+    "healthAllGreen": true,
+    "legacyWriteFaceClosed": true,
+    "processOwnershipVerified": true,
+    "writesLandedInNewSystem": true
+  },
+  "releaseMatrix": [
+    {
+      "allowed": true,
+      "case": "all guarantees as verified live",
+      "reason": "every single-writer guarantee is verified; the release decision itself still belongs to the human approval matrix",
+      "unmet": []
+    },
+    {
+      "allowed": false,
+      "case": "guarantee removed: processOwnershipVerified",
+      "reason": "release refused: not every single-writer guarantee is verified - 无法保证则不放行 (cutover.md G9 / P7-05)",
+      "unmet": [
+        "process ownership of every listening port is verified (lsof available and every listener matches its expected owner)"
+      ]
+    },
+    {
+      "allowed": false,
+      "case": "guarantee removed: healthAllGreen",
+      "reason": "release refused: not every single-writer guarantee is verified - 无法保证则不放行 (cutover.md G9 / P7-05)",
+      "unmet": [
+        "the new system, the entrance, the database and the old read surface answer their health probes"
+      ]
+    },
+    {
+      "allowed": false,
+      "case": "guarantee removed: entranceServesNew",
+      "reason": "release refused: not every single-writer guarantee is verified - 无法保证则不放行 (cutover.md G9 / P7-05)",
+      "unmet": [
+        "the entrance actively serves the new stack for every read and write"
+      ]
+    },
+    {
+      "allowed": false,
+      "case": "guarantee removed: writesLandedInNewSystem",
+      "reason": "release refused: not every single-writer guarantee is verified - 无法保证则不放行 (cutover.md G9 / P7-05)",
+      "unmet": [
+        "the post-cutover writes exist in the new system's store and nowhere else"
+      ]
+    },
+    {
+      "allowed": false,
+      "case": "guarantee removed: auditTrailPresent",
+      "reason": "release refused: not every single-writer guarantee is verified - 无法保证则不放行 (cutover.md G9 / P7-05)",
+      "unmet": [
+        "the new system's audit trail carries the post-cutover write window, actor-attributed"
+      ]
+    },
+    {
+      "allowed": false,
+      "case": "guarantee removed: legacyWriteFaceClosed",
+      "reason": "release refused: not every single-writer guarantee is verified - 无法保证则不放行 (cutover.md G9 / P7-05)",
+      "unmet": [
+        "the old unauthenticated write face is isolated (monitor proven live, entrance window silent, every write probe refused 423 and recorded)"
+      ]
+    }
+  ],
+  "retirement": {
+    "executed": false,
+    "requires": "the explicit approval of the 旧服务停止退役 action in the cutover.md approval matrix; this rehearsal stops only its own loopback stand-ins",
+    "statement": "the old service is not stopped, retired or decommissioned by this rehearsal; retirement requires its own explicit approval (退役/停止旧服务另需明确批准)"
+  },
+  "title": "post-cutover single-writer service inventory rehearsal (isolated)",
+  "verdict": "pass"
+}

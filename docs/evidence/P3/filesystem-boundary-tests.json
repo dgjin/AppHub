@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-09-14T01:15:02.847562+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.api.file.ControlledFileHttpIntegrationTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.file.ControlledFileHttpIntegrationTest.xml",
+      "sha256": "4bee8a346b5754f4eb0e4a2ece07d9e43335edeca64f686fd3aa3ca572eb3a66"
+    }
+  ],
+  "totals": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

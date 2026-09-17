@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "apphub 系统功能调用关系",
+    "locale": "zh-CN",
+    "output": "docs/diagrams/apphub-functional-call-relationships.html",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [1080, 600]
+  },
+  "participants": [
+    { "id": "ui", "type": "frontend", "label": "浏览器界面", "sublabel": "应用门户 · 控制台" },
+    { "id": "api", "type": "backend", "label": "apphub-api", "sublabel": ":8081 · 控制器 + 服务 + core 原语" },
+    { "id": "db", "type": "database", "label": "MySQL 8.4", "sublabel": "隔离实例 :33306" },
+    { "id": "runner", "type": "backend", "label": "apphub-runner", "sublabel": "任务循环 · 短停切换" },
+    { "id": "apps", "type": "external", "label": "受管应用进程", "sublabel": "LOCAL_PROCESS 实例" }
+  ],
+  "segments": [
+    { "from": 150, "to": 280, "label": "① 会话与门户加载" },
+    { "from": 288, "to": 386, "label": "② 门户互动持久化（V6 新增）" },
+    { "from": 392, "to": 520, "label": "③ 受控执行与观察" }
+  ],
+  "messages": [
+    { "from": "ui", "to": "api", "y": 160, "label": "POST /auth/login（CSRF + 限速）", "variant": "emphasis" },
+    { "from": "api", "to": "ui", "y": 188, "label": "200 会话建立（Cookie）", "variant": "return" },
+    { "from": "ui", "to": "api", "y": 216, "label": "GET /portal/apps · interactions", "variant": "emphasis" },
+    { "from": "api", "to": "db", "y": 242, "label": "成员过滤 + 访问/点赞聚合" },
+    { "from": "api", "to": "ui", "y": 268, "label": "200 卡片 · 访问数 · 点赞数", "variant": "return" },
+    { "from": "ui", "to": "api", "y": 296, "label": "POST /portal/custom-apps（图标三态）", "variant": "emphasis" },
+    { "from": "api", "to": "db", "y": 322, "label": "portal_custom_apps 落库" },
+    { "from": "ui", "to": "api", "y": 348, "label": "访问上报 + 点赞/取消" },
+    { "from": "api", "to": "db", "y": 374, "label": "visits 只追加 · likes 幂等" },
+    { "from": "ui", "to": "api", "y": 400, "label": "提交任务 / 发布（幂等键）", "variant": "emphasis" },
+    { "from": "api", "to": "db", "y": 426, "label": "冻结版本 → 入队 QUEUED" },
+    { "from": "runner", "to": "db", "y": 452, "label": "SKIP LOCKED 领取 · 守卫写回", "variant": "emphasis" },
+    { "from": "runner", "to": "apps", "y": 478, "label": "启动/切换 · 真实健康探测" },
+    { "from": "ui", "to": "api", "y": 504, "label": "GET /jobs/{id}/events（SSE）", "variant": "dashed" }
+  ],
+  "activations": [
+    { "participant": "api", "from": 174, "to": 274, "type": "backend" },
+    { "participant": "api", "from": 290, "to": 380, "type": "backend" },
+    { "participant": "api", "from": 394, "to": 432, "type": "backend" },
+    { "participant": "api", "from": 498, "to": 510, "type": "backend" },
+    { "participant": "db", "from": 236, "to": 274, "type": "database" },
+    { "participant": "db", "from": 316, "to": 380, "type": "database" },
+    { "participant": "db", "from": 420, "to": 458, "type": "database" },
+    { "participant": "runner", "from": 446, "to": 484, "type": "backend" },
+    { "participant": "apps", "from": 472, "to": 484, "type": "external" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "门户互动持久化（V6）", "items": [
+      "手工应用图标三态：自动 favicon / 链接 / 上传字节校验",
+      "访问与点赞全部落库：portal_app_visits 只追加、portal_app_likes 幂等",
+      "门户不留本地副本，计数一律来自服务端聚合"
+    ] },
+    { "dot": "emerald", "title": "受控执行契约", "items": [
+      "提交先回执 202，Runner 以 SKIP LOCKED 短事务领取",
+      "冻结脚本/配置/秘密版本；旧代次写回一律拒绝",
+      "取消与超时先确认回收，无法确认则冻结 UNKNOWN"
+    ] },
+    { "dot": "orange", "title": "发布与回滚纪律", "items": [
+      "构建失败不动旧实例；健康确认才移动活动指针（CAS）",
+      "回滚不重建、不恢复业务库数据（Flyway 只向前）",
+      "前端隐藏按钮不构成授权——每请求实时复检"
+    ] }
+  ]
+}

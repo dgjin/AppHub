@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-09-15T14:44:57.120446+00:00",
+  "environment": "macOS 27.0 (aarch64) / Zulu 21.0.12.1 / MySQL 8.4 Testcontainers / Node v22.23.1 / vitest 3.2.7 (jsdom 26.1.0)",
+  "selectedSuites": [
+    "dev.apphub.api.ai.AiNoExecutionHttpIntegrationTest",
+    "src/components/ai-no-execution.test.tsx",
+    "src/components/ai-assistant.test.tsx"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.ai.AiNoExecutionHttpIntegrationTest.xml",
+      "sha256": "921294b93e30eed8c59b677bf75594c9f035e8c93f9ef25656c5dc000253935b"
+    },
+    {
+      "file": "TEST-p507-vitest-full.xml",
+      "sha256": "a927e2be85958717577bcfedb01287857cc759b0b6719b7a4ba0206a8128e9b5"
+    }
+  ],
+  "totals": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

@@ -1,0 +1,35 @@
+{
+  "recordedAt": "2026-09-16T09:36:16.927961+00:00",
+  "environment": "macOS 27.0 (aarch64) / Zulu 21.0.12.1 / MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.core.execution.JobLogStoreTest",
+    "dev.apphub.core.release.ArtifactStoreTest",
+    "dev.apphub.api.execution.HealthCheckHttpIntegrationTest",
+    "dev.apphub.api.execution.HealthPropertiesTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.execution.HealthCheckHttpIntegrationTest.xml",
+      "sha256": "fadffce3c104da48116e00c5f561ac6c9d15144892fb3234f5d69c074f719bcf"
+    },
+    {
+      "file": "TEST-dev.apphub.api.execution.HealthPropertiesTest.xml",
+      "sha256": "f0e807dea852c64969bff2b6658473cc96c0f755b84e1713c83fcc1dc01f5330"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.JobLogStoreTest.xml",
+      "sha256": "ea51972cce2c27932d3010b1cc710b90a01ad673c9ce279cb36a67678dfa6f43"
+    },
+    {
+      "file": "TEST-dev.apphub.core.release.ArtifactStoreTest.xml",
+      "sha256": "6a8e4894e79df4df9e5e806a589276eb44ca0609752cd8df0b4c8d63073de583"
+    }
+  ],
+  "totals": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

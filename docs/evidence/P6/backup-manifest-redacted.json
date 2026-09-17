@@ -1,0 +1,323 @@
+{
+  "item": "P6-05",
+  "kind": "backup-restore-drill",
+  "generatedAtUtc": "2026-09-16T05:18:37Z",
+  "environment": {
+    "platform": "macOS development host, Python 3 standard library only",
+    "devDatabase": "isolated dev MySQL container apphub-dev-mysql (127.0.0.1:33306, schema apphub)",
+    "drillStack": "dedicated stack containers (apphub-p605-ci-mysql, 127.0.0.1:33308, schema apphub_ci) seeded through the real /api/v1",
+    "untouched": "the legacy service on :3000 and the shared MySQL on :3306 were not contacted",
+    "secrets": "passwords and key values were sourced into the environment only; the tool scans for their bytes and never prints, stores or records a value"
+  },
+  "tool": {
+    "file": "tools/apphub-backup.py",
+    "sha256": "088dcef2dd16d2ca74e2c4310dcaffba36b62d5f6a840e5a644b41a6de01cd9f",
+    "tests": "tools/test_apphub_backup.py",
+    "testsSha256": "bcb93b3ca7f2c9558d528b203d03ae034d35bb4b69c393443d7e19f7c73d73e3"
+  },
+  "devSnapshot": {
+    "setDirectory": ".local/p605-backups/apphub-backup-20260916T013057Z",
+    "status": "failed",
+    "problems": [
+      "artifacts: 1 storage key(s) do not match the store shape"
+    ],
+    "references": {
+      "secrets": {
+        "referenced": 3,
+        "matched": 3,
+        "invalid": [],
+        "orphanFiles": 0
+      },
+      "configs": {
+        "referenced": 6,
+        "matched": 6,
+        "invalid": [],
+        "orphanFiles": 0
+      },
+      "artifacts": {
+        "referenced": 1,
+        "matched": 0,
+        "invalid": [
+          "p505/fixture.bin"
+        ],
+        "orphanFiles": 0
+      },
+      "scripts": {
+        "registered": 2,
+        "invalid": [],
+        "note": "definitions live in database columns; the key has no file face"
+      },
+      "logs": {
+        "jobs": 13,
+        "jobsWithFile": 0,
+        "jobsWithoutFile": 13,
+        "orphanFiles": 0
+      }
+    },
+    "dumpFile": "apphub.sql.gz",
+    "dumpBytes": 22180,
+    "dumpSha256": "dae8ccbaff71eac1c0f5a57b9bebdd9f4fdc2d1549beb8b5c317225acedfba58",
+    "keySeparation": {
+      "absent": true,
+      "findings": [],
+      "forbiddenValueEnvs": [
+        "APPHUB_SECRET_MASTER_KEY",
+        "APPHUB_LOG_CURSOR_KEY"
+      ]
+    },
+    "consistencyPoint": {
+      "order": [
+        "mysqldump --single-transaction",
+        "reference query",
+        "archive directories"
+      ],
+      "dumpStartedUtc": "2026-09-16T01:30:57Z",
+      "dumpFinishedUtc": "2026-09-16T01:30:57Z",
+      "referenceQueriedUtc": "2026-09-16T01:30:57Z",
+      "archiveFinishedUtc": "2026-09-16T01:30:57Z",
+      "rationale": "append-only directories: every file the dump snapshot references exists before the dump, so the later archive contains it; files written between dump and archive are surplus, not gaps"
+    },
+    "permissions": {
+      "directoryMode": "750",
+      "fileMode": "600"
+    }
+  },
+  "isolatedSnapshot": {
+    "setDirectory": ".local/p605-drill/e2e-backups/apphub-backup-20260916T013100Z",
+    "status": "passed",
+    "problems": [],
+    "references": {
+      "secrets": {
+        "referenced": 0,
+        "matched": 0,
+        "invalid": [],
+        "orphanFiles": 0
+      },
+      "configs": {
+        "referenced": 1,
+        "matched": 1,
+        "invalid": [],
+        "orphanFiles": 0
+      },
+      "artifacts": {
+        "referenced": 0,
+        "matched": 0,
+        "invalid": [],
+        "orphanFiles": 0
+      },
+      "scripts": {
+        "registered": 2,
+        "invalid": [],
+        "note": "definitions live in database columns; the key has no file face"
+      },
+      "logs": {
+        "jobs": 0,
+        "jobsWithFile": 0,
+        "jobsWithoutFile": 0,
+        "orphanFiles": 0
+      }
+    },
+    "dumpFile": "apphub_ci.sql.gz",
+    "dumpBytes": 12536,
+    "dumpSha256": "7c7feffa9cfda8123c5bf9dbedbf1934d1d40fea1e943fc4a94edbbce319178a",
+    "keySeparation": {
+      "absent": true,
+      "findings": [],
+      "forbiddenValueEnvs": [
+        "APPHUB_SECRET_MASTER_KEY",
+        "APPHUB_LOG_CURSOR_KEY"
+      ]
+    },
+    "consistencyPoint": {
+      "order": [
+        "mysqldump --single-transaction",
+        "reference query",
+        "archive directories"
+      ],
+      "dumpStartedUtc": "2026-09-16T01:31:00Z",
+      "dumpFinishedUtc": "2026-09-16T01:31:00Z",
+      "referenceQueriedUtc": "2026-09-16T01:31:00Z",
+      "archiveFinishedUtc": "2026-09-16T01:31:00Z",
+      "rationale": "append-only directories: every file the dump snapshot references exists before the dump, so the later archive contains it; files written between dump and archive are surplus, not gaps"
+    },
+    "permissions": {
+      "directoryMode": "750",
+      "fileMode": "600"
+    }
+  },
+  "negatives": {
+    "sourceSet": ".local/p605-drill/e2e-backups/apphub-backup-20260916T013100Z",
+    "n1MissingArchive": {
+      "exit": 1,
+      "errors": [
+        "configs.tar.gz: missing"
+      ]
+    },
+    "n2AlteredArchive": {
+      "exit": 1,
+      "errors": [
+        "configs.tar.gz: size 244 != recorded 243"
+      ]
+    },
+    "n3MemberTamper": {
+      "memberChanged": true,
+      "verifyExit": 0,
+      "restoreExit": 1,
+      "memberNote": "apphub-backup: configs.tar.gz: member 1/1/1.json does not match the manifest digest",
+      "bytesLandedOnDisk": false,
+      "partialResidue": 0
+    },
+    "n4RestoreFilesOnly": {
+      "exit": 0,
+      "files": {
+        "secrets": {
+          "restored": 0,
+          "absent": true
+        },
+        "configs": {
+          "restored": 1
+        },
+        "artifacts": {
+          "restored": 0,
+          "absent": true
+        },
+        "logs": {
+          "restored": 0,
+          "absent": true
+        }
+      },
+      "restoredPath": "configs/1/1/1.json",
+      "exists": true,
+      "mode": "0o600"
+    },
+    "n5NonEmptyTarget": {
+      "exit": 1,
+      "note": "apphub-backup: /Users/dgjin/dgjinapp/apphub/.local/p605-drill/negatives/n4-target exists and is not empty; refusing to restore over existing state"
+    }
+  },
+  "keyScanWithRealKeyBytes": {
+    "status": "failed",
+    "findings": [
+      "environment-file shape: configs/1/1/leaked.env",
+      "configs/1/1/leaked.env: APPHUB_SECRET_MASTER_KEY=",
+      "configs/1/1/leaked.env: forbidden value"
+    ],
+    "valueInOutput": false,
+    "note": "a configs copy received an environment-shaped file holding the real APPHUB_SECRET_MASTER_KEY value; three markers fired; the value never appears in any tool output"
+  },
+  "prune": {
+    "backupDir": ".local/p605-drill/e2e-backups",
+    "keepDaily": 1,
+    "keepWeekly": 1,
+    "dryRun": {
+      "keep": [
+        "apphub-backup-20260916T013100Z"
+      ],
+      "delete": [
+        "apphub-backup-20260916T012852Z"
+      ],
+      "untouched": []
+    },
+    "applyApplied": true,
+    "resultingDirectory": [
+      "apphub-backup-20260916T013100Z"
+    ]
+  },
+  "checks": [
+    {
+      "name": "tool and test digests pinned",
+      "detail": "tools/apphub-backup.py sha256 088dcef2dd16d2ca74e2c4310dcaffba36b62d5f6a840e5a644b41a6de01cd9f; tools/test_apphub_backup.py sha256 bcb93b3ca7f2c9558d528b203d03ae034d35bb4b69c393443d7e19f7c73d73e3",
+      "result": "passed"
+    },
+    {
+      "name": "backup tool unit tests",
+      "detail": "python3 -B tools/test_apphub_backup.py -> Ran 21 tests, OK (order, references, key scan, digests, restore refusals, retention, default stamp, modes)",
+      "result": "passed"
+    },
+    {
+      "name": "full tools regression suite",
+      "detail": ".tools/contract-venv/bin/python -B -m unittest discover -s tools -p 'test_*.py' -> Ran 188 tests, OK",
+      "result": "passed"
+    },
+    {
+      "name": "dev snapshot (real isolated state) fails closed",
+      "detail": "status=failed; problems=['artifacts: 1 storage key(s) do not match the store shape']; the P5-05 walkthrough fixture release row (storage_key 'p505/fixture.bin') does not match the artifact store shape, so the set is refused instead of trusted",
+      "result": "passed"
+    },
+    {
+      "name": "dev snapshot references",
+      "detail": "secrets 3/3 matched, configs 6/6 matched, scripts registered 2, jobs 13 (jobsWithFile 0)",
+      "result": "passed"
+    },
+    {
+      "name": "dev snapshot key-separation scan",
+      "detail": "absent=True (no marker, no env-shape file inside the protected state); forbidden value envs were passed but no value was found or recorded",
+      "result": "passed"
+    },
+    {
+      "name": "isolated snapshot through real API-created references passes",
+      "detail": "status=passed; problems=[]; configs 1/1 matched; scripts registered 2",
+      "result": "passed"
+    },
+    {
+      "name": "verify re-hashes a passing set",
+      "detail": "verify -> status=passed, errors=[] (exit 0)",
+      "result": "passed"
+    },
+    {
+      "name": "consistency point order recorded",
+      "detail": "['mysqldump --single-transaction', 'reference query', 'archive directories'] with timestamps 2026-09-16T01:31:00Z <= 2026-09-16T01:31:00Z <= 2026-09-16T01:31:00Z",
+      "result": "passed"
+    },
+    {
+      "name": "N1 missing archive detected",
+      "detail": "verify exit=1, errors=['configs.tar.gz: missing']",
+      "result": "passed"
+    },
+    {
+      "name": "N2 altered archive bytes detected",
+      "detail": "verify exit=1, errors=['configs.tar.gz: size 244 != recorded 243']",
+      "result": "passed"
+    },
+    {
+      "name": "N3 member tamper with refreshed archive hash: verify passes, restore refuses, nothing lands",
+      "detail": "verifyExit=0, restoreExit=1, bytesLandedOnDisk=False, partialResidue=0; member message: apphub-backup: configs.tar.gz: member 1/1/1.json does not match the manifest digest",
+      "result": "passed"
+    },
+    {
+      "name": "N4 pristine set restores files",
+      "detail": "restore --files-only exit=0, configs/1/1/1.json mode 0o600",
+      "result": "passed"
+    },
+    {
+      "name": "N5 non-empty target refused",
+      "detail": "exit=1: apphub-backup: /Users/dgjin/dgjinapp/apphub/.local/p605-drill/negatives/n4-target exists and is not empty; refusing to restore over existing state",
+      "result": "passed"
+    },
+    {
+      "name": "key scan against real key bytes refuses",
+      "detail": "status=failed; findings=['environment-file shape: configs/1/1/leaked.env', 'configs/1/1/leaked.env: APPHUB_SECRET_MASTER_KEY=', 'configs/1/1/leaked.env: forbidden value']; the real value appears in no output: key-value-in-output=False",
+      "result": "passed"
+    },
+    {
+      "name": "prune keeps the newest set per day and week",
+      "detail": "dry-run keep=['apphub-backup-20260916T013100Z'] delete=['apphub-backup-20260916T012852Z']; apply removed the older set; remaining=['apphub-backup-20260916T013100Z']",
+      "result": "passed"
+    },
+    {
+      "name": "backup set layout stays within the operations-snapshot reach",
+      "detail": "flat stamp directory with top-level files only; observed files: apphub-backup-20260916T013100Z/apphub_ci.sql.gz, apphub-backup-20260916T013100Z/configs.tar.gz, apphub-backup-20260916T013100Z/manifest.json",
+      "result": "passed"
+    },
+    {
+      "name": "backup set permissions observed",
+      "detail": "directory 0o750; files {'apphub_ci.sql.gz': '0o600', 'configs.tar.gz': '0o600', 'manifest.json': '0o600'}",
+      "result": "passed"
+    }
+  ],
+  "notCovered": [
+    "isolated Linux restore drill (P6-06): this item verifies the backup side and the restore refusals; the real restore service rehearsal belongs to P6-06",
+    "backup set static encryption is not implemented (directory permissions and media escrow stand in)",
+    "RPO/RTO numbers are not confirmed (P6-07)"
+  ]
+}

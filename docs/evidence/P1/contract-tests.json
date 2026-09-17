@@ -1,0 +1,188 @@
+{
+  "recordedAt": "2026-09-13T17:13:33.940937+00:00",
+  "status": "passed",
+  "surface": "packaged-api-static-openapi-contract",
+  "baseUrl": "http://127.0.0.1:8081",
+  "contractSha256": "70a55c8df65766f42a11561ec7d16b0d3ef72ab663a031414e1ebaedb3aea114",
+  "validator": {
+    "name": "jsonschema",
+    "version": "4.25.1",
+    "draft": "2020-12"
+  },
+  "steps": [
+    {
+      "name": "anonymous-identity-denied",
+      "method": "GET",
+      "path": "/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "schemaValidated": true
+    },
+    {
+      "name": "missing-csrf-denied",
+      "method": "POST",
+      "path": "/auth/login",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "schemaValidated": true
+    },
+    {
+      "name": "csrf-bootstrap",
+      "method": "GET",
+      "path": "/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "schemaValidated": true
+    },
+    {
+      "name": "form-login",
+      "method": "POST",
+      "path": "/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "schemaValidated": true
+    },
+    {
+      "name": "csrf-bootstrap",
+      "method": "GET",
+      "path": "/auth/csrf",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "schemaValidated": true
+    },
+    {
+      "name": "current-user",
+      "method": "GET",
+      "path": "/auth/me",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "schemaValidated": true
+    },
+    {
+      "name": "account-page",
+      "method": "GET",
+      "path": "/admin/users",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "schemaValidated": true
+    },
+    {
+      "name": "invalid-pagination",
+      "method": "GET",
+      "path": "/admin/users",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "schemaValidated": true
+    },
+    {
+      "name": "invalid-account",
+      "method": "POST",
+      "path": "/admin/users",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "schemaValidated": true
+    },
+    {
+      "name": "create-account",
+      "method": "POST",
+      "path": "/admin/users",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "schemaValidated": true
+    },
+    {
+      "name": "duplicate-account",
+      "method": "POST",
+      "path": "/admin/users",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "schemaValidated": true
+    },
+    {
+      "name": "missing-if-match",
+      "method": "PUT",
+      "path": "/admin/users/{userId}",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "schemaValidated": true
+    },
+    {
+      "name": "malformed-if-match",
+      "method": "PUT",
+      "path": "/admin/users/{userId}",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "schemaValidated": true
+    },
+    {
+      "name": "disable-synthetic-account",
+      "method": "PUT",
+      "path": "/admin/users/{userId}",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "schemaValidated": true
+    },
+    {
+      "name": "stale-if-match",
+      "method": "PUT",
+      "path": "/admin/users/{userId}",
+      "expectedStatus": 412,
+      "actualStatus": 412,
+      "schemaValidated": true
+    },
+    {
+      "name": "malformed-json",
+      "method": "POST",
+      "path": "/admin/users",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "schemaValidated": true
+    },
+    {
+      "name": "unsupported-login-media",
+      "method": "POST",
+      "path": "/auth/login",
+      "expectedStatus": 415,
+      "actualStatus": 415,
+      "schemaValidated": true
+    },
+    {
+      "name": "logout",
+      "method": "POST",
+      "path": "/auth/logout",
+      "expectedStatus": 204,
+      "actualStatus": 204,
+      "schemaValidated": true
+    },
+    {
+      "name": "logged-out-identity-denied",
+      "method": "GET",
+      "path": "/auth/me",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "schemaValidated": true
+    }
+  ],
+  "failures": [],
+  "coveredOperations": [
+    "GET /admin/users",
+    "GET /auth/csrf",
+    "GET /auth/me",
+    "POST /admin/users",
+    "POST /auth/login",
+    "POST /auth/logout",
+    "PUT /admin/users/{userId}"
+  ],
+  "cleanup": {
+    "syntheticAccountDisabled": true,
+    "syntheticAccountId": "3"
+  },
+  "limitations": "P1 seven operations only; future stages are not runtime-tested. Fault-injected 503 semantics are tested by SecurityHttpIntegrationTest. Synthetic account is disabled, not deleted, to preserve audit references.",
+  "redaction": "No request/response payloads, cookies, tokens, passwords, environment dumps or exception messages retained.",
+  "generatedControllerOperations": 5,
+  "securityFilterOperations": [
+    "POST /auth/login",
+    "POST /auth/logout"
+  ],
+  "completedAt": "2026-09-13T17:13:34.701262+00:00"
+}

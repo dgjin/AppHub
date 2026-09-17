@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-09-17T08:20:27.436752+00:00",
+  "environment": "macOS arm64 / Node 22.23.1 / vitest 4.1.11",
+  "selectedSuites": [
+    "src/components/custom-app-form.test.tsx",
+    "src/components/portal-custom-apps.test.tsx",
+    "src/api/endpoints.test.ts",
+    "src/api/client.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "TEST-frontend-api-contract.xml",
+      "sha256": "f63b55634374105843f89cacd36c1c6774fb6572d571f4e576b2a5b6b8156715"
+    }
+  ],
+  "totals": {
+    "tests": 83,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

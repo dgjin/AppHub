@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-09-14T04:23:16.280543+00:00",
+  "environment": "macOS 27.0 / Java 21 (Zulu 21.52.203) / MySQL 8.4 (Testcontainers)",
+  "selectedSuites": [
+    "dev.apphub.core.execution.JobLeaseServiceMySqlTest",
+    "dev.apphub.core.execution.JobRecoveryServiceMySqlTest",
+    "dev.apphub.runner.execution.RunnerJobLoopMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.core.execution.JobLeaseServiceMySqlTest.xml",
+      "sha256": "c560cbf6c421ef1fc3ae1e3feed0a92f773bdd9cd6ef052b365ada79031a4711"
+    },
+    {
+      "file": "TEST-dev.apphub.core.execution.JobRecoveryServiceMySqlTest.xml",
+      "sha256": "5a6463033356306dfcf7ffd5443571e32c3b99d3199bcb14bb848329047307b0"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerJobLoopMySqlTest.xml",
+      "sha256": "03d460625978c8d0ee08f3341b6db1766f6d8d5a3f66398507c511131b98eb96"
+    }
+  ],
+  "totals": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

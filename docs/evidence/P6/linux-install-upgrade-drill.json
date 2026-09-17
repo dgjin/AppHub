@@ -1,0 +1,628 @@
+{
+  "id": "linux-install-upgrade-drill",
+  "title": "P6-03 real-machine Linux install/upgrade drill (dedicated colima guest)",
+  "status": "passed",
+  "recordedAtUtc": "2026-09-17T01:29:14Z",
+  "scope": "clean guest -> shipped deploy tree -> two-phase provisioning -> install -> manual steps -> start -> verification matrix -> v1->v2 upgrade -> four failure paths -> cleanup",
+  "profile": "apphub",
+  "environment": {
+    "os": "Ubuntu 24.04.4 LTS",
+    "kernel": "6.8.0-100-generic",
+    "arch": "aarch64",
+    "cpus": "2",
+    "mem_mb": "3902",
+    "java": "openjdk version \"21.0.12\" 2026-07-21",
+    "nginx": "nginx version: nginx/1.24.0 (Ubuntu)",
+    "mysql": "mysql Ver 8.0.46-0ubuntu0.24.04.4 for Linux on aarch64 ((Ubuntu))",
+    "systemd": "systemd 255 (255.4-1ubuntu8.12)"
+  },
+  "versionChain": {
+    "installed": "0.1.0-SNAPSHOT",
+    "upgraded": "0.1.1-SNAPSHOT",
+    "failurePath": "0.1.2-SNAPSHOT"
+  },
+  "artifacts": {
+    "v1": {
+      "apiSha256": "sha256:749d8895e2111eb410e3d9b93db26448eee0d64c491d3ecc53b9e04a77e338f5",
+      "runnerSha256": "sha256:dcc9147e3a0f166c1a1fa87be2422b43f80f80acf92eca7ce238b2d417a238ca"
+    },
+    "v2": {
+      "apiSha256": "sha256:87aabf4070fef9955c798f5fb402573d8c6c79e86d3630adeaf53106aa26db96",
+      "runnerSha256": "sha256:41c0066045a50454cfe582d6d1a044a97e8671c83382e21ecfbb758b4a809ad3"
+    },
+    "v3": {
+      "apiSha256": "sha256:c5e13c82452714faf707378e8812ff25febc721fd90b453a0561cb0e778e98e4",
+      "runnerSha256": "sha256:2cd91737e4c66eedbddb1d49bae005c684d70732de5b8d64adceaae09de4eecf"
+    }
+  },
+  "steps": [
+    {
+      "id": "host-preflight",
+      "label": "host tools, guest reachability, guest packages",
+      "seconds": 2.1,
+      "detail": {
+        "profile": "apphub",
+        "guest": {
+          "os": "Ubuntu 24.04.4 LTS",
+          "kernel": "6.8.0-100-generic",
+          "arch": "aarch64",
+          "java": "openjdk version \"21.0.12\" 2026-07-21",
+          "nginx": "nginx version: nginx/1.24.0 (Ubuntu)",
+          "mysql": "mysql Ver 8.0.46-0ubuntu0.24.04.4 for Linux on aarch64 ((Ubuntu))"
+        },
+        "doctor": {
+          "tool_java": "ok",
+          "tool_nginx": "ok",
+          "tool_mysql": "ok",
+          "tool_unzip": "ok",
+          "tool_openssl": "ok",
+          "tool_curl": "ok",
+          "tool_sha256sum": "ok",
+          "tool_tar": "ok",
+          "tool_cmp": "ok",
+          "tool_mktemp": "ok",
+          "tool_sudo": "ok",
+          "java21": "ok",
+          "www_data": "present",
+          "trust_fc": "1"
+        }
+      }
+    },
+    {
+      "id": "reset-vm",
+      "label": "guest reset to a clean state (proved by absence checks)",
+      "seconds": 0.7,
+      "detail": {
+        "leftovers": "0",
+        "schema_rows": "0",
+        "account_rows": "0"
+      }
+    },
+    {
+      "id": "build-v1-release",
+      "label": "backend reactor package (api+runner) + web dist",
+      "seconds": 0.0,
+      "detail": {
+        "source": "existing target jars (--skip-build)",
+        "apiJar": "backend/apphub-api/target/apphub-api-0.1.0-SNAPSHOT.jar",
+        "apiJarSha256": "sha256:749d8895e2111eb410e3d9b93db26448eee0d64c491d3ecc53b9e04a77e338f5",
+        "runnerJarSha256": "sha256:dcc9147e3a0f166c1a1fa87be2422b43f80f80acf92eca7ce238b2d417a238ca",
+        "webIndexSha256": "sha256:0972c4a9f79dfc40277db1521d014d5a0b6d8b00e1d0a5717a49dc846e2f4ba5"
+      }
+    },
+    {
+      "id": "derive-upgrade-releases",
+      "label": "v2/v3 jars derived by version-stamp rewrite (no rebuild)",
+      "seconds": 0.2,
+      "detail": {
+        "derived": {
+          "0.1.1-SNAPSHOT": {
+            "apiEntries": [
+              "META-INF/MANIFEST.MF",
+              "META-INF/maven/dev.apphub/apphub-api/pom.properties"
+            ],
+            "runnerEntries": [
+              "META-INF/MANIFEST.MF",
+              "META-INF/maven/dev.apphub/apphub-runner/pom.properties"
+            ]
+          },
+          "0.1.2-SNAPSHOT": {
+            "apiEntries": [
+              "META-INF/MANIFEST.MF",
+              "META-INF/maven/dev.apphub/apphub-api/pom.properties"
+            ],
+            "runnerEntries": [
+              "META-INF/MANIFEST.MF",
+              "META-INF/maven/dev.apphub/apphub-runner/pom.properties"
+            ]
+          }
+        },
+        "webFiles": 3,
+        "note": "version stamps rewritten in MANIFEST.MF and pom.properties; everything else copied byte for byte"
+      }
+    },
+    {
+      "id": "transfer-to-vm",
+      "label": "deploy tree + artifacts to the guest (sha256 checked)",
+      "seconds": 7.4,
+      "detail": {
+        "deployFiles": 20,
+        "artifactFiles": 9,
+        "checksum": "all sha256 digests match"
+      }
+    },
+    {
+      "id": "defect-repro-and-refusal",
+      "label": "ERROR 1146 reproduced on the empty schema; fixed script refuses",
+      "seconds": 0.6,
+      "detail": {
+        "rawTableGrantRc": "1",
+        "refusalRc": "1",
+        "rawError": "ERROR 1146 (42S02)",
+        "refusalMessage": "schema 'apphub' has no tables yet"
+      }
+    },
+    {
+      "id": "bootstrap-database",
+      "label": "provision --bootstrap-only (schema, accounts, secrets, migrate grant)",
+      "seconds": 1.3,
+      "detail": {
+        "secrets": [
+          "-rw------- root root /etc/apphub/.bootstrap-admin-password",
+          "-rw------- root root /etc/apphub/api.secrets.env",
+          "-rw------- root root /etc/apphub/migrate.secrets.env",
+          "-rw------- root root /etc/apphub/runner.secrets.env"
+        ]
+      }
+    },
+    {
+      "id": "migrate-v1-schema",
+      "label": "SchemaMigrator migrate+validate with the v1 jar (5 migrations)",
+      "seconds": 2.2,
+      "detail": {
+        "tables": "30",
+        "triggers": "14",
+        "validation": "passed"
+      }
+    },
+    {
+      "id": "apply-per-table-grants",
+      "label": "provision --grants-only on the migrated schema",
+      "seconds": 0.6,
+      "detail": {
+        "grantsRc": "0",
+        "migrateSchemaLevelGrants": "1"
+      }
+    },
+    {
+      "id": "install-v1",
+      "label": "apphub-install.sh (frozen release, units, env files)",
+      "seconds": 0.8,
+      "detail": {
+        "installRc": "0",
+        "current": "0.1.0-SNAPSHOT"
+      }
+    },
+    {
+      "id": "configure-v1",
+      "label": "manual steps: env values, runner row, TLS certificate, nginx site",
+      "seconds": 0.9,
+      "detail": {
+        "runnerRows": "1",
+        "domain": "apphub.local",
+        "nginx": "site enabled, nginx -t ok"
+      }
+    },
+    {
+      "id": "start-v1-health-gate",
+      "label": "systemd enable + 90s health gate",
+      "seconds": 7.0,
+      "detail": {
+        "healthGate": "reached",
+        "apiActive": "active",
+        "runnerActive": "active",
+        "healthListenerPid": "3827875"
+      }
+    },
+    {
+      "id": "verify-v1",
+      "label": "full verification matrix on the installed v1",
+      "seconds": 1.1,
+      "detail": {
+        "current": "0.1.0-SNAPSHOT",
+        "release_dir_mode": "555",
+        "jar_mode": "444",
+        "www_data_read": "yes",
+        "www_data_traverse": "yes",
+        "api_user_read": "yes",
+        "runner_user_read": "yes",
+        "http_port80": "301",
+        "https_root": "200",
+        "spa_marker": "yes",
+        "asset_path": "/assets/index-SlPYuZxX.js",
+        "asset_status": "200",
+        "actuator_via_nginx": "404",
+        "me_anonymous": "401",
+        "hsts_header": "1",
+        "nosniff_header": "1",
+        "tls_subject": "CN = apphub.local",
+        "unit_user": "apphub-api",
+        "unit_nnp": "yes",
+        "unit_protect_system": "strict",
+        "unit_capability": "empty",
+        "process_user": "apphub-api",
+        "process_cmd": "apphub-api.jar",
+        "frozen_sums": "ok",
+        "tables": "30",
+        "triggers": "14",
+        "runner_delete_grants": "0",
+        "api_ddl_grants": "0",
+        "smoke_login": "200",
+        "smoke_projects": "200",
+        "smoke_me": "200"
+      }
+    },
+    {
+      "id": "upgrade-v1-to-v2",
+      "label": "apphub-upgrade.sh 0.1.0 -> 0.1.1 (health gated)",
+      "seconds": 8.7,
+      "detail": {
+        "upgradeRc": "0",
+        "current": "0.1.1-SNAPSHOT",
+        "health": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}"
+      }
+    },
+    {
+      "id": "failure-same-version",
+      "label": "re-upgrading the running version is refused",
+      "seconds": 0.7,
+      "detail": {
+        "refusedRc": "1",
+        "apiActive": "active",
+        "current": "0.1.1-SNAPSHOT",
+        "reason": "current release is already 0.1.1-SNAPSHOT"
+      }
+    },
+    {
+      "id": "failure-preflight-tamper",
+      "label": "tampered release copies refused by apphub-preflight.sh",
+      "seconds": 0.8,
+      "detail": {
+        "tamperJarRc": "1",
+        "tamperVersionRc": "1",
+        "checksumRefusal": "SHA256SUMS mismatch",
+        "versionRefusal": "manifest version != VERSION"
+      }
+    },
+    {
+      "id": "failure-drift-refused",
+      "label": "database drift refused before stopping services",
+      "seconds": 2.6,
+      "detail": {
+        "refusedRc": "1",
+        "apiActive": "active",
+        "runnerActive": "active",
+        "current": "0.1.1-SNAPSHOT",
+        "releaseCreated": "no",
+        "reason": "database does not match the running release"
+      }
+    },
+    {
+      "id": "failure-health-gate",
+      "label": "health gate failure keeps the migrated schema and stops the services",
+      "seconds": 63.0,
+      "detail": {
+        "gateRc": "1",
+        "current": "0.1.2-SNAPSHOT",
+        "releasePresent": "yes",
+        "apiActive": "activating",
+        "reason": "apphub-api did not report UP within 60s; services remain stopped"
+      }
+    },
+    {
+      "id": "recover-and-final-verify",
+      "label": "manual recovery to v3, then the final verification pass",
+      "seconds": 7.5,
+      "detail": {
+        "recoveredTo": "0.1.2-SNAPSHOT",
+        "health": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+        "httpsRoot": "200",
+        "runnerHeartbeatRows": "1",
+        "runnerRestarts": "0",
+        "tables": "30",
+        "lastMigration": "5",
+        "apiStartedMarker": "6",
+        "runnerStartedMarker": "117",
+        "journalErrorLines": "0"
+      }
+    },
+    {
+      "id": "cleanup-vm",
+      "label": "guest cleanup (every drill object removed, proved)",
+      "seconds": 1.4,
+      "detail": {
+        "leftovers": "0",
+        "schemaRows": "0",
+        "kept": false
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "host-preflight",
+      "result": "passed",
+      "detail": {
+        "profile": "apphub",
+        "guest": {
+          "os": "Ubuntu 24.04.4 LTS",
+          "kernel": "6.8.0-100-generic",
+          "arch": "aarch64",
+          "java": "openjdk version \"21.0.12\" 2026-07-21",
+          "nginx": "nginx version: nginx/1.24.0 (Ubuntu)",
+          "mysql": "mysql Ver 8.0.46-0ubuntu0.24.04.4 for Linux on aarch64 ((Ubuntu))"
+        },
+        "doctor": {
+          "tool_java": "ok",
+          "tool_nginx": "ok",
+          "tool_mysql": "ok",
+          "tool_unzip": "ok",
+          "tool_openssl": "ok",
+          "tool_curl": "ok",
+          "tool_sha256sum": "ok",
+          "tool_tar": "ok",
+          "tool_cmp": "ok",
+          "tool_mktemp": "ok",
+          "tool_sudo": "ok",
+          "java21": "ok",
+          "www_data": "present",
+          "trust_fc": "1"
+        }
+      }
+    },
+    {
+      "id": "reset-vm",
+      "result": "passed",
+      "detail": {
+        "leftovers": "0",
+        "schema_rows": "0",
+        "account_rows": "0"
+      }
+    },
+    {
+      "id": "build-v1-release",
+      "result": "passed",
+      "detail": {
+        "source": "existing target jars (--skip-build)",
+        "apiJar": "backend/apphub-api/target/apphub-api-0.1.0-SNAPSHOT.jar",
+        "apiJarSha256": "sha256:749d8895e2111eb410e3d9b93db26448eee0d64c491d3ecc53b9e04a77e338f5",
+        "runnerJarSha256": "sha256:dcc9147e3a0f166c1a1fa87be2422b43f80f80acf92eca7ce238b2d417a238ca",
+        "webIndexSha256": "sha256:0972c4a9f79dfc40277db1521d014d5a0b6d8b00e1d0a5717a49dc846e2f4ba5"
+      }
+    },
+    {
+      "id": "derive-upgrade-releases",
+      "result": "passed",
+      "detail": {
+        "derived": {
+          "0.1.1-SNAPSHOT": {
+            "apiEntries": [
+              "META-INF/MANIFEST.MF",
+              "META-INF/maven/dev.apphub/apphub-api/pom.properties"
+            ],
+            "runnerEntries": [
+              "META-INF/MANIFEST.MF",
+              "META-INF/maven/dev.apphub/apphub-runner/pom.properties"
+            ]
+          },
+          "0.1.2-SNAPSHOT": {
+            "apiEntries": [
+              "META-INF/MANIFEST.MF",
+              "META-INF/maven/dev.apphub/apphub-api/pom.properties"
+            ],
+            "runnerEntries": [
+              "META-INF/MANIFEST.MF",
+              "META-INF/maven/dev.apphub/apphub-runner/pom.properties"
+            ]
+          }
+        },
+        "webFiles": 3,
+        "note": "version stamps rewritten in MANIFEST.MF and pom.properties; everything else copied byte for byte"
+      }
+    },
+    {
+      "id": "transfer-to-vm",
+      "result": "passed",
+      "detail": {
+        "deployFiles": 20,
+        "artifactFiles": 9,
+        "checksum": "all sha256 digests match"
+      }
+    },
+    {
+      "id": "defect-repro-and-refusal",
+      "result": "passed",
+      "detail": {
+        "rawTableGrantRc": "1",
+        "refusalRc": "1",
+        "rawError": "ERROR 1146 (42S02)",
+        "refusalMessage": "schema 'apphub' has no tables yet"
+      }
+    },
+    {
+      "id": "bootstrap-database",
+      "result": "passed",
+      "detail": {
+        "secrets": [
+          "-rw------- root root /etc/apphub/.bootstrap-admin-password",
+          "-rw------- root root /etc/apphub/api.secrets.env",
+          "-rw------- root root /etc/apphub/migrate.secrets.env",
+          "-rw------- root root /etc/apphub/runner.secrets.env"
+        ]
+      }
+    },
+    {
+      "id": "migrate-v1-schema",
+      "result": "passed",
+      "detail": {
+        "tables": "30",
+        "triggers": "14",
+        "validation": "passed"
+      }
+    },
+    {
+      "id": "apply-per-table-grants",
+      "result": "passed",
+      "detail": {
+        "grantsRc": "0",
+        "migrateSchemaLevelGrants": "1"
+      }
+    },
+    {
+      "id": "install-v1",
+      "result": "passed",
+      "detail": {
+        "installRc": "0",
+        "current": "0.1.0-SNAPSHOT"
+      }
+    },
+    {
+      "id": "configure-v1",
+      "result": "passed",
+      "detail": {
+        "runnerRows": "1",
+        "domain": "apphub.local",
+        "nginx": "site enabled, nginx -t ok"
+      }
+    },
+    {
+      "id": "start-v1-health-gate",
+      "result": "passed",
+      "detail": {
+        "healthGate": "reached",
+        "apiActive": "active",
+        "runnerActive": "active",
+        "healthListenerPid": "3827875"
+      }
+    },
+    {
+      "id": "verify-v1",
+      "result": "passed",
+      "detail": {
+        "current": "0.1.0-SNAPSHOT",
+        "release_dir_mode": "555",
+        "jar_mode": "444",
+        "www_data_read": "yes",
+        "www_data_traverse": "yes",
+        "api_user_read": "yes",
+        "runner_user_read": "yes",
+        "http_port80": "301",
+        "https_root": "200",
+        "spa_marker": "yes",
+        "asset_path": "/assets/index-SlPYuZxX.js",
+        "asset_status": "200",
+        "actuator_via_nginx": "404",
+        "me_anonymous": "401",
+        "hsts_header": "1",
+        "nosniff_header": "1",
+        "tls_subject": "CN = apphub.local",
+        "unit_user": "apphub-api",
+        "unit_nnp": "yes",
+        "unit_protect_system": "strict",
+        "unit_capability": "empty",
+        "process_user": "apphub-api",
+        "process_cmd": "apphub-api.jar",
+        "frozen_sums": "ok",
+        "tables": "30",
+        "triggers": "14",
+        "runner_delete_grants": "0",
+        "api_ddl_grants": "0",
+        "smoke_login": "200",
+        "smoke_projects": "200",
+        "smoke_me": "200"
+      }
+    },
+    {
+      "id": "upgrade-v1-to-v2",
+      "result": "passed",
+      "detail": {
+        "upgradeRc": "0",
+        "current": "0.1.1-SNAPSHOT",
+        "health": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}"
+      }
+    },
+    {
+      "id": "failure-same-version",
+      "result": "passed",
+      "detail": {
+        "refusedRc": "1",
+        "apiActive": "active",
+        "current": "0.1.1-SNAPSHOT",
+        "reason": "current release is already 0.1.1-SNAPSHOT"
+      }
+    },
+    {
+      "id": "failure-preflight-tamper",
+      "result": "passed",
+      "detail": {
+        "tamperJarRc": "1",
+        "tamperVersionRc": "1",
+        "checksumRefusal": "SHA256SUMS mismatch",
+        "versionRefusal": "manifest version != VERSION"
+      }
+    },
+    {
+      "id": "failure-drift-refused",
+      "result": "passed",
+      "detail": {
+        "refusedRc": "1",
+        "apiActive": "active",
+        "runnerActive": "active",
+        "current": "0.1.1-SNAPSHOT",
+        "releaseCreated": "no",
+        "reason": "database does not match the running release"
+      }
+    },
+    {
+      "id": "failure-health-gate",
+      "result": "passed",
+      "detail": {
+        "gateRc": "1",
+        "current": "0.1.2-SNAPSHOT",
+        "releasePresent": "yes",
+        "apiActive": "activating",
+        "reason": "apphub-api did not report UP within 60s; services remain stopped"
+      }
+    },
+    {
+      "id": "recover-and-final-verify",
+      "result": "passed",
+      "detail": {
+        "recoveredTo": "0.1.2-SNAPSHOT",
+        "health": "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+        "httpsRoot": "200",
+        "runnerHeartbeatRows": "1",
+        "runnerRestarts": "0",
+        "tables": "30",
+        "lastMigration": "5",
+        "apiStartedMarker": "6",
+        "runnerStartedMarker": "117",
+        "journalErrorLines": "0"
+      }
+    },
+    {
+      "id": "cleanup-vm",
+      "result": "passed",
+      "detail": {
+        "leftovers": "0",
+        "schemaRows": "0",
+        "kept": false
+      }
+    }
+  ],
+  "summary": {
+    "passed": 20,
+    "total": 20
+  },
+  "failure": null,
+  "guestStateAfterRun": "cleaned",
+  "notCovered": [
+    "a production host and physical network: this drill runs on the disposable local colima guest; production OS least privilege, TLS material and backup/restore remain with operations",
+    "the legacy service (port 3000) and the shared MySQL instance (port 3306) were never touched by this drill; only the colima guest was addressed",
+    "MySQL 8.4 packaging: the guest carries Ubuntu's 8.0.46 (the 8.4 baseline is covered by the Testcontainers suites and the P6-06/P6-09 container drills); the MySQL 8.0 trigger-creation rule (log_bin_trust_function_creators) is a platform prerequisite recorded in the environment block",
+    "v2/v3 jars are derived from the v1 jars by rewriting the version stamps (MANIFEST.MF, pom.properties); the upgrade flow under test is the deploy tooling, not a second Maven build",
+    "monitoring stack deployment and real pager delivery: covered separately by P6-04",
+    "the colima guest exports the host's HTTP proxy through /etc/environment; the drill's own probes clear that proxy environment (shared script prefix) and the shipped health gate forces loopback (--noproxy), but the guest's proxy configuration itself was left untouched"
+  ],
+  "tools": {
+    "tools/linux-install-drill.py": "sha256:e53e7025241931d0e5dbb6314f5049a94f22f869c86085b2c2aac4232850524e",
+    "deploy/bin/apphub-lib.sh": "sha256:24784e0e7ad009a2b1377d86b082d682c171bad76f3caf32bc754ddb4e3fd8d2",
+    "deploy/bin/apphub-preflight.sh": "sha256:addc9860f51844c05961036ee8a140b22269ad10635e8cc3b39ffba2b5e6eef6",
+    "deploy/bin/apphub-provision-db.sh": "sha256:52000cf13a150018e9c4eb117650b6c38f981a98fbefd89eeac5c5fa7081e093",
+    "deploy/bin/apphub-install.sh": "sha256:f3df52a6b87b63e81887aa3412a5bcd9fab7d81d21f8fce66ee56d9e2bdb14b8",
+    "deploy/bin/apphub-upgrade.sh": "sha256:aca9fdd71b0b72127c23571ecd9a0f2546f7c0c26c07b946af3b988be8f35d72",
+    "deploy/sql/grants.sql.template": "sha256:4ee84d507e2009bb88865a50e030006c1f74ceb649669071485c13e5e56d773e",
+    "deploy/nginx/apphub.conf": "sha256:9c83ff1fcb3738e05f734c943a93217f46d9f9b358722bffb1f3d259ac1430cb",
+    "deploy/systemd/apphub-api.service": "sha256:e92315c7c93d416235eaa2c7de2cb31bc9641c8ae232d4bfe40be7bbca108bbd",
+    "deploy/systemd/apphub-runner.service": "sha256:07c06a26b3aa4075c816863f8c1cb239efbbf4cabd3d84ad7986242991cb1e9d"
+  }
+}
