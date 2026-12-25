@@ -531,7 +531,7 @@
       ],
       "matchesManifest": true,
       "name": "ci-workflow",
-      "sha256": "3c07e77ce3dbfdfbd646c3d738a3f1427ee7ea003446a8647bf5491db93a3b00",
+      "sha256": "b50fa88128280cc3c1f1f7cb8d797d4c34cad947ade654d1d67096c2871d403d",
       "workflow": ".github/workflows/ci.yml"
     },
     {
@@ -565,7 +565,7 @@
           "deploy/monitoring/prometheus.yml": "39832367769f9321006710d8884c8518f05cc0e5668f49ce8747930399def162",
           "deploy/monitoring/tests/apphub-thresholds.test.yml": "84574e181434df31ca47158fd93192680710186926ccf341f27a5963dae2d0aa",
           "deploy/nginx/apphub.conf": "9c83ff1fcb3738e05f734c943a93217f46d9f9b358722bffb1f3d259ac1430cb",
-          "deploy/sql/grants.sql.template": "a0782f4ce9983fe4bbb31bfc06e34009b94306c811ae8a4f97ee0533d99d28cd",
+          "deploy/sql/grants.sql.template": "7acd870f8e416d9f3c1c1001cc4323f29738a754b2d9ae0d2aa00400744605c6",
           "deploy/sql/runner-registration.sql.template": "9a2d28fe49cbbb49061fd99665e0d21fed6cb332b674f225e14e54544d930a29",
           "deploy/systemd/apphub-api.service": "e92315c7c93d416235eaa2c7de2cb31bc9641c8ae232d4bfe40be7bbca108bbd",
           "deploy/systemd/apphub-runner.service": "07c06a26b3aa4075c816863f8c1cb239efbbf4cabd3d84ad7986242991cb1e9d"
@@ -574,7 +574,7 @@
         "status": "passed"
       },
       "reportProblems": [],
-      "reportSha256": "1dcd975c0d41028f8a9c95980627e54047060ac85bc24f6e29101675e1192379",
+      "reportSha256": "ffc5fe28315c662c3465246994890a1ed30dadb3405769ee48ddba3f2fbefd5a",
       "reportStatus": "passed",
       "stdoutTail": "  sha256 9a2d28fe49cbbb49  deploy/sql/runner-registration.sql.template\n  sha256 e92315c7c93d4162  deploy/systemd/apphub-api.service\n  sha256 07c06a26b3aa4075  deploy/systemd/apphub-runner.service"
     },
@@ -948,7 +948,7 @@
         "status": "passed"
       },
       "reportProblems": [],
-      "reportSha256": "e57fc523ecf82d98ee6e3e1676117f2394b454d40473a26b6a4e57904aef8b9d",
+      "reportSha256": "78c2db470570bd38e626d9d21603c33b97e7d62e5e83129c5f512a8d0e06a9c3",
       "reportStatus": "passed",
       "stdoutTail": "  service takeovers: 16\n  failure branches: 6\n  sha256 d14f0e04373a55a5  docs/cutover.md"
     },
@@ -1085,9 +1085,9 @@
         "status": "passed"
       },
       "reportProblems": [],
-      "reportSha256": "4d2cbbaaaf9f197a653bb186593895f77240f9747f351071704605a37139a039",
+      "reportSha256": "b1079da5201adf175acbfc42267774ddec06e530921e89b07ef954d9b318323c",
       "reportStatus": "passed",
-      "stdoutTail": "  limitations: 6 (L1..L6)\n  out-of-scope capabilities: 6 (all 不做)\n  sha256 9ad0a85cf47d1d46  docs/known-limitations.md"
+      "stdoutTail": "  limitations: 6 (L1..L6)\n  out-of-scope capabilities: 6 (all 不做)\n  sha256 bd96a42802cd9e44  docs/known-limitations.md"
     },
     {
       "command": "python3 -B tools/check-scope-consistency.py --root . --json .local/p708-audit/checks/scope-consistency.json",
@@ -1112,7 +1112,7 @@
         "status": "passed"
       },
       "reportProblems": [],
-      "reportSha256": "4cf66b906f82d4410e366ca1bac313e07e3d22777c7fb4188bea03b293bccb11",
+      "reportSha256": "61fcc0454459ab121e163729d6e5b8d2b124cb2798b71ef123e03fe8b2b2c455",
       "reportStatus": "passed",
       "stdoutTail": "  openapi paths: 56 (no excluded-capability path)\n  backend refusals: 4 driver-touching write surfaces\n  frontend product sources scanned: 32 (0 capability hits)"
     }
@@ -1218,7 +1218,7 @@
       "checks": 6,
       "path": "docs/evidence/P6/delivery-manifest.json",
       "problems": [],
-      "sha256": "3696a2800f0d19c35cdb9a7e36d1366b4968d3a905f004905750f86f10a04084",
+      "sha256": "8be48934d8c6b62fe7367d7d4cb2c12d0996f890e2a9542c3dfd77a25d652dca",
       "status": "passed"
     },
     "rebuildVerification": {
@@ -1256,15 +1256,15 @@
     }
   },
   "documentSnapshot": {
-    "docs/acceptance.md": "35aedbc07416bbab8bf18ec228ced1d82be4b6cbb0b541182cfaacb902d425be",
+    "docs/acceptance.md": "8b10b6af510e2e5ae3e8dc6e41f3ec1c164dd5396c98a89f7c52d28feea77d37",
     "docs/architecture.md": "e317f48eee121a0c6e985433c730eb03e3719caa707047b8b8688f9dd78ccf01",
     "docs/backup-restore.md": "2c906833695f25e742b6c45c97b8e4f0556930d525bf091a9ca9ef68b17d6a51",
     "docs/contracts/data-model.md": "8c4ee4f5e664af4601dfd98dd16097fc807a82ab7df77577ee645f2cd880b747",
     "docs/contracts/http-api.md": "952c5d4b886caf4fbd9ab0c3c55d95ad327e7d7e595e5cb7d607a3be729f11ba",
     "docs/contracts/openapi.yaml": "63548b75d2238a84c0c90fb829fa62df88f9fdb295941e38e69d7fed35d73d88",
     "docs/cutover.md": "d14f0e04373a55a5267380234e1a629f19fa167ec74e91e927a28df09364c40a",
-    "docs/deployment.md": "ccfecbf221ee38e87b291f9296b523dfef345569540fd458c69ddb52e66d5982",
-    "docs/known-limitations.md": "9ad0a85cf47d1d464bd546cd7267bd8983b56995c5e14f421bad43b9f823db56",
+    "docs/deployment.md": "0fe6a66b293ff3811939df224bf43dec9a4d4c49f2d1dd97541986324d6115e9",
+    "docs/known-limitations.md": "bd96a42802cd9e4433b299c06ab1e1463fb20c771591a149d4a112e0d6f9f17c",
     "docs/migration.md": "ce85900719c788e6e85117f07cab2313bab04ca1e929bed0ffc8fa7b635616e5",
     "docs/operations.md": "cc99d710d520d472105601a40824c9ef04af5484e088c94accc8cbeb7f08bee0",
     "docs/runner-recovery.md": "8c8ba3372257ebefa588316fc92df9280395d9d0237ca71d1662dcf0184d23a5"
@@ -1332,8 +1332,14 @@
     "docs/evidence/P3/process-lifecycle-tests.xml": "d96f3ef950b3d0cc0ba1ba7a381735321c13b022f7cb4835b7720466585a5d79",
     "docs/evidence/P3/runner-privilege-tests.json": "6a3c7a9fe38e9c8521b8fc23d51a1f4e28c2eef095a4fcd03102cfe447479b07",
     "docs/evidence/P3/runner-privilege-tests.xml": "75e15c8d8f459fb89196a5bcad49c4c0cdd6e5b2ea465f3a63464421af56e048",
+    "docs/evidence/P3/scan-registration-tests.json": "3ac9997d262701cb9853873bc2019b96f1fa3e869cc58d4d2160116ec6d7f366",
+    "docs/evidence/P3/scan-registration-tests.xml": "e52015890c6c8e16346723ca85e6eaa5de0d60a8409ac93eadafe29df7deb3ed",
     "docs/evidence/P3/secret-config-tests.json": "c60d3cd093a1a3384ea652c95b18ba69e080147328d41b8f96d42c0d4ffe5def",
     "docs/evidence/P3/secret-config-tests.xml": "020e90bcff8c5cc50fadcbb821d3effad88ca86576af6b650f4adbe6adb3de13",
+    "docs/evidence/P3/stop-instance-frontend-tests.json": "62552d8517a44e9df8baf56f79328e7ff1f8094b02fb4a890cfd59355905a519",
+    "docs/evidence/P3/stop-instance-frontend-tests.xml": "ee8b96c7f64f9e62142a4d5c97bbdc632b8601f1a6902b1065e204d2fbefdd64",
+    "docs/evidence/P3/stop-instance-tests.json": "28a58d33ec006fcfe42d94353b20a1f1e8640fb41bf9545e5d20fe035e3e7664",
+    "docs/evidence/P3/stop-instance-tests.xml": "5392ee492409b67c0f6e2c4b75ff29fe5f9d7e39a520782ae33349f93839bf15",
     "docs/evidence/P3/unknown-result-chaos.json": "713191d2bfc6572da1f3ac5a4727e1ed3ad3d38be528aaeaf55a5483a504fde3",
     "docs/evidence/P3/unknown-result-tests.json": "fcf5cd6a8453b81471b4af2b8939264205b1b6b10823fdaa83d47e614f001e78",
     "docs/evidence/P3/unknown-result-tests.xml": "d8a3b1f85c0dcd667d16427953ccef2febefe8d9eda8de2df8c5cac5c7b01ef1",
@@ -1399,8 +1405,8 @@
     "docs/evidence/P6/ai-ollama-e2e.json": "6fbfb1174b5b4574481bc98a343d0f2ba71a4a50228565ea4caefda4c57c2336",
     "docs/evidence/P6/backup-manifest-redacted.json": "b7c4bdd1de299afbc0aa394a2aba87307b3e2f99262707eb6f13b74cd67d0c68",
     "docs/evidence/P6/ci-run-manifest.json": "04fb56706c7cd16574ed18fbce42f2ab403746de753780512ad54d8ee97e473f",
-    "docs/evidence/P6/delivery-manifest.json": "3696a2800f0d19c35cdb9a7e36d1366b4968d3a905f004905750f86f10a04084",
-    "docs/evidence/P6/deploy-config-check.json": "e6aac05756a48b6eb692dbe344c3dcc43b6f920b65a4486d3e5bcd35d0705d49",
+    "docs/evidence/P6/delivery-manifest.json": "8be48934d8c6b62fe7367d7d4cb2c12d0996f890e2a9542c3dfd77a25d652dca",
+    "docs/evidence/P6/deploy-config-check.json": "ffc5fe28315c662c3465246994890a1ed30dadb3405769ee48ddba3f2fbefd5a",
     "docs/evidence/P6/failclosed-mysqltest-no-docker.txt": "85c9a1b4f1ae2d6daf0a288833781aafd7b126868e0af2bcb48a199bfed747b6",
     "docs/evidence/P6/failclosed-preflight-no-docker.txt": "7652e9d0c2b867fa3efa42575b876e4ca485d43eebab6fdf6821045278c263bf",
     "docs/evidence/P6/failclosed-verify-refusals.txt": "bac5d8a37367c3710702861152f79b7d4ab3c0a195d10a54e830773864349583",
@@ -1423,13 +1429,13 @@
     "docs/evidence/P6/security-retest.json": "5883313b8a361d2835f35c4610381d683ca0b6624fcd7893d9f54d7d6b59a26b",
     "docs/evidence/P6/security-retest.xml": "a9edcab446361ced58ba6a3afa3fbe96295b8f4f537fe3981fa2be5dbbd2f874",
     "docs/evidence/P6/security-review.json": "9bb111ae15125c1bdf87bdebd5715ee43021fad9275620d0e73a76676ae06d90",
-    "docs/evidence/P6/security-scan.json": "9c5ab25c39a38e4847471c2979caf0246e8c28f6e5c4d035e9b03919df1a600d",
+    "docs/evidence/P6/security-scan.json": "d0572fd63d783c6e4cb8cad5303d4de0acd0865150d740b7f363be3da2387015",
     "docs/evidence/P6/test-summary.json": "847c03ccb60e3e19099729c4537dab8fdead018c9e9109afebddab1c2821bcfe",
     "docs/evidence/P7/cutover-abort-and-recovery.json": "c86ae96fbc1926e29b83885b187fe0ba186e33692ca24b1ae446cfbe1f4059f0",
     "docs/evidence/P7/cutover-checklist.json": "16441286e76d8fbda1382d6830593196f25984aa362d1b414aca285f1e6ba722",
     "docs/evidence/P7/final-import-reconciliation-drill.json": "a4246cc363dc1bdee524fab678e868f8d0db5194c4898af6cb7cc36cd8e82ad4",
-    "docs/evidence/P7/limitations-acknowledgement.json": "934c35f059aae92ad622988168490d541cdee1ea57c72b4735bb723a4c807b1d",
-    "docs/evidence/P7/scope-consistency-review.json": "72423fffc212bf0461964fb62385fcc498fc4dc1de916478e7f496c9f59765bc",
+    "docs/evidence/P7/limitations-acknowledgement.json": "5ffae74835740e3c53d60fbc15de702ab25de604970a14c26aa95e9e734f62f9",
+    "docs/evidence/P7/scope-consistency-review.json": "69e135b1fc4f14494e140f3f197f0874dcf28e43e311e26d0caf6a798fe0d797",
     "docs/evidence/P7/single-writer-service-inventory-drill.json": "682ab19ebee46be8beb79254f385fceda2c633be5e4d047c8955f4f6fefab9be",
     "docs/evidence/P7/trial-observation.json": "a48b6aa234b7638e8b99ad9a658468bd0edd44c61dbd136eced0ce0256ff0a55"
   },
@@ -2094,11 +2100,11 @@
       },
       {
         "acceptanceId": "P6-09",
-        "bytes": 15930,
+        "bytes": 15580,
         "file": "docs/evidence/P6/delivery-manifest.json",
         "promised": "E/P6/delivery-manifest.json",
         "resolution": "exact",
-        "sha256": "3696a2800f0d19c35cdb9a7e36d1366b4968d3a905f004905750f86f10a04084",
+        "sha256": "8be48934d8c6b62fe7367d7d4cb2c12d0996f890e2a9542c3dfd77a25d652dca",
         "statusWord": "passed-automated"
       },
       {
@@ -2163,7 +2169,7 @@
         "file": "docs/evidence/P7/limitations-acknowledgement.json",
         "promised": "E/P7/limitations-acknowledgement.json",
         "resolution": "exact",
-        "sha256": "934c35f059aae92ad622988168490d541cdee1ea57c72b4735bb723a4c807b1d",
+        "sha256": "5ffae74835740e3c53d60fbc15de702ab25de604970a14c26aa95e9e734f62f9",
         "statusWord": "passed-automated"
       },
       {
@@ -2172,7 +2178,7 @@
         "file": "docs/evidence/P7/scope-consistency-review.json",
         "promised": "E/P7/scope-consistency-review.json",
         "resolution": "exact",
-        "sha256": "72423fffc212bf0461964fb62385fcc498fc4dc1de916478e7f496c9f59765bc",
+        "sha256": "69e135b1fc4f14494e140f3f197f0874dcf28e43e311e26d0caf6a798fe0d797",
         "statusWord": "passed-automated"
       },
       {
@@ -2272,7 +2278,7 @@
     ]
   },
   "problems": [],
-  "recordedAtUtc": "2026-09-17T08:55:02Z",
+  "recordedAtUtc": "2026-09-17T14:37:42Z",
   "references": [
     "docs/acceptance.md",
     "docs/evidence/index.json",
@@ -2298,7 +2304,7 @@
   "retests": {
     "recovery": [
       {
-        "durationSeconds": 12.2,
+        "durationSeconds": 4.62,
         "errors": 0,
         "failures": 0,
         "passed": true,
@@ -2318,7 +2324,7 @@
     ],
     "security": [
       {
-        "durationSeconds": 3.6,
+        "durationSeconds": 3.62,
         "errors": 0,
         "failures": 0,
         "passed": true,
@@ -2329,7 +2335,7 @@
     ],
     "writeFaceBoundary": [
       {
-        "durationSeconds": 8.58,
+        "durationSeconds": 8.61,
         "errors": 0,
         "failures": 0,
         "passed": true,
@@ -2338,7 +2344,7 @@
         "tests": 39
       },
       {
-        "durationSeconds": 13.16,
+        "durationSeconds": 12.69,
         "errors": 0,
         "failures": 0,
         "passed": true,
@@ -2347,7 +2353,7 @@
         "tests": 69
       },
       {
-        "durationSeconds": 2.57,
+        "durationSeconds": 2.59,
         "errors": 0,
         "failures": 0,
         "passed": true,
@@ -2383,9 +2389,9 @@
         "sha256": "6144498d2330df77dc0410dabc7f65398921eae352990b6bb23fa34db20e04ee"
       },
       "P3": {
-        "bytes": 25867,
-        "files": 19,
-        "sha256": "3cbd0aec4fd1a21cfe0f5e95cde73d969284dc649ba1a76b5339f1d8d827148e"
+        "bytes": 42606,
+        "files": 25,
+        "sha256": "1b7ec03b35cd5e62bdc59dcc9f0cdb1698fd7ac5224cafc302bafe3ee31f9d21"
       },
       "P4": {
         "bytes": 2782091,
@@ -2398,19 +2404,19 @@
         "sha256": "921889d75348ae056350a1ff6a98892cb37fa4c8ab829a91e4ff17ff9dc2cff7"
       },
       "P6": {
-        "bytes": 2999470,
+        "bytes": 2999333,
         "files": 30,
-        "sha256": "78107f1b24c5c639a9244156984b5548464b96dd165e26b94ca90bfda0e0f3ac"
+        "sha256": "c4be82a8ded686b0ca7d1a319f41a4cbb3d0651dead2d18ac11f12e10646060f"
       },
       "P7": {
         "bytes": 157338,
         "files": 7,
-        "sha256": "3aabb9e71c472333860598e3db9303ee65b1a60ef0fce6dafc1bd0007dd56b7c"
+        "sha256": "e7be25877e9d9047b79f145045061ef889308a0602926a488eaea0c5ee8123dd"
       }
     },
     "totals": {
-      "bytes": 26094107,
-      "files": 162
+      "bytes": 26110709,
+      "files": 168
     }
   },
   "title": "Final delivery audit: the P0-P7 acceptance evidence chain, the source/package digests and the key safety/recovery retests",

@@ -222,6 +222,19 @@ public class ExecutionJob {
         return job;
     }
 
+    /**
+     * A runtime stop pinned at enqueue time: the target is the only reference column it needs, and the
+     * exact instance to stop travels in the frozen payload, never as a caller-supplied PID.
+     */
+    public static ExecutionJob stopJob(long projectId, long rootId, long targetId, String payload,
+                                       long requestedBy, String idempotencyKey, String requestHash,
+                                       String traceId) {
+        ExecutionJob job = projectJob(projectId, rootId, null, null, null, "STOP", payload, requestedBy,
+                idempotencyKey, requestHash, traceId);
+        job.targetId = targetId;
+        return job;
+    }
+
     public Long getId() {
         return id;
     }

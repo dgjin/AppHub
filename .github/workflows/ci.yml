@@ -54,8 +54,8 @@ jobs:
             --surefire-dir backend/apphub-core/target/surefire-reports \
             --surefire-dir backend/apphub-api/target/surefire-reports \
             --surefire-dir backend/apphub-runner/target/surefire-reports \
-            --expected-reports 62 \
-            --expected-tests 12822 \
+            --expected-reports 65 \
+            --expected-tests 12849 \
             --require-suite dev.apphub.core.SchemaMigratorMySqlTest \
             --require-suite dev.apphub.core.ProjectSchemaMySqlTest \
             --require-suite dev.apphub.core.execution.JobLeaseServiceMySqlTest \
@@ -97,7 +97,7 @@ jobs:
           python3 tools/verify-ci-gates.py frontend \
             --junit .local/ci-gates/vitest-junit.xml \
             --expected-suites 14 \
-            --expected-tests 171
+            --expected-tests 172
       - name: "Production build (vite)"
         run: npm run build
       - name: Assert build output exists

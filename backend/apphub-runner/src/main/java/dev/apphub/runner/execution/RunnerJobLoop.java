@@ -9,7 +9,10 @@ import dev.apphub.core.execution.HealthProbe;
 import dev.apphub.core.execution.JobLeaseService;
 import dev.apphub.core.execution.JobLogStore;
 import dev.apphub.core.execution.JobRecoveryService;
+import dev.apphub.core.execution.ManagedProcessStopper;
 import dev.apphub.core.execution.ManagedProcessVerifier;
+import dev.apphub.core.project.ProjectDirectoryScanner;
+import dev.apphub.core.project.RootPathPolicy;
 import dev.apphub.core.release.ArtifactStore;
 import dev.apphub.core.release.TargetLeaseService;
 import dev.apphub.runner.RunnerProperties;
@@ -44,7 +47,12 @@ import java.util.stream.Collectors;
  * the retained artifact of the exact release it names and runs the same switch without ever building a
  * new artifact. Health check jobs verify
  * the recorded process identity before probing the registered loopback path, so an instance is only ever
- * reported up from a real measurement. A deployment or rollback runs only while the requester's current
+ * reported up from a real measurement. A stop job verifies the named instance's recorded process identity
+ * before signalling anything and records STOPPED only after every captured process was observed gone,
+ * re-reading the requester's STOP authorization first, exactly as a deployment re-checks its own. A scan
+ * job re-checks the requester's ADMIN standing and its registered root, walks the directory tree without
+ * executing anything, and registers or refreshes every application it actually found; discovered scripts
+ * stay candidates in the job log. A deployment or rollback runs only while the requester's current
  * authorization for that target still stands - re-read when the job is claimed and again before a running
  * instance is stopped - so an approval withdrawn after enqueue refuses the job instead of acting on it. A
  * job type this runner cannot execute is frozen as UNKNOWN rather
@@ -63,6 +71,7 @@ public final class RunnerJobLoop {
     private final TargetLeaseService targetLeases;
     private final HealthProbe probes;
     private final ServiceSwitchover switchover;
+    private final ProjectDirectoryScanner scanner;
 
     public RunnerJobLoop(JdbcTemplate jdbc, JobLeaseService leases, JobRecoveryService recovery, JobLogStore logs,
                          ProcessLauncher processes, ObjectMapper json, RunnerProperties properties,
@@ -79,6 +88,7 @@ public final class RunnerJobLoop {
         this.targetLeases = targetLeases;
         this.probes = probes;
         this.switchover = switchover;
+        this.scanner = new ProjectDirectoryScanner(json);
     }
 
     /**
@@ -112,8 +122,8 @@ public final class RunnerJobLoop {
 
     private Verdict execute(String identity, JobLeaseService.Claimed lease) {
         Map<String, Object> job = jdbc.queryForMap("""
-                SELECT project_id, target_id, script_id, build_script_version_id, start_script_version_id,
-                    config_version_id, type, payload, requested_by
+                SELECT project_id, target_id, root_id, script_id, build_script_version_id,
+                    start_script_version_id, config_version_id, type, payload, requested_by
                 FROM execution_jobs WHERE id = ?
                 """, lease.jobId());
         String type = (String) job.get("type");
@@ -124,11 +134,13 @@ public final class RunnerJobLoop {
             case "DEPLOY" -> executeDeploy(identity, lease, job);
             case "ROLLBACK" -> executeRollback(identity, lease, job);
             case "HEALTH_CHECK" -> executeHealthCheck(identity, lease, job);
+            case "STOP" -> executeStop(identity, lease, job);
+            case "SCAN" -> executeScan(identity, lease, job);
             default -> {
                 // Claimed but not executable by this runner stage: release it as unknown instead of holding it.
                 leases.freeze(lease.jobId(), identity, lease.generation(), "RUNNER_TYPE_UNSUPPORTED");
-                logs.append(lease.jobId(), "# not executed: this runner stage runs commands, builds and rolls"
-                        + " back deployments and checks health\n");
+                logs.append(lease.jobId(), "# not executed: this runner stage runs commands, builds, rolls"
+                        + " back, stops, checks services and scans roots\n");
                 yield Verdict.UNSUPPORTED;
             }
         };
@@ -433,6 +445,222 @@ public final class RunnerJobLoop {
         return Verdict.SUCCEEDED;
     }
 
+    /**
+     * One runtime stop: the exact instance named by the frozen payload has its recorded process identity
+     * verified before any signal, and only a tree observed gone is recorded STOPPED. A record without
+     * usable identity is never signalled - it freezes the target as UNKNOWN instead of being reported
+     * stopped. The target execution lease serializes the stop with any deploy or rollback of the same
+     * target, so a concurrent execution - or one whose unconfirmed outcome froze the target - is refused
+     * before anything is touched.
+     */
+    private Verdict executeStop(String identity, JobLeaseService.Claimed lease, Map<String, Object> job) {
+        long projectId = ((Number) job.get("project_id")).longValue();
+        long targetId = ((Number) job.get("target_id")).longValue();
+        long requesterId = ((Number) job.get("requested_by")).longValue();
+        // The permission can be withdrawn between enqueue and claim, and stopping is destructive: the
+        // requester's current STOP authorization is re-read before any instance row or process is touched.
+        if (!requesterStillAuthorizedToStop(projectId, requesterId)) {
+            logs.append(lease.jobId(), "# refused before stopping anything: AUTHORIZATION_REVOKED\n");
+            return refuseStop(identity, lease, "AUTHORIZATION_REVOKED");
+        }
+        Long instanceId = readStopInstanceId(job.get("payload"));
+        if (instanceId == null) {
+            logs.append(lease.jobId(), "# refused before stopping anything: STOP_PAYLOAD_INCOMPLETE\n");
+            return refuseStop(identity, lease, "STOP_PAYLOAD_INCOMPLETE");
+        }
+        // The instance row is the authority for what will be stopped; the payload only names its id, and
+        // the row must belong to this job's project and target or it is not the instance this job froze.
+        List<StopInstanceRecord> found = jdbc.query("""
+                SELECT id, status, pid, process_started_at, host_boot_id FROM service_instances
+                WHERE id = ? AND project_id = ? AND target_id = ?
+                """, (rs, rowNum) -> {
+            long pid = rs.getLong("pid");
+            Long recordedPid = rs.wasNull() ? null : pid;
+            Timestamp startedAt = rs.getTimestamp("process_started_at");
+            return new StopInstanceRecord(rs.getLong("id"), rs.getString("status"), recordedPid,
+                    startedAt == null ? null : startedAt.toInstant(), rs.getString("host_boot_id"));
+        }, instanceId, projectId, targetId);
+        if (found.isEmpty()) {
+            logs.append(lease.jobId(), "# refused before stopping anything: INSTANCE_NOT_FOUND\n");
+            return refuseStop(identity, lease, "INSTANCE_NOT_FOUND");
+        }
+        StopInstanceRecord instance = found.get(0);
+        // An instance already recorded stopped needs no signal: the requested state already holds.
+        if ("STOPPED".equals(instance.status())) {
+            logs.append(lease.jobId(), "# instance " + instance.id() + " is already recorded stopped\n");
+            leases.finish(lease.jobId(), identity, lease.generation(), "SUCCEEDED", null, null);
+            return Verdict.SUCCEEDED;
+        }
+        if (!targetLeases.acquire(projectId, targetId, lease.jobId())) {
+            logs.append(lease.jobId(), "# refused before stopping anything: TARGET_BUSY\n");
+            return refuseStop(identity, lease, "TARGET_BUSY");
+        }
+        boolean targetFrozen = false;
+        try {
+            jdbc.update("""
+                    UPDATE service_instances SET desired_state = 'STOPPED', status = 'STOPPING', observed_at = ?
+                    WHERE id = ? AND status <> 'STOPPED'
+                    """, Timestamp.from(Instant.now()), instance.id());
+            ManagedProcessStopper.Result stop = ManagedProcessStopper.stop(instance.pid(),
+                    instance.processStartedAt(), instance.hostBootId());
+            if (!stop.confirmed()) {
+                // Unconfirmed: the instance is never reported stopped and the target stays frozen as
+                // UNKNOWN under this lease, exactly like an unconfirmed switchover.
+                jdbc.update("""
+                        UPDATE service_instances SET desired_state = 'STOPPED', status = 'UNKNOWN', observed_at = ?
+                        WHERE id = ?
+                        """, Timestamp.from(Instant.now()), instance.id());
+                logs.append(lease.jobId(), "# instance " + instance.id() + " not confirmed stopped ("
+                        + stop.errorCode() + "); target frozen\n");
+                leases.freeze(lease.jobId(), identity, lease.generation(), stop.errorCode());
+                targetFrozen = true;
+                return Verdict.FROZEN;
+            }
+            jdbc.update("""
+                    UPDATE service_instances SET desired_state = 'STOPPED', status = 'STOPPED', observed_at = ?
+                    WHERE id = ?
+                    """, Timestamp.from(Instant.now()), instance.id());
+            logs.append(lease.jobId(), "# instance " + instance.id() + " stopped (" + stop.outcome() + ")\n");
+            boolean written = leases.finish(lease.jobId(), identity, lease.generation(), "SUCCEEDED", null, null);
+            targetFrozen = !written;
+            return written ? Verdict.SUCCEEDED : Verdict.FROZEN;
+        } finally {
+            if (!targetFrozen) {
+                targetLeases.release(projectId, targetId, lease.jobId());
+            }
+        }
+    }
+
+    /**
+     * One scan: the requester's ADMIN standing and the registered root are re-read exactly as the API
+     * checked them, and then the registered directory tree is walked for real without executing anything.
+     * Every application found refreshes its project row in place or registers a new one, keyed by the
+     * (root_id, path_hash) identity; an archived project is never resurrected, and a path a concurrent scan
+     * registered first becomes an ordinary refresh instead of a failed job. Discovered scripts are written
+     * to the job log as candidates only, never executed.
+     */
+    private Verdict executeScan(String identity, JobLeaseService.Claimed lease, Map<String, Object> job) {
+        long rootId = ((Number) job.get("root_id")).longValue();
+        long requesterId = ((Number) job.get("requested_by")).longValue();
+        // A scan writes the registry, so the same claim-time re-read as every other job applies: an
+        // approval withdrawn between enqueue and claim refuses the scan before anything is touched.
+        if (!requesterStillAdmin(requesterId)) {
+            logs.append(lease.jobId(), "# refused: AUTHORIZATION_REVOKED\n");
+            leases.finish(lease.jobId(), identity, lease.generation(), "FAILED", null, "AUTHORIZATION_REVOKED");
+            return Verdict.FAILED;
+        }
+        List<RootRecord> roots = jdbc.query("""
+                SELECT canonical_path, enabled FROM project_roots WHERE id = ?
+                """, (rs, rowNum) -> new RootRecord(rs.getString("canonical_path"), rs.getBoolean("enabled")),
+                rootId);
+        // The root can be disabled or removed between enqueue and claim, so the scan refuses rather than
+        // walking a path nobody registered any more.
+        if (roots.isEmpty() || !roots.get(0).enabled()) {
+            logs.append(lease.jobId(), "# refused: SCAN_ROOT_UNAVAILABLE\n");
+            leases.finish(lease.jobId(), identity, lease.generation(), "FAILED", null, "SCAN_ROOT_UNAVAILABLE");
+            return Verdict.FAILED;
+        }
+        ProjectDirectoryScanner.ScanResult scanned;
+        try {
+            scanned = scanner.scan(Path.of(roots.get(0).canonicalPath()));
+        } catch (IOException | RuntimeException unavailable) {
+            // A root that no longer resolves to a readable directory is a refusal, never a half-registered
+            // scan result.
+            logs.append(lease.jobId(), "# refused: SCAN_ROOT_UNAVAILABLE (" + unavailable + ")\n");
+            leases.finish(lease.jobId(), identity, lease.generation(), "FAILED", null, "SCAN_ROOT_UNAVAILABLE");
+            return Verdict.FAILED;
+        }
+        int registered = 0;
+        int refreshed = 0;
+        int archivedSkipped = 0;
+        for (ProjectDirectoryScanner.DiscoveredProject project : scanned.projects()) {
+            switch (storeProject(lease.jobId(), rootId, project)) {
+                case REGISTERED -> registered++;
+                case REFRESHED -> refreshed++;
+                case ARCHIVED -> archivedSkipped++;
+            }
+        }
+        logs.append(lease.jobId(), "# scan complete: " + registered + " registered, " + refreshed + " refreshed, "
+                + archivedSkipped + " archived skipped; " + scanned.directoriesVisited() + " directories examined"
+                + (scanned.truncated() ? " (truncated at the directory budget)" : "") + "\n");
+        leases.finish(lease.jobId(), identity, lease.generation(), "SUCCEEDED", null, null);
+        return Verdict.SUCCEEDED;
+    }
+
+    /**
+     * The scan requester's standing, re-read under the same policy the API applied: an enabled account
+     * with the global ADMIN role, and nothing less.
+     */
+    private boolean requesterStillAdmin(long requesterId) {
+        List<Boolean> rows = jdbc.query("""
+                SELECT enabled, global_role FROM app_users WHERE id = ?
+                """, (rs, rowNum) -> rs.getBoolean("enabled") && "ADMIN".equals(rs.getString("global_role")),
+                requesterId);
+        return !rows.isEmpty() && Boolean.TRUE.equals(rows.get(0));
+    }
+
+    /**
+     * Registers or refreshes one discovered application under its root. The (root_id, path_hash) pair is
+     * the identity, so a repeated scan refreshes the same row - metadata rewritten, scan state stamped,
+     * optimistic version bumped - instead of duplicating it. An archived project is left exactly as it was:
+     * a scan never resurrects what an operator removed.
+     */
+    private Stored storeProject(long jobId, long rootId, ProjectDirectoryScanner.DiscoveredProject project) {
+        String pathHash = RootPathPolicy.sha256(project.relativePath());
+        List<Boolean> existing = jdbc.query("""
+                SELECT archived FROM projects WHERE root_id = ? AND path_hash = ?
+                """, (rs, rowNum) -> rs.getBoolean("archived"), rootId, pathHash);
+        if (existing.isEmpty()) {
+            try {
+                jdbc.update("""
+                        INSERT INTO projects (root_id, name, relative_path, path_hash, ecosystem, framework,
+                            description, detected_version, git_branch, archived, scan_status, last_scanned_at,
+                            version)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, b'0', 'SUCCEEDED', CURRENT_TIMESTAMP(6), 0)
+                        """, rootId, project.name(), project.relativePath(), pathHash, project.ecosystem(),
+                        project.framework(), project.description(), project.detectedVersion(),
+                        project.gitBranch());
+                logProject(jobId, "registered", project);
+                return Stored.REGISTERED;
+            } catch (DataIntegrityViolationException race) {
+                // A concurrent scan of the same root registered this path first; refreshing its row is the
+                // same work this scan would have done.
+                existing = List.of(Boolean.FALSE);
+            }
+        }
+        if (Boolean.TRUE.equals(existing.get(0))) {
+            logs.append(jobId, "# skipped archived project (" + project.relativePath() + ")\n");
+            return Stored.ARCHIVED;
+        }
+        if (refreshProject(rootId, pathHash, project) == 0) {
+            // The row was archived between the read and the refresh; it is still not resurrected.
+            logs.append(jobId, "# skipped archived project (" + project.relativePath() + ")\n");
+            return Stored.ARCHIVED;
+        }
+        logProject(jobId, "refreshed", project);
+        return Stored.REFRESHED;
+    }
+
+    /** One metadata refresh of an existing, non-archived project row, bumping its optimistic version. */
+    private int refreshProject(long rootId, String pathHash, ProjectDirectoryScanner.DiscoveredProject project) {
+        return jdbc.update("""
+                UPDATE projects SET name = ?, ecosystem = ?, framework = ?, description = ?, detected_version = ?,
+                    git_branch = ?, scan_status = 'SUCCEEDED', last_scanned_at = CURRENT_TIMESTAMP(6),
+                    version = version + 1
+                WHERE root_id = ? AND path_hash = ? AND archived = b'0'
+                """, project.name(), project.ecosystem(), project.framework(), project.description(),
+                project.detectedVersion(), project.gitBranch(), rootId, pathHash);
+    }
+
+    /** One line of scan bookkeeping plus the script candidates, which are recorded but never executed. */
+    private void logProject(long jobId, String verb, ProjectDirectoryScanner.DiscoveredProject project) {
+        logs.append(jobId, "# " + verb + " project " + project.relativePath() + " (" + project.ecosystem()
+                + (project.framework() == null ? "" : " / " + project.framework()) + ")\n");
+        for (String candidate : project.candidateScripts()) {
+            logs.append(jobId, "#   candidate script: " + candidate.replace('\n', ' ').replace('\r', ' ') + "\n");
+        }
+    }
+
     /** The newest instance for the target that is not recorded as stopped, with its recorded process identity. */
     private InstanceIdentity latestOpenInstance(long projectId, long targetId) {
         // Read through an explicit row mapper: the driver hands back LocalDateTime for DATETIME through
@@ -554,12 +782,36 @@ public final class RunnerJobLoop {
         }
     }
 
+    /** The exact instance a stop must stop, as frozen at enqueue time; anything else is refused. */
+    private Long readStopInstanceId(Object payload) {
+        String instanceId;
+        try {
+            instanceId = json.readTree((String) payload).path("instanceId").asText(null);
+        } catch (RuntimeException unreadable) {
+            return null;
+        }
+        if (instanceId == null || !instanceId.matches("[1-9][0-9]{0,18}")) {
+            return null;
+        }
+        try {
+            return Long.parseLong(instanceId);
+        } catch (NumberFormatException overflow) {
+            return null;
+        }
+    }
+
     /** A pre-spawn refusal: the job is failed, and its deployment record follows only if that write held. */
     private Verdict refuseDeploy(String identity, JobLeaseService.Claimed lease, String errorCode) {
         boolean written = leases.finish(lease.jobId(), identity, lease.generation(), "FAILED", null, errorCode);
         if (written) {
             syncDeployment(lease.jobId(), "FAILED", errorCode);
         }
+        return Verdict.FAILED;
+    }
+
+    /** A pre-signal refusal: the job is failed and the instance row is left exactly as it was. */
+    private Verdict refuseStop(String identity, JobLeaseService.Claimed lease, String errorCode) {
+        leases.finish(lease.jobId(), identity, lease.generation(), "FAILED", null, errorCode);
         return Verdict.FAILED;
     }
 
@@ -662,6 +914,20 @@ public final class RunnerJobLoop {
         }
         ProjectAction action = "PRODUCTION".equals(environments.get(0))
                 ? ProjectAction.DEPLOY_PROD : ProjectAction.DEPLOY_NONPROD;
+        return requesterAllows(projectId, requesterId, action);
+    }
+
+    /**
+     * A stop re-reads the same facts under the same project policy the API applied, but against STOP:
+     * stopping is run control, not a deploy, so no deploy capability is required - the ordinary operator
+     * role is enough, and a revocation is refused exactly like a deploy's would be.
+     */
+    private boolean requesterStillAuthorizedToStop(long projectId, long requesterId) {
+        return requesterAllows(projectId, requesterId, ProjectAction.STOP);
+    }
+
+    /** The requester facts of one project, re-read fresh for every claim and judged against one action. */
+    private boolean requesterAllows(long projectId, long requesterId, ProjectAction action) {
         List<RequesterFacts> facts = jdbc.query("""
                 SELECT u.enabled, u.global_role, m.project_role, c.capability
                 FROM app_users u
@@ -764,6 +1030,20 @@ public final class RunnerJobLoop {
 
     /** The recorded process identity of one service instance row. */
     private record InstanceIdentity(long id, Long pid, Instant processStartedAt, String hostBootId) {
+    }
+
+    /** The lifecycle and recorded process identity of the exact instance one stop names. */
+    private record StopInstanceRecord(long id, String status, Long pid, Instant processStartedAt,
+                                      String hostBootId) {
+    }
+
+    /** The registered root one scan walks, re-read at claim time. */
+    private record RootRecord(String canonicalPath, boolean enabled) {
+    }
+
+    /** What one discovered application did to the registry, for the scan summary. */
+    private enum Stored {
+        REGISTERED, REFRESHED, ARCHIVED
     }
 
     public enum Verdict {

@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="46" failures="0" errors="0" skipped="0">
+  <testsuite name="src/api/endpoints.test.ts" timestamp="2026-09-17T13:18:34.297Z" tests="46" failures="0" errors="0" skipped="0" time="0.022737041">
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; submit sends exactly {targetId, version, configVersionId} with If-Match and an idempotency key" time="0.011416666" />
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list carries targetId and paging as a GET on the same history path" time="0.000397125" />
+    <testcase classname="src/api/endpoints.test.ts" name="deployments &gt; list without a query reads the first page without inventing parameters" time="0.000218125" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; rollback sends {releaseId} with the target If-Match and an idempotency key" time="0.000364166" />
+    <testcase classname="src/api/endpoints.test.ts" name="targets &gt; healthCheck is a bodyless POST with an idempotency key" time="0.000243083" />
+    <testcase classname="src/api/endpoints.test.ts" name="instances &gt; stop is a bodyless POST that names exactly one instance with an idempotency key" time="0.000210167" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; createPlan posts the whitelist targets without a version" time="0.000409083" />
+    <testcase classname="src/api/endpoints.test.ts" name="cleanup plans &gt; confirm posts the frozen planId + version with an idempotency key" time="0.001091333" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; read passes relativePath as a query parameter" time="0.000569791" />
+    <testcase classname="src/api/endpoints.test.ts" name="files &gt; write sends {relativePath, content} with the file If-Match" time="0.0003015" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runService posts to /runs with an idempotency key" time="0.000221" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; runCommand posts to /commands with an idempotency key" time="0.000127333" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs omits the cursor parameter on the first read" time="0.00008675" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; logs passes the cursor for continuation reads" time="0.000112291" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list passes only the declared query parameters" time="0.000086292" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; list without a query stays a bare GET on /jobs" time="0.000071541" />
+    <testcase classname="src/api/endpoints.test.ts" name="jobs &gt; get reads one exact task by id" time="0.000070875" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; auth.me is a GET on /auth/me" time="0.00007" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setFavorite sends {favorite: true}" time="0.000092167" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; setTags sends {tags} with the project If-Match" time="0.000102792" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; savePortal sends the portal input with the portal If-Match" time="0.00009175" />
+    <testcase classname="src/api/endpoints.test.ts" name="projects &gt; archive is a POST with If-Match and no body" time="0.000843292" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; members is a GET on /projects/{id}/members" time="0.000223083" />
+    <testcase classname="src/api/endpoints.test.ts" name="members &gt; setMember sends exactly {userId, projectRole, capabilities} with the project If-Match" time="0.0002525" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; list carries the required relativePath query parameter" time="0.000156292" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; get reads one exact immutable version by id" time="0.000097458" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; create posts exactly the CAS body and never a mask" time="0.000235458" />
+    <testcase classname="src/api/endpoints.test.ts" name="config versions &gt; secrets list is a paged GET that only returns metadata" time="0.0003645" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; list is a paged GET on /roots" time="0.000205875" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; create sends exactly {name, path}" time="0.000165167" />
+    <testcase classname="src/api/endpoints.test.ts" name="roots &gt; scan is a bodyless POST with an idempotency key" time="0.000147083" />
+    <testcase classname="src/api/endpoints.test.ts" name="ai explanations &gt; explain sends exactly {projectId, prompt} - the frozen body has no jobId required and no version headers" time="0.000153541" />
+    <testcase classname="src/api/endpoints.test.ts" name="ai explanations &gt; explain attaches jobId only when one is provided" time="0.000093667" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; list pages the shared registry and omits an absent category" time="0.000128292" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; create posts exactly the registry body - no version, no icon endpoint fields" time="0.000111541" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; create never declares UPLOAD - the contract only produces it through the icon endpoint" time="0.000110833" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; update carries the read version in the body and as the strong If-Match header" time="0.00013525" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; update that keeps the current icon sends no icon fields at all (an omitted iconType preserves state)" time="0.000111" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; remove is a physical DELETE whose only precondition is the read If-Match" time="0.000105625" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; uploadIcon sends raw bytes under the declared media type with the fresh If-Match" time="0.000244708" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal custom apps &gt; iconPath pins the version query so a replaced icon is re-read (responses are no-store)" time="0.000047083" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal visits, likes and interactions &gt; interactions is a plain GET on the caller-scoped aggregate path" time="0.000122417" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal visits, likes and interactions &gt; visit rows are bodyless POSTs on the matching target-kind path, without an idempotency key" time="0.000193" />
+    <testcase classname="src/api/endpoints.test.ts" name="portal visits, likes and interactions &gt; likes are idempotent PUTs carrying exactly {liked} and no version precondition" time="0.000259042" />
+    <testcase classname="src/api/endpoints.test.ts" name="icon upload content types &gt; maps the five contract extensions and rejects everything else" time="0.000359083" />
+    <testcase classname="src/api/endpoints.test.ts" name="icon upload content types &gt; ICON_MAX_BYTES matches the contract 512 KiB bound" time="0.000045833" />
+  </testsuite>
+</testsuites>

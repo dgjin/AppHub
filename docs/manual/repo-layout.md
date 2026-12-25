@@ -65,7 +65,7 @@ apphub/
 | 文件 | 说明 |
 |---|---|
 | `src/main.tsx` | React 挂载入口 |
-| `src/App.tsx` | **总装件**：会话门（加载 → `LoginView` → 三主视图）、15 秒轮询与 `createLatestGuard` 防过期响应、各模态/抽屉接线、`handleStopProcess`（停止未实现时如实提示） |
+| `src/App.tsx` | **总装件**：会话门（加载 → `LoginView` → 三主视图）、15 秒轮询与 `createLatestGuard` 防过期响应、各模态/抽屉接线、`handleStopProcess`（提交受控停止任务） |
 | `src/types.ts` | 共享视图类型 |
 | `src/utils.ts` | 通用工具函数 |
 | `src/index.css` | 全局样式（Tailwind 4 入口） |
@@ -76,7 +76,7 @@ apphub/
 |---|---|
 | `client.ts` | HTTP 客户端：同源 `/api/v1`、CSRF 令牌获取与自动携带、ProblemDetail 错误解析、一次自动换令牌重试 |
 | `session.ts` | 会话状态：`auth/me` 探测、登录、登出、失效跳转 |
-| `endpoints.ts` | **端点封装白名单**：仅包含后端已实现的端点（注释明示 "Only endpoints that exist in the backend today"）；未实现的接口（停止实例、任务取消、system/info 等）刻意不封装 |
+| `endpoints.ts` | **端点封装白名单**：仅包含后端已实现的端点（注释明示 "Only endpoints that exist in the backend today"）；未实现的接口（任务取消、system/info 等）刻意不封装 |
 | `types.ts` | 服务端 DTO 类型（十进制字符串 ID、UTC 时间字符串） |
 | `adapters.ts` | DTO → 视图模型适配 |
 | `configDraft.ts` | 结构化配置草稿：keep/set/delete 语义、掩码（`••••••`）永不被回写为值、秘密引用钉版本 |

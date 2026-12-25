@@ -168,7 +168,7 @@ npm run dev                # Vite dev server，/api/v1 代理到 127.0.0.1:8081
 |---|---|
 | `apphub_migrate` | `ALL PRIVILEGES ON apphub.*`；仅被 `SchemaMigrator` 使用；API/Runner 不继承迁移凭据 |
 | `apphub_api` | 全表 SELECT + 按表 DML，无 DDL；六张触发器不可变表与 `audit_events` 仅 SELECT+INSERT；`releases`/`service_instances`/`runner_instances` 只读 |
-| `apphub_runner` | 仅任务循环与执行期复核触及的 13 张表；写白名单（`execution_jobs`、`deployment_targets`、`deployments`、`service_instances`、`releases` 等）；无 DELETE；不读配置/秘密表 |
+| `apphub_runner` | 仅任务循环、执行期复核与根目录扫描触及的 13 张表；写白名单（`execution_jobs`、`deployment_targets`、`deployments`、`service_instances`、`projects`、`releases` 等）；无 DELETE；不读配置/秘密表 |
 
 > **缺口与修复（P6-06 登记、P6-03 修复）**：MySQL 在空 schema 上拒绝表级 `GRANT`（ERROR 1146）。生产 provisioning 必须**两阶段**：先建库+三账户+`GRANT ALL ... TO apphub_migrate`，首次迁移落地全部表后再逐字应用完整授权模板。`deploy/bin/apphub-provision-db.sh` 已实现两阶段（`--bootstrap-only` bootstrap / `--grants-only` 收紧授权，无模式标志时按 schema 状态自动衔接）；空 schema 上直接应用表级授权会被拒绝（fail-closed）。
 >

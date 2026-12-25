@@ -80,6 +80,7 @@ export function toProcessInfo(instances: InstanceView[]): ProcessInfo {
           : 'idle';
   return {
     status,
+    instanceId: active.instanceId,
     startedAt: active.startedAt ?? undefined,
     port: active.port ?? undefined,
     lastCommand: undefined,

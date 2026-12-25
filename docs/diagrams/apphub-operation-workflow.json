@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "apphub 系统操作流程",
+    "locale": "zh-CN",
+    "output": "docs/diagrams/apphub-operation-workflow.html",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    { "id": "ops", "label": "操作人 · 门户" },
+    { "id": "mgmt", "label": "apphub-api · 管理面注册" },
+    { "id": "runner", "label": "apphub-runner · 执行器" },
+    { "id": "target", "label": "目标实例" },
+    { "id": "exceptions", "label": "失败与回退", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "prepare", "label": "进入与登记", "fromCol": 0, "toCol": 2 },
+    { "id": "release", "label": "发布执行", "fromCol": 3, "toCol": 4, "variant": "emphasis" },
+    { "id": "verify", "label": "激活与观察", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "registration", "label": "发布前置注册", "lane": "mgmt", "fromCol": 2, "toCol": 4, "variant": "emphasis" },
+    { "id": "recovery", "label": "异常处置", "lane": "exceptions", "fromCol": 4, "toCol": 5, "variant": "security" }
+  ],
+  "mainPath": ["login", "portal", "script", "config", "target", "submit", "build", "switch", "health", "observe"],
+  "semanticChecks": {
+    "allowedRoots": ["login"],
+    "allowedTerminals": ["freeze"]
+  },
+  "nodes": [
+    { "id": "login", "lane": "ops", "col": 0, "type": "frontend", "label": "登录平台", "sublabel": "Session + CSRF", "width": 132 },
+    { "id": "portal", "lane": "ops", "col": 1, "type": "frontend", "label": "门户与项目", "sublabel": "按角色可见", "width": 132 },
+    { "id": "scan", "lane": "mgmt", "col": 1, "type": "backend", "label": "根目录扫描", "sublabel": "登记新项目", "tag": "ADMIN", "width": 132 },
+    { "id": "script", "lane": "mgmt", "col": 2, "type": "backend", "label": "注册脚本版本", "sublabel": "构建 / 启动", "tag": "版本不可变", "width": 132 },
+    { "id": "config", "lane": "mgmt", "col": 3, "type": "backend", "label": "保存配置版本", "sublabel": "强 If-Match", "tag": ".env", "width": 132 },
+    { "id": "target", "lane": "mgmt", "col": 4, "type": "backend", "label": "注册部署目标", "sublabel": "LOCAL_PROCESS", "tag": "≤3 目标", "width": 132 },
+    { "id": "submit", "lane": "ops", "col": 4, "type": "frontend", "label": "提交发布任务", "sublabel": "锚定目标与版本", "tag": "幂等", "width": 132 },
+    { "id": "build", "lane": "runner", "col": 4, "type": "backend", "label": "构建并入库制品", "sublabel": "单一制品 + 摘要", "tag": "原子入库", "width": 132 },
+    { "id": "switch", "lane": "runner", "col": 5, "type": "backend", "label": "停旧启新", "sublabel": "先备后停", "tag": "启动新实例", "width": 132 },
+    { "id": "health", "lane": "target", "col": 5, "type": "external", "label": "健康探测", "sublabel": "/api/health", "tag": "硬门槛", "width": 132 },
+    { "id": "observe", "lane": "ops", "col": 5, "type": "frontend", "label": "日志与实例观察", "sublabel": "任务面板 · 发布历史", "width": 132 },
+    { "id": "freeze", "lane": "exceptions", "col": 5, "type": "security", "label": "冻结 UNKNOWN", "sublabel": "待人工裁决", "width": 132 },
+    { "id": "rollback", "lane": "exceptions", "col": 4, "type": "messagebus", "label": "回滚已验证版本", "sublabel": "校验保留摘要", "width": 132 }
+  ],
+  "edges": [
+    { "id": "e-login-portal", "from": "login", "to": "portal", "role": "main" },
+    { "id": "e-portal-script", "from": "portal", "to": "script", "role": "main" },
+    { "id": "e-script-config", "from": "script", "to": "config", "role": "main" },
+    { "id": "e-config-target", "from": "config", "to": "target", "role": "main" },
+    { "id": "e-target-submit", "from": "target", "to": "submit", "role": "main", "route": "straight", "fromSide": "top", "toSide": "bottom" },
+    { "id": "e-submit-build", "from": "submit", "to": "build", "label": "Runner 领取", "variant": "emphasis", "role": "main", "channelX": 876, "labelDy": 58 },
+    { "id": "e-build-switch", "from": "build", "to": "switch", "label": "制品就绪", "role": "main" },
+    { "id": "e-switch-health", "from": "switch", "to": "health", "label": "探活", "role": "main" },
+    { "id": "e-health-observe", "from": "health", "to": "observe", "label": "UP 生效", "role": "main" },
+    { "id": "e-portal-scan", "from": "portal", "to": "scan", "label": "新项目登记", "variant": "dashed", "role": "branch" },
+    { "id": "e-scan-script", "from": "scan", "to": "script", "label": "登记完成", "variant": "dashed", "role": "branch" },
+    { "id": "e-health-freeze", "from": "health", "to": "freeze", "label": "探测失败", "variant": "security", "role": "error" },
+    { "id": "e-observe-rollback", "from": "observe", "to": "rollback", "label": "需回退", "variant": "dashed", "role": "branch", "channelX": 1224, "channelY": 674, "labelDy": 8 },
+    { "id": "e-rollback-switch", "from": "rollback", "to": "switch", "label": "还原保留版本", "variant": "dashed", "role": "return" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "主路径（发布前置链）", "items": [
+      "脚本版本、配置版本与部署目标三件套齐备，发布表单才有内容",
+      "提交发布必须锚定已注册目标与冻结配置版本，同目标串行执行"
+    ] },
+    { "dot": "emerald", "title": "执行语义", "items": [
+      "配置与秘密不注入进程环境，仅 baseline PATH 启动",
+      "日志游标分块可追、发布历史 append-only、同版本标签拒绝重复发布"
+    ] },
+    { "dot": "rose", "title": "安全边界与回退", "items": [
+      "扫描只登记项目与日志，候选命令不自动批准",
+      "探测失败自动恢复，停止未确认则冻结 UNKNOWN 待裁决"
+    ] }
+  ]
+}

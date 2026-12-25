@@ -171,8 +171,8 @@ set +a
 两阶段共享的三账户与固定授权面：
 
 - `apphub_migrate`：`ALL PRIVILEGES ON apphub.*`，只被 `dev.apphub.core.SchemaMigrator` 使用；API 与 Runner 不继承迁移凭据。
-- `apphub_api`：全 30 表 SELECT、按表 DML、无 DDL；六张触发器不可变表与 `audit_events` 仅 SELECT+INSERT；`releases`、`service_instances`、`runner_instances` 只读（写面在 Runner）。
-- `apphub_runner`：仅任务循环与执行期复核触及的 13 张表（含 `project_members`、`project_member_capabilities`、`project_roots` 三张作执行期 requester 复核与项目根解析——P6-06 演练驱动补齐）；INSERT 限定 `releases`、`service_instances`，UPDATE 限定 `execution_jobs`、`deployment_targets`、`deployments`、`service_instances`；无 DELETE；不读任何配置/秘密表。
+- `apphub_api`：全 33 表 SELECT、按表 DML、无 DDL；六张触发器不可变表与 `audit_events` 仅 SELECT+INSERT；`releases`、`service_instances`、`runner_instances` 只读（写面在 Runner）。
+- `apphub_runner`：仅任务循环、执行期复核与根目录扫描触及的 13 张表（含 `project_members`、`project_member_capabilities`、`project_roots` 三张作执行期 requester 复核与项目根解析——P6-06 演练驱动补齐）；INSERT 限定 `releases`、`service_instances`、`projects`（扫描首次登记），UPDATE 限定 `execution_jobs`、`deployment_targets`、`deployments`、`service_instances`、`projects`（扫描刷新既有行）；无 DELETE；不读任何配置/秘密表。
 
 检查器把矩阵固化为规则（账户恰三员、表名来自迁移、不可变表无 UPDATE/DELETE、Runner 写表白名单、无 GRANT OPTION 与 DDL）。**授权随写路径演进**：新增写路径必须同步模板并通过检查器；实机演练时逐流复验，不能把本矩阵当作永久充分。P6-06 演练驱动加固：`tools/check-deploy-config.py` 现在把 runner 源码里的 SQL 表引用（∩ 迁移表集）与授权集合做交叉校验，手工清单漏新查询会直接使检查失败。
 

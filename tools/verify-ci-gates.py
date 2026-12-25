@@ -16,9 +16,9 @@ needs     The `gate` job's needs JSON must show result "success" for every
           required job (a failed, cancelled or skipped job fails this check).
 
 Usage examples:
-  python3 tools/verify-ci-gates.py backend --surefire-dir DIR --expected-reports 62 \
-      --expected-tests 12822 --require-suite dev.apphub.core.ProjectSchemaMySqlTest
-  python3 tools/verify-ci-gates.py frontend --junit x.xml --expected-suites 14 --expected-tests 171
+  python3 tools/verify-ci-gates.py backend --surefire-dir DIR --expected-reports 65 \
+      --expected-tests 12849 --require-suite dev.apphub.core.ProjectSchemaMySqlTest
+  python3 tools/verify-ci-gates.py frontend --junit x.xml --expected-suites 14 --expected-tests 172
   python3 tools/verify-ci-gates.py workflow --file .github/workflows/ci.yml
   python3 tools/verify-ci-gates.py needs --env-json '{"backend": {"result": "success"}}'
 """

@@ -1,6 +1,6 @@
 {
   "id": "P6-09-delivery-manifest",
-  "recordedAtUtc": "2026-09-17T08:36:18Z",
+  "recordedAtUtc": "2026-09-17T14:32:30Z",
   "status": "passed",
   "deliveryVersion": "0.1.0-SNAPSHOT",
   "deliveryRoot": ".local/delivery",
@@ -230,14 +230,6 @@
         {
           "path": "backend/apphub-api/target/security-deps.txt",
           "sha256": "e09e080950ca86ca134b507d9424f46c785a871ceb1320b91752523a40b0cff1"
-        },
-        {
-          "path": "backend/apphub-core/target/security-deps.txt",
-          "sha256": "2ab685133e2f66d725be69cd867fabc58e9dd3ab4f41e39a930ae5c6996af445"
-        },
-        {
-          "path": "backend/apphub-runner/target/security-deps.txt",
-          "sha256": "f745ebfcb423f14d7a67a4e5d74cdfe6832cfe4db926acbcddb5a3a3172ae1a6"
         }
       ]
     },
@@ -251,7 +243,7 @@
   },
   "ciArtifacts": {
     "workflow": ".github/workflows/ci.yml",
-    "workflowSha256": "3c07e77ce3dbfdfbd646c3d738a3f1427ee7ea003446a8647bf5491db93a3b00",
+    "workflowSha256": "b50fa88128280cc3c1f1f7cb8d797d4c34cad947ade654d1d67096c2871d403d",
     "uploadSteps": [
       {
         "job": "backend",
@@ -298,7 +290,7 @@
       {
         "upload": "backend/surefire-reports",
         "pattern": "backend/**/target/surefire-reports/**",
-        "files": 124,
+        "files": 130,
         "findings": 0
       },
       {
@@ -356,7 +348,7 @@
         "findings": 0
       }
     ],
-    "coveredFiles": 146,
+    "coveredFiles": 152,
     "coveredFindings": 0,
     "uncoveredScan": {
       "roots": [
@@ -441,12 +433,12 @@
       "id": "ci-upload-surfaces-secret-scan",
       "result": "passed",
       "detail": {
-        "coveredFiles": 146,
+        "coveredFiles": 152,
         "surfaces": [
           {
             "upload": "backend/surefire-reports",
             "pattern": "backend/**/target/surefire-reports/**",
-            "files": 124,
+            "files": 130,
             "findings": 0
           },
           {

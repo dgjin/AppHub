@@ -153,8 +153,8 @@ class DeployConfigCheckTests(unittest.TestCase):
     def test_runner_delete_rejected(self):
         self.mutate(
             "deploy/sql/grants.sql.template",
-            "GRANT SELECT ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';",
-            "GRANT SELECT, DELETE ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';",
+            "GRANT SELECT, INSERT, UPDATE ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';",
+            "GRANT SELECT, INSERT, UPDATE, DELETE ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';",
         )
         self.assert_rejected("must not hold DELETE")
 
@@ -176,6 +176,16 @@ class DeployConfigCheckTests(unittest.TestCase):
             "",
         )
         self.assert_rejected("apphub_runner SELECT set drifted")
+
+    def test_runner_scan_write_grant_removed_rejected(self):
+        # The scan registration write path is pinned: demoting projects back to SELECT+INSERT
+        # must fail the drift check instead of shipping a runner that cannot refresh a row.
+        self.mutate(
+            "deploy/sql/grants.sql.template",
+            "GRANT SELECT, INSERT, UPDATE ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';",
+            "GRANT SELECT, INSERT ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';",
+        )
+        self.assert_rejected("apphub_runner UPDATE set drifted")
 
     def test_unknown_account_rejected(self):
         self.mutate(

@@ -30,7 +30,7 @@ function scriptedFetch(): FetchMock {
     if (url.includes('/files') && url.includes('?')) {
       return jsonResponse({ relativePath: 'x', content: '', etag: '"1"', editable: true });
     }
-    if (url.startsWith('/api/v1/targets') || url.endsWith('/deployments') || url.includes('/runs') || url.includes('/commands')) {
+    if (url.startsWith('/api/v1/targets') || url.includes('/instances/') || url.endsWith('/deployments') || url.includes('/runs') || url.includes('/commands')) {
       return jsonResponse({ jobId: '9', status: 'QUEUED' }, 201);
     }
     return jsonResponse({});
@@ -109,6 +109,20 @@ describe('targets', () => {
 
     const call = lastCall(fetchMock);
     expect(call.url).toBe('/api/v1/targets/9/health-checks');
+    expect(call.init.method).toBe('POST');
+    expect(call.headers['Idempotency-Key']).toBeTruthy();
+    expect(call.body).toBeUndefined();
+  });
+});
+
+describe('instances', () => {
+  it('stop is a bodyless POST that names exactly one instance with an idempotency key', async () => {
+    const fetchMock = scriptedFetch();
+
+    await api.instances.stop('321');
+
+    const call = lastCall(fetchMock);
+    expect(call.url).toBe('/api/v1/instances/321/stop');
     expect(call.init.method).toBe('POST');
     expect(call.headers['Idempotency-Key']).toBeTruthy();
     expect(call.body).toBeUndefined();

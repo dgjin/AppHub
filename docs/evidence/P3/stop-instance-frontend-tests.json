@@ -1,0 +1,20 @@
+{
+  "recordedAt": "2026-09-17T13:18:34.381455+00:00",
+  "environment": "macOS arm64 / Node 22.23.1 / vitest 4.1.11",
+  "selectedSuites": [
+    "src/api/endpoints.test.ts"
+  ],
+  "reports": [
+    {
+      "file": "TEST-frontend-api-contract.xml",
+      "sha256": "18c995f6b439938979e9124ce269c4b62c3d5b368039c1f0dc50796664cd42db"
+    }
+  ],
+  "totals": {
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "apphub 系统文件说明导图",
+    "locale": "zh-CN",
+    "output": "docs/diagrams/apphub-file-map.html",
+    "quality_profile": "showcase",
+    "viewBox": [1380, 620]
+  },
+  "components": [
+    { "id": "web", "type": "frontend", "label": "src/", "sublabel": "React 19 · 门户与控制台 · Vite", "pos": [16, 310], "size": [160, 66] },
+    { "id": "api", "type": "backend", "label": "backend/apphub-api", "sublabel": "Spring MVC · REST · 鉴权编排", "pos": [226, 310], "size": [180, 66] },
+    { "id": "core", "type": "backend", "label": "backend/apphub-core", "sublabel": "领域库 · Flyway V1–V6 · 原语", "pos": [456, 310], "size": [180, 66] },
+    { "id": "mysql", "type": "database", "label": "MySQL 8.4", "sublabel": "隔离实例 :33306", "pos": [686, 310], "size": [170, 66] },
+    { "id": "deploy", "type": "cloud", "label": "deploy/", "sublabel": "安装升级 · systemd · nginx · 监控", "pos": [686, 150], "size": [180, 62] },
+    { "id": "docs", "type": "security", "label": "docs/", "sublabel": "冻结契约 · 验收门禁 · 证据 P0–P7", "pos": [986, 150], "size": [180, 62] },
+    { "id": "ci", "type": "cloud", "label": "e2e/ + .github/", "sublabel": "CI 流水线 · Playwright 冒烟", "pos": [1206, 150], "size": [158, 62] },
+    { "id": "runner", "type": "backend", "label": "backend/apphub-runner", "sublabel": "任务循环 · 部署执行 · 健康探测", "pos": [456, 480], "size": [180, 62] },
+    { "id": "artifacts", "type": "external", "label": "受控文件目录", "sublabel": "制品 · 日志 · 快照 · 秘密", "pos": [686, 480], "size": [170, 62] },
+    { "id": "tools", "type": "security", "label": "tools/", "sublabel": "证据采集 · 契约/门禁校验脚本", "pos": [986, 480], "size": [180, 62] },
+    { "id": "legacy", "type": "external", "label": "旧 Express :3000", "sublabel": "存量只读参照 · 禁触 · 待退役", "pos": [1206, 480], "size": [158, 62] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "backend/ · 三个 Maven 模块", "wraps": ["api", "core", "runner"], "pad": 18 },
+    { "kind": "region", "label": "隔离 MySQL（禁触共享 :3306）", "wraps": ["mysql"], "pad": 14 },
+    { "kind": "region", "label": "受控目录 · 运行时数据区", "wraps": ["artifacts"], "pad": 14 }
+  ],
+  "connections": [
+    { "id": "e-web-api", "from": "web", "to": "api", "label": "REST /api/v1 · JSON", "variant": "emphasis" },
+    { "id": "e-api-core", "from": "api", "to": "core", "label": "共享领域库" },
+    { "id": "e-core-mysql", "from": "core", "to": "mysql", "label": "JDBC · Flyway V1–V6" },
+    { "id": "e-runner-core", "from": "runner", "to": "core", "label": "复用 core 原语" },
+    { "id": "e-runner-mysql", "from": "runner", "to": "mysql", "label": "租约 · 任务 · 对账" },
+    { "id": "e-runner-artifacts", "from": "runner", "to": "artifacts", "label": "日志 · 构建工作区" },
+    { "id": "e-core-artifacts", "from": "core", "to": "artifacts", "label": "制品 · 快照 · 秘密" },
+    { "id": "e-docs-api", "from": "docs", "to": "api", "label": "冻结契约 · 对齐实现" },
+    { "id": "e-tools-docs", "from": "tools", "to": "docs", "label": "证据归档 · 附 SHA-256" },
+    { "id": "e-ci-tools", "from": "ci", "to": "tools", "label": "CI 门禁校验" },
+    { "id": "e-tools-legacy", "from": "tools", "to": "legacy", "label": "存量导出 · 需批准", "variant": "dashed" },
+    { "id": "e-deploy-api", "from": "deploy", "to": "api", "label": "systemd · env 模板" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "代码布局（前端 + 三个后端模块）", "items": [
+      "src/ 为 React 19 单页应用：src/api 封装 REST 客户端，src/components 承载门户与控制台视图",
+      "backend/ 为 Maven 多模块：apphub-api / apphub-core / apphub-runner 三层职责分离",
+      "apphub-runner 只装配裸 JDBC + core 原语；不创建仓储、Web 或账户管理 Bean"
+    ] },
+    { "dot": "emerald", "title": "证据与治理链（冻结纪律）", "items": [
+      "docs/contracts 为冻结契约：openapi.yaml、http-api.md、data-model.md 先改契约再对齐实现",
+      "tools/collect-test-evidence.py 按 suite 采集 JUnit 证据；计数不符或缺 suite 时拒绝生成通过结论",
+      "docs/evidence/P0–P7 逐阶段存档，每份 XML/JSON 附带原始文件 SHA-256"
+    ] },
+    { "dot": "rose", "title": "边界与纪律", "items": [
+      "本图零连接旧 Express :3000 与共享 MySQL :3306；开发库为隔离的 :33306",
+      "受控目录保存制品、日志、快照与秘密；配置与秘密不注入进程环境",
+      "deploy/ 安装与升级脚本属部署资产，正式切换需用户明确授权"
+    ] }
+  ]
+}

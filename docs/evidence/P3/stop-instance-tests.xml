@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="12" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.api.execution.StopInstanceHttpIntegrationTest" time="8.344" tests="4" errors="0" skipped="0" failures="0">
+    <testcase name="onlyAnOperatorQueuesAStopAndTheFrozenPayloadNamesExactlyTheInstance" classname="dev.apphub.api.execution.StopInstanceHttpIntegrationTest" time="2.04" />
+    <testcase name="anAcceptedStopStaysAnswerableByReplayAfterTheInstanceIsRecordedStopped" classname="dev.apphub.api.execution.StopInstanceHttpIntegrationTest" time="0.288" />
+    <testcase name="aBusyTargetRefusesANewStopWhileAnExecutionLeaseOrAQueueSlotIsHeld" classname="dev.apphub.api.execution.StopInstanceHttpIntegrationTest" time="0.294" />
+    <testcase name="anInstanceOutsideARegisteredTargetOfTheProjectIsNotStoppableHere" classname="dev.apphub.api.execution.StopInstanceHttpIntegrationTest" time="0.274" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.StopInstanceMySqlTest" time="7.751" tests="8" errors="0" skipped="0" failures="0">
+    <testcase name="aPayloadWithoutAnInstanceIsRefusedBeforeAnythingIsTouched" classname="dev.apphub.runner.execution.StopInstanceMySqlTest" time="0.652" />
+    <testcase name="anInstanceWithoutRecordedIdentityIsNeverSignalledAndFreezesTheTarget" classname="dev.apphub.runner.execution.StopInstanceMySqlTest" time="0.224" />
+    <testcase name="aReusedPidIsAConfirmedStopAndTheStrangerIsNeverSignalled" classname="dev.apphub.runner.execution.StopInstanceMySqlTest" time="0.212" />
+    <testcase name="aStopOfAnAlreadyStoppedInstanceIsIdempotentSuccessWithoutTouchingTheRow" classname="dev.apphub.runner.execution.StopInstanceMySqlTest" time="0.216" />
+    <testcase name="aRunningInstanceIsStoppedOnlyAfterItsTreeIsObservedGone" classname="dev.apphub.runner.execution.StopInstanceMySqlTest" time="0.364" />
+    <testcase name="aRevokedRequesterRefusesTheStopWithTheProcessUntouched" classname="dev.apphub.runner.execution.StopInstanceMySqlTest" time="0.244" />
+    <testcase name="aTargetBusyWithAnotherExecutionRefusesTheStopBeforeAnythingIsTouched" classname="dev.apphub.runner.execution.StopInstanceMySqlTest" time="0.257" />
+    <testcase name="anInstanceWhoseProcessAlreadyExitedIsAConfirmedStop" classname="dev.apphub.runner.execution.StopInstanceMySqlTest" time="0.228" />
+  </testsuite>
+</testsuites>

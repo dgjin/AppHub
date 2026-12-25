@@ -98,7 +98,7 @@ export const SystemResourceWidget: React.FC<SystemResourceWidgetProps> = ({
             <Server className="w-3.5 h-3.5 text-emerald-400" />
             运行中的实例（观测值）
           </span>
-          <span>停止接口尚未实现，操作会得到明确说明</span>
+          <span>停止为异步任务，由 Runner 校验进程身份后执行</span>
         </div>
 
         {runningProjects.length === 0 ? (
@@ -148,7 +148,7 @@ export const SystemResourceWidget: React.FC<SystemResourceWidgetProps> = ({
                       <button
                         type="button"
                         onClick={() => onStopProcess(proj)}
-                        title="停止接口（POST /instances/{id}/stop）尚未实现"
+                        title="停止该实例（提交异步停止任务）"
                         className="px-2.5 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-300 hover:text-red-200 border border-red-500/20 text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0"
                       >
                         <Power className="w-3 h-3 text-red-400" />
@@ -165,7 +165,7 @@ export const SystemResourceWidget: React.FC<SystemResourceWidgetProps> = ({
         {runningProjects.length > 0 && (
           <div className="p-3 bg-amber-950/20 border border-amber-500/20 rounded-2xl flex items-start gap-2 text-[11px] text-amber-200/90">
             <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-            <span>实例由部署/服务任务拉起；在停止接口落地前，请通过部署管理重新发布或使用受控命令处理。</span>
+            <span>实例由部署/服务任务拉起；停止为受控异步任务，由 Runner 核验进程身份后确认终止。</span>
           </div>
         )}
       </div>

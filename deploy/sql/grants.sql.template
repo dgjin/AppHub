@@ -11,21 +11,23 @@
 --                    never get UPDATE/DELETE here; releases, service_instances and
 --                    runner_instances are read-only for the API because the Runner owns their
 --                    write paths.
---   apphub_runner  : exactly the surfaces exercised by the job loop and switchover
+--   apphub_runner  : exactly the surfaces exercised by the job loop, switchover and root scan
 --                    (RunnerJobLoop, ServiceSwitchover, InstanceObservations, JobLeaseService,
 --                    JobRecoveryService, TargetLeaseService, RunnerHeartbeat). Its SELECT set
 --                    also covers the requester re-authorization reads (app_users,
 --                    project_members, project_member_capabilities) and the project root
---                    lookup (projects, project_roots). No DELETE, no DDL, and no config/secret
---                    table - a runner cannot read or write secrets at all.
+--                    lookup (projects, project_roots); the root scan additionally registers
+--                    projects (INSERT on a first discovery, UPDATE to refresh a known row).
+--                    No DELETE, no DDL, and no config/secret table - a runner cannot read or
+--                    write secrets at all.
 --
 -- Rules enforced by tools/check-deploy-config.py against the Flyway migrations: three
 -- accounts only, every table must exist in V1-V6, the six trigger-immutable tables,
 -- audit_events and portal_app_visits must stay INSERT/SELECT-only for the API, the runner
 -- write lists are fixed
--- (INSERT: releases/service_instances; UPDATE: execution_jobs/deployment_targets/
--- deployments/service_instances/runner_instances), no GRANT OPTION and no DDL grants for
--- api/runner. Re-verify (and extend) this matrix whenever a new write path lands: it mirrors
+-- (INSERT: releases/service_instances/projects; UPDATE: execution_jobs/deployment_targets/
+-- deployments/service_instances/runner_instances/projects), no GRANT OPTION and no DDL grants
+-- for api/runner. Re-verify (and extend) this matrix whenever a new write path lands: it mirrors
 -- the write sites verified in the backend modules and is not generated automatically.
 
 -- Schema evolution, backfills and the operator bootstrap statements. Migrate only.
@@ -99,8 +101,10 @@ GRANT SELECT ON apphub.project_scripts TO 'apphub_runner'@'__DB_CLIENT_HOST__';
 GRANT SELECT ON apphub.app_users TO 'apphub_runner'@'__DB_CLIENT_HOST__';
 GRANT SELECT ON apphub.project_members TO 'apphub_runner'@'__DB_CLIENT_HOST__';
 GRANT SELECT ON apphub.project_member_capabilities TO 'apphub_runner'@'__DB_CLIENT_HOST__';
--- Project directory resolution (projectDirectoryOf) joins the project to its registered root.
-GRANT SELECT ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';
+-- Project directory resolution (projectDirectoryOf) joins the project to its registered root; the
+-- root scan (RunnerJobLoop.executeScan) registers a discovered application with INSERT and
+-- refreshes it in place (UPDATE) under the (root_id, path_hash) identity.
+GRANT SELECT, INSERT, UPDATE ON apphub.projects TO 'apphub_runner'@'__DB_CLIENT_HOST__';
 GRANT SELECT ON apphub.project_roots TO 'apphub_runner'@'__DB_CLIENT_HOST__';
 -- Read-only plus the heartbeat/status write this runner owns in runner_instances; the row
 -- itself is registered once by the operator (sql/runner-registration.sql.template).

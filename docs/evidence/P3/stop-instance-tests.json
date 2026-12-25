@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-09-17T13:18:05.936903+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.api.execution.StopInstanceHttpIntegrationTest",
+    "dev.apphub.runner.execution.StopInstanceMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.api.execution.StopInstanceHttpIntegrationTest.xml",
+      "sha256": "c2c7e9573318d533a273dda154076f0d00d53b41c0d2f02b094473c7381762f7"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.StopInstanceMySqlTest.xml",
+      "sha256": "86435a5208f76566f87ae5ceb5bcb8117139ee78c3aeeec2b4c0c2e278691614"
+    }
+  ],
+  "totals": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

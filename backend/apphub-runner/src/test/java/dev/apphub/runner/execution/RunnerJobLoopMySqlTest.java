@@ -10,6 +10,7 @@ import dev.apphub.runner.RunnerProperties;
 import org.flywaydb.core.Flyway;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.jdbc.datasource.DelegatingDataSource;
@@ -114,6 +115,11 @@ class RunnerJobLoopMySqlTest {
                 INSERT INTO app_users (username, password_hash, display_name, global_role, created_at)
                 VALUES ('requester', 'hash', 'Requester', 'USER', CURRENT_TIMESTAMP(6))
                 """);
+        // Scanning is an ADMIN action, so a withdrawn ADMIN account can be exercised against a queued scan.
+        jdbc.update("""
+                INSERT INTO app_users (username, password_hash, display_name, global_role, created_at)
+                VALUES ('scan-admin', 'hash', 'Scan admin', 'ADMIN', CURRENT_TIMESTAMP(6))
+                """);
         long requester = jdbc.queryForObject("SELECT id FROM app_users WHERE username = 'requester'", Long.class);
         jdbc.update("""
                 INSERT INTO project_roots (id, name, canonical_path, path_hash, created_by)
@@ -201,14 +207,133 @@ class RunnerJobLoopMySqlTest {
 
     @Test
     void aJobTypeThisRunnerCannotExecuteIsFrozenRatherThanLeftRunningOrDropped() {
-        long jobId = enqueueScan();
+        long jobId = enqueueService();
         assertThat(loop.runOnce().unsupported()).containsExactly(jobId);
         assertThat(jdbc.queryForMap("SELECT status, error_code, lease_owner FROM execution_jobs WHERE id = ?", jobId))
                 .containsEntry("status", "UNKNOWN").containsEntry("error_code", "RUNNER_TYPE_UNSUPPORTED")
                 .containsEntry("lease_owner", null);
-        assertThat(readLog(jobId)).contains("not executed");
+        assertThat(readLog(jobId)).contains("not executed", "scans roots");
         // The frozen job is not retried by the next pass.
         assertThat(loop.runOnce().claimed()).isZero();
+    }
+
+    @Test
+    void aScanRegistersTheApplicationsItFindsAndRefreshesThemOnRescan(@TempDir Path root) throws IOException {
+        write(root.resolve("web-app/package.json"), """
+                {"name": "web-app", "version": "1.0.0", "description": "Demo web app",
+                 "dependencies": {"react": "^19.0.0"}, "scripts": {"build": "vite build"}}
+                """);
+        write(root.resolve("py-tool/requirements.txt"), "flask\n");
+        // A dependency directory inside an application is its content, never a project of its own.
+        write(root.resolve("web-app/node_modules/dep/package.json"), "{\"name\": \"dep\"}");
+        long rootId = registerScanRoot(root);
+
+        long jobId = enqueueScan(rootId);
+
+        assertThat(loop.runOnce().succeeded()).containsExactly(jobId);
+
+        Map<String, Object> webApp = projectRow(rootId, "web-app");
+        assertThat(webApp).containsEntry("name", "web-app").containsEntry("ecosystem", "NODE")
+                .containsEntry("framework", "React").containsEntry("detected_version", "1.0.0")
+                .containsEntry("scan_status", "SUCCEEDED");
+        assertThat(webApp.get("last_scanned_at")).isNotNull();
+        assertThat(projectRow(rootId, "py-tool")).containsEntry("ecosystem", "PYTHON")
+                .containsEntry("framework", "Flask");
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM projects WHERE root_id = ?", Long.class, rootId))
+                .isEqualTo(2);
+        String log = readLog(jobId);
+        assertThat(log).contains("scan complete: 2 registered", "registered project web-app (NODE / React)",
+                "candidate script: npm run build");
+
+        // A rescan refreshes the very same identity in place: one new version, never a duplicate row.
+        Long firstId = ((Number) webApp.get("id")).longValue();
+        Long firstVersion = ((Number) webApp.get("version")).longValue();
+        long rescan = enqueueScan(rootId);
+        assertThat(loop.runOnce().succeeded()).containsExactly(rescan);
+
+        Map<String, Object> refreshed = projectRow(rootId, "web-app");
+        assertThat(((Number) refreshed.get("id")).longValue()).isEqualTo(firstId);
+        assertThat(((Number) refreshed.get("version")).longValue()).isGreaterThan(firstVersion);
+        assertThat(readLog(rescan)).contains("refreshed project web-app",
+                "scan complete: 0 registered, 2 refreshed");
+    }
+
+    @Test
+    void aScanSkipsArchivedProjectsInsteadOfResurrectingThem(@TempDir Path root) throws IOException {
+        write(root.resolve("retired-app/package.json"), "{\"name\": \"retired-app\"}");
+        write(root.resolve("fresh-app/package.json"), "{\"name\": \"fresh-app\"}");
+        long rootId = registerScanRoot(root);
+        jdbc.update("""
+                INSERT INTO projects (root_id, name, relative_path, path_hash, archived, scan_status)
+                VALUES (?, 'Retired app', 'retired-app', SHA2('retired-app', 256), b'1', 'PENDING')
+                """, rootId);
+        long jobId = enqueueScan(rootId);
+
+        assertThat(loop.runOnce().succeeded()).containsExactly(jobId);
+
+        // The archived row keeps its operator-set state: not refreshed, not duplicated, not resurrected.
+        Map<String, Object> retired = projectRow(rootId, "retired-app");
+        assertThat(retired).containsEntry("name", "Retired app").containsEntry("scan_status", "PENDING");
+        assertThat(((Number) retired.get("version")).longValue()).isZero();
+        assertThat(jdbc.queryForObject("SELECT archived + 0 FROM projects WHERE id = ?", Integer.class,
+                retired.get("id"))).isEqualTo(1);
+        assertThat(projectRow(rootId, "fresh-app")).containsEntry("scan_status", "SUCCEEDED");
+        assertThat(readLog(jobId)).contains("skipped archived project (retired-app)",
+                "scan complete: 1 registered, 0 refreshed, 1 archived skipped");
+    }
+
+    @Test
+    void aScanIsRefusedWhenTheRequesterIsNoLongerAnAdmin(@TempDir Path root) throws IOException {
+        write(root.resolve("app/package.json"), "{\"name\": \"app\"}");
+        long rootId = registerScanRoot(root);
+        long jobId = enqueueScan(rootId);
+        jdbc.update("UPDATE app_users SET enabled = b'0' WHERE username = 'scan-admin'");
+        try {
+            assertThat(loop.runOnce().failed()).containsExactly(jobId);
+            assertThat(jdbc.queryForMap("SELECT status, error_code FROM execution_jobs WHERE id = ?", jobId))
+                    .containsEntry("status", "FAILED").containsEntry("error_code", "AUTHORIZATION_REVOKED");
+            assertThat(readLog(jobId)).contains("refused: AUTHORIZATION_REVOKED");
+            // The tree was never walked: nothing was registered.
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM projects WHERE root_id = ?", Long.class, rootId))
+                    .isZero();
+        } finally {
+            jdbc.update("UPDATE app_users SET enabled = b'1' WHERE username = 'scan-admin'");
+        }
+    }
+
+    @Test
+    void aScanOfADisabledRootIsRefusedWithoutRegisteringAnything(@TempDir Path root) throws IOException {
+        write(root.resolve("app/package.json"), "{\"name\": \"app\"}");
+        long rootId = registerScanRoot(root);
+        jdbc.update("UPDATE project_roots SET enabled = b'0' WHERE id = ?", rootId);
+        long jobId = enqueueScan(rootId);
+        try {
+            assertThat(loop.runOnce().failed()).containsExactly(jobId);
+            assertThat(jdbc.queryForMap("SELECT status, error_code FROM execution_jobs WHERE id = ?", jobId))
+                    .containsEntry("status", "FAILED").containsEntry("error_code", "SCAN_ROOT_UNAVAILABLE");
+            assertThat(readLog(jobId)).contains("refused: SCAN_ROOT_UNAVAILABLE");
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM projects WHERE root_id = ?", Long.class, rootId))
+                    .isZero();
+        } finally {
+            jdbc.update("UPDATE project_roots SET enabled = b'1' WHERE id = ?", rootId);
+        }
+    }
+
+    @Test
+    void aScanOfAVanishedDirectoryIsRefusedInsteadOfInventingResults(@TempDir Path root) throws IOException {
+        Path gone = root.resolve("gone");
+        Files.createDirectories(gone);
+        long rootId = registerScanRoot(gone);
+        Files.delete(gone);
+
+        long jobId = enqueueScan(rootId);
+
+        assertThat(loop.runOnce().failed()).containsExactly(jobId);
+        assertThat(jdbc.queryForMap("SELECT status, error_code FROM execution_jobs WHERE id = ?", jobId))
+                .containsEntry("status", "FAILED").containsEntry("error_code", "SCAN_ROOT_UNAVAILABLE");
+        assertThat(readLog(jobId)).contains("refused: SCAN_ROOT_UNAVAILABLE");
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM projects WHERE root_id = ?", Long.class, rootId))
+                .isZero();
     }
 
     @Test
@@ -425,14 +550,55 @@ class RunnerJobLoopMySqlTest {
         return jdbc.queryForObject("SELECT MAX(id) FROM execution_jobs", Long.class);
     }
 
-    private long enqueueScan() {
-        long requester = jdbc.queryForObject("SELECT id FROM app_users WHERE username = 'requester'", Long.class);
+    /** A job type this runner stage still does not execute: service supervision belongs to a later stage. */
+    private long enqueueService() {
+        long scriptId = jdbc.queryForObject("SELECT id FROM project_scripts", Long.class);
+        long versionId = jdbc.queryForObject("SELECT id FROM script_versions", Long.class);
+        jdbc.update("""
+                INSERT INTO execution_jobs (project_id, root_id, script_id, script_version_id, type, status,
+                    payload, requested_by, idempotency_scope, idempotency_key, request_hash, trace_id, created_at)
+                VALUES (?, 1, ?, ?, 'SERVICE', 'QUEUED', '{}', ?, ?, ?, SHA2(?, 256), 'trace-service',
+                    CURRENT_TIMESTAMP(6))
+                """, projectId, scriptId, versionId, userIdOf("requester"), "project:" + projectId,
+                "service-" + System.nanoTime(), "service");
+        return jdbc.queryForObject("SELECT MAX(id) FROM execution_jobs", Long.class);
+    }
+
+    /** One queued root scan, exactly as the API enqueues it: the root scope and an ADMIN requester. */
+    private long enqueueScan(long rootId) {
         jdbc.update("""
                 INSERT INTO execution_jobs (root_id, type, status, payload, requested_by, idempotency_scope,
                     idempotency_key, request_hash, trace_id, created_at)
-                VALUES (1, 'SCAN', 'QUEUED', '{}', ?, 'root:1', ?, SHA2(?, 256), 'trace-scan', CURRENT_TIMESTAMP(6))
-                """, requester, "scan-" + System.nanoTime(), "scan");
+                VALUES (?, 'SCAN', 'QUEUED', '{}', ?, CONCAT('root:', ?), ?, SHA2(?, 256), 'trace-scan',
+                    CURRENT_TIMESTAMP(6))
+                """, rootId, userIdOf("scan-admin"), rootId, "scan-" + System.nanoTime(), "scan");
         return jdbc.queryForObject("SELECT MAX(id) FROM execution_jobs", Long.class);
+    }
+
+    /** A fresh registered root over its own directory, so each scan test stays isolated from the others. */
+    private long registerScanRoot(Path directory) {
+        jdbc.update("""
+                INSERT INTO project_roots (name, canonical_path, path_hash, created_by)
+                VALUES (?, ?, SHA2(?, 256), ?)
+                """, "Scan root " + directory.getFileName(), directory.toString(), directory.toString(),
+                userIdOf("scan-admin"));
+        return jdbc.queryForObject("SELECT MAX(id) FROM project_roots", Long.class);
+    }
+
+    private long userIdOf(String username) {
+        return jdbc.queryForObject("SELECT id FROM app_users WHERE username = ?", Long.class, username);
+    }
+
+    private Map<String, Object> projectRow(long rootId, String relativePath) {
+        return jdbc.queryForMap("""
+                SELECT id, name, ecosystem, framework, scan_status, detected_version, version, last_scanned_at
+                FROM projects WHERE root_id = ? AND path_hash = SHA2(?, 256)
+                """, rootId, relativePath);
+    }
+
+    private static void write(Path file, String content) throws IOException {
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, content);
     }
 
     /** A connection boundary that can be switched off mid-test to simulate the database becoming unreachable. */

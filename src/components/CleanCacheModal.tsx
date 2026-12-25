@@ -329,7 +329,7 @@ export const CleanCacheModal: React.FC<CleanCacheModalProps> = ({
                   <div>
                     <span className="font-semibold">当前项目正在运行</span>
                     <p className="text-slate-400 text-[11px] mt-0.5">
-                      清理计划不会自动停止进程；执行面落地前不会删除任何文件。若需停机请等待后端提供停止接口。
+                      清理计划不会自动停止进程；执行面落地前不会删除任何文件。若需停机请提交「停止」任务（由 Runner 核验进程身份后确认终止）。
                     </p>
                   </div>
                 </div>

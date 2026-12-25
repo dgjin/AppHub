@@ -71,8 +71,11 @@ RUNNER_SELECT = {
     "project_member_capabilities",
     "project_roots",
 }
-RUNNER_INSERT = {"releases", "service_instances"}
-RUNNER_UPDATE = {"execution_jobs", "deployment_targets", "deployments", "service_instances", "runner_instances"}
+# The root scan (RunnerJobLoop.executeScan) registers a discovered application with INSERT on
+# first sight and refreshes it in place (UPDATE) on every later scan.
+RUNNER_INSERT = {"releases", "service_instances", "projects"}
+RUNNER_UPDATE = {"execution_jobs", "deployment_targets", "deployments", "service_instances", "runner_instances",
+                 "projects"}
 
 # The SQL the runner process actually executes: the runner module itself plus exactly the core
 # classes RunnerConfiguration wires. The cross-check in check_grants keeps this list, the

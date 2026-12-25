@@ -21,6 +21,8 @@ export interface ProjectScript {
 }
 
 export interface ProcessInfo {
+  /** The observed instance behind this status; the stop action names exactly this instance. */
+  instanceId?: string;
   pid?: number;
   status: 'running' | 'idle' | 'error' | 'starting';
   startedAt?: string;

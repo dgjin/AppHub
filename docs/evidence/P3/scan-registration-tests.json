@@ -1,0 +1,25 @@
+{
+  "recordedAt": "2026-09-17T14:29:41.234762+00:00",
+  "environment": "macOS arm64; Zulu 21.0.12.1; isolated Docker apphub profile; MySQL 8.4 Testcontainers",
+  "selectedSuites": [
+    "dev.apphub.core.project.ProjectDirectoryScannerTest",
+    "dev.apphub.runner.execution.RunnerJobLoopMySqlTest"
+  ],
+  "reports": [
+    {
+      "file": "TEST-dev.apphub.core.project.ProjectDirectoryScannerTest.xml",
+      "sha256": "eab229a12479e8c89e7cec3c1cf01107390c55495fd1c2c3a9b175827f49f823"
+    },
+    {
+      "file": "TEST-dev.apphub.runner.execution.RunnerJobLoopMySqlTest.xml",
+      "sha256": "1fd2c912d59df976708724d1b7a94ce6352bdb3b65b59c910e1b0474aa1f8753"
+    }
+  ],
+  "totals": {
+    "tests": 27,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "status": "passed"
+}

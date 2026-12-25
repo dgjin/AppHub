@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="27" failures="0" errors="0" skipped="0">
+  <testsuite name="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.075" tests="10" errors="0" skipped="0" failures="0">
+    <testcase name="theRootItselfIsReportedAsDotAndStillYieldsItsChildApplications(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.007" />
+    <testcase name="eachMarkerFamilyMapsToItsOwnEcosystem(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.004" />
+    <testcase name="theWalkStopsAtTheConfiguredDepth(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.002" />
+    <testcase name="composeProjectsAreRegisteredButNeverYieldComposeCommands(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.001" />
+    <testcase name="aVersionFileOutranksManifestMetadataAndTheGitHeadNamesTheBranch(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.001" />
+    <testcase name="dependencyAndBuildDirectoriesAreNeverProjectsOfTheirOwn(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.003" />
+    <testcase name="aNodeApplicationIsReportedWithItsManifestMetadataAndScriptCandidates(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.001" />
+    <testcase name="anUnparseableManifestStillYieldsANodeApplication(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.003" />
+    <testcase name="anUnreadableDirectoryNeverFailsTheScan(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.001" />
+    <testcase name="theDirectoryBudgetTruncatesTheResultInsteadOfRunningAway(Path)" classname="dev.apphub.core.project.ProjectDirectoryScannerTest" time="0.002" />
+  </testsuite>
+  <testsuite name="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="14.674" tests="17" errors="0" skipped="0" failures="0">
+    <testcase name="aNonZeroExitIsRecordedAsFailedWithTheCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.641" />
+    <testcase name="anUnconfirmedCancelIsFrozenAsUnknownAndNeverMarkedCancelled" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.11" />
+    <testcase name="aScanIsRefusedWhenTheRequesterIsNoLongerAnAdmin(Path)" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.123" />
+    <testcase name="anUnconfirmedTimeoutIsFrozenAsUnknownAndNeverMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.098" />
+    <testcase name="aSplitHolderCannotOverwriteAnOutcomeFrozenAfterItsLeaseExpired" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="2.146" />
+    <testcase name="aScanOfADisabledRootIsRefusedWithoutRegisteringAnything(Path)" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.136" />
+    <testcase name="shellMetacharactersInsideAnArgumentAreNeverSplitOrInterpreted" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.09" />
+    <testcase name="aScanRegistersTheApplicationsItFindsAndRefreshesThemOnRescan(Path)" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.193" />
+    <testcase name="aTimedOutProcessIsConfirmedKilledAndOnlyThenMarkedTimedOut" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.212" />
+    <testcase name="aJobTypeThisRunnerCannotExecuteIsFrozenRatherThanLeftRunningOrDropped" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.137" />
+    <testcase name="aDatabaseOutageDuringExecutionNeverAbandonsTheRunningProcess" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="2.154" />
+    <testcase name="aScriptDisabledAfterEnqueueIsRefusedAtClaimTime" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.112" />
+    <testcase name="aRunningJobCancelledByTheOperatorIsConfirmedStoppedAndOnlyThenMarkedCancelled" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.388" />
+    <testcase name="aScanSkipsArchivedProjectsInsteadOfResurrectingThem(Path)" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.168" />
+    <testcase name="aCommandJobRunsLogsAndReportsItsExitCode" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.091" />
+    <testcase name="aScanOfAVanishedDirectoryIsRefusedInsteadOfInventingResults(Path)" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="0.096" />
+    <testcase name="reconcileFreezesWorkWhoseHolderDisappeared" classname="dev.apphub.runner.execution.RunnerJobLoopMySqlTest" time="1.444" />
+  </testsuite>
+</testsuites>

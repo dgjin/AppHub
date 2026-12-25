@@ -197,6 +197,18 @@ export const api = {
       }),
   },
 
+  /**
+   * Runtime stop for one observed instance: no body, the server resolves the
+   * instance's project and target and freezes the stop payload itself. Only
+   * the runner's confirmed signal records the instance as stopped.
+   */
+  instances: {
+    stop: (instanceId: string) =>
+      request<TaskAccepted>('POST', `/instances/${instanceId}/stop`, {
+        idempotencyKey: newIdempotencyKey(),
+      }),
+  },
+
   deployments: {
     submit: (projectId: string, input: DeployInput, targetEtag: string) =>
       request<TaskAccepted>('POST', `/projects/${projectId}/deployments`, {

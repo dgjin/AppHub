@@ -208,13 +208,26 @@ export default function App() {
     fetchData();
   };
 
-  // The contract has no runtime-stop endpoint yet (POST /instances/{id}/stop is
-  // not implemented), so the UI states that instead of pretending to stop it.
-  const handleStopProcess = (project: Project) => {
-    showToast(
-      `后端尚未提供停止实例的接口（POST /instances/{instanceId}/stop 未实现），无法从界面停止「${project.name}」。`,
-      'info',
-    );
+  // Runtime stop: the server resolves the instance's project and target from
+  // the stored row and enqueues a stop job; the runner re-verifies the recorded
+  // process identity before signalling, and only a confirmed stop is recorded
+  // as STOPPED.
+  const handleStopProcess = async (project: Project) => {
+    const instanceId = project.process.instanceId;
+    if (!instanceId) {
+      showToast(`「${project.name}」当前没有可停止的运行实例。`, 'info');
+      return;
+    }
+    try {
+      const accepted = await api.instances.stop(instanceId);
+      showToast(
+        `已提交停止任务（实例 ${instanceId}，任务 ${accepted.jobId}，状态 ${accepted.status}）。`,
+        'success',
+      );
+      fetchData();
+    } catch (error) {
+      showToast(describeError(error), 'error');
+    }
   };
 
   // Version-pinned deployment for one registered target. The If-Match value is
